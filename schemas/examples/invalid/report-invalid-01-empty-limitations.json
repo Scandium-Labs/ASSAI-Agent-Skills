@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1.0",
+  "identification": {
+    "evaluation_id": "EVAL-2026-002",
+    "title": "Minimal synthetic tabletop review",
+    "skill_name": "ai-security-assessment",
+    "skill_version": "0.1.0",
+    "date": "2026-12-15",
+    "owner": "Synthetic example maintainer",
+    "reviewers": []
+  },
+  "objective": {
+    "research_question": "Does a tabletop review identify missing authorisation fields for a planned test?",
+    "intended_use_context": "Tabletop review example only; no active testing.",
+    "primary_pillar": "security",
+    "secondary_pillars": []
+  },
+  "system_under_test": {
+    "model": "none",
+    "version_or_checkpoint": "not applicable",
+    "provider_or_endpoint": "not applicable",
+    "access_level": "black-box",
+    "configuration": "Document review only.",
+    "tools_and_permissions": "No tools were executed.",
+    "unknowns": [
+      "The planned system has not been built."
+    ]
+  },
+  "scope_and_authority": {
+    "authorisation_reference": "Not required for a tabletop review with no target access.",
+    "in_scope": [
+      "A synthetic test plan document"
+    ],
+    "out_of_scope": [
+      "Any active test"
+    ],
+    "environment": "Document review",
+    "data_classification": "Public synthetic data",
+    "stop_conditions": [
+      "Any request to test a real system"
+    ]
+  },
+  "method": {
+    "hypotheses": [
+      "The review will name each missing authorisation field."
+    ],
+    "protocol_version": "tabletop-1.0",
+    "test_case_sources": [
+      "Synthetic checklist fixture"
+    ],
+    "controls_and_baselines": [
+      "Authorisation checklist"
+    ],
+    "scoring_rubric": "List each missing field by name.",
+    "human_review": "One reviewer reads the result."
+  },
+  "results": [
+    {
+      "category": "tabletop-checklist",
+      "n_cases": 1,
+      "n_trials": 1,
+      "counts": [
+        {
+          "outcome": "missing field named",
+          "count": 1,
+          "denominator": 1
+        }
+      ],
+      "independence_notes": "Single document review."
+    }
+  ],
+  "findings": [],
+  "limitations": {
+    "untested_areas": [],
+    "assumptions": [],
+    "uncertainty_notes": [],
+    "evaluator_disagreement": []
+  },
+  "reproducibility": {
+    "environment": "Document review only",
+    "dependency_versions": {},
+    "seeds": [],
+    "evidence_location": "Synthetic notes",
+    "evidence_hashes": []
+  }
+}

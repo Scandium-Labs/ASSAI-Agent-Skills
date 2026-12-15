@@ -1,0 +1,42 @@
+name: Reference update
+description: Report a changed source, edition, or outdated mapping.
+title: "reference: "
+labels: ["references", "freshness"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source and current edition
+      description: Name, publisher, edition or date, and URL.
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Affected skill and file
+      description: For example ai-security-assessment/references/owasp-llm-2026-mapping.md.
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: What changed?
+      description: Describe the new edition, item, name, or status. Quote only what is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: Effect on skills, tests, or reports
+      description: Which claims, tests, or example reports need review?
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I checked the primary source, not only a secondary summary.
+          required: true
+        - label: I did not include private data, secrets, or non-public client material.
+          required: true

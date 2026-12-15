@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release bundles
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt "skills-ref==0.1.1"
+
+      - name: Run release checks
+        run: |
+          set -euo pipefail
+          python3 tools/sync_shared.py --check
+          python3 tools/validate_skills.py --strict
+          python3 tools/validate_examples.py
+          python3 tools/check_links.py
+          python3 -m pytest
+          for skill in skills/*/; do
+            python3 -m skills_ref.cli validate "$skill"
+          done
+
+      - name: Build per-skill bundles and source archive
+        run: |
+          set -euo pipefail
+          python3 tools/build_release.py --version "${GITHUB_REF_NAME#v}" --output dist
+
+      - name: Upload release artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundles-${{ github.ref_name }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Scandium ASSAI $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag

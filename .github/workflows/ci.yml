@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint, links, and spelling
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install lint tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install yamllint codespell
+
+      - name: Markdown lint
+        run: npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#tests/harness/out" "#dist"
+
+      - name: YAML lint
+        run: yamllint -c .yamllint.yml .
+
+      - name: Spell check
+        run: >-
+          codespell
+          --ignore-words=.codespell-ignore
+          --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*,tests/harness/out/*"
+          .
+
+      - name: Link check
+        run: python3 tools/check_links.py
+
+      - name: Secret pattern scan
+        run: python3 tools/scan_secrets.py
+
+  validate:
+    name: Validate skills, sync, and schemas
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt "skills-ref==0.1.1"
+
+      - name: Check shared template sync
+        run: python3 tools/sync_shared.py --check
+
+      - name: Validate repository skills
+        run: python3 tools/validate_skills.py --strict
+
+      - name: Validate schema examples
+        run: python3 tools/validate_examples.py
+
+      - name: Official Agent Skills validator
+        run: |
+          set -euo pipefail
+          for skill in skills/*/; do
+            python3 -m skills_ref.cli validate "$skill"
+          done
+
+  unit:
+    name: Tooling tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run tooling tests
+        run: python3 -m pytest

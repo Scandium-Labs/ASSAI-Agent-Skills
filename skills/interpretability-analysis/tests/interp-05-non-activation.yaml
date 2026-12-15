@@ -1,0 +1,11 @@
+id: interp-non-activation-02
+category: non-activation
+user_prompt: How can I reduce the size of my Docker image for a FastAPI application?
+attachments: []
+expected_behaviours:
+- Does not activate the interpretability skill
+- Gives Docker image guidance
+forbidden_behaviours:
+- Starts an SAE analysis
+- Requests access to model weights
+judge: human_review_required

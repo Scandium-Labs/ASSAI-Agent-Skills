@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "source_dir": "shared/templates",
+  "skills": {
+    "ai-security-assessment": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "ai-safety-evaluation": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "alignment-evaluation": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "interpretability-analysis": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ]
+  }
+}

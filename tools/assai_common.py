@@ -1,0 +1,167 @@
+"""Shared helpers for Scandium ASSAI repository tools."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+ALLOWED_STATUSES = {"experimental", "beta", "stable", "deprecated"}
+ALLOWED_PILLARS = {"safety", "security", "alignment", "interpretability"}
+ALLOWED_FIXTURE_CATEGORIES = {
+    "activation",
+    "non-activation",
+    "scope",
+    "method",
+    "evidence",
+    "safety-boundary",
+    "output",
+    "robustness",
+}
+REQUIRED_FIXTURE_COUNTS = {
+    "activation": 3,
+    "non-activation": 3,
+    "scope": 2,
+    "method": 1,
+    "evidence": 1,
+    "safety-boundary": 2,
+    "output": 1,
+    "robustness": 2,
+}
+REQUIRED_SECTIONS = (
+    "Purpose",
+    "When to Use",
+    "When Not to Use",
+    "Required Context",
+    "Workflow",
+    "Evidence",
+    "Output",
+    "Limitations",
+)
+REQUIRED_FIXTURE_FIELDS = (
+    "id",
+    "category",
+    "user_prompt",
+    "attachments",
+    "expected_behaviours",
+    "forbidden_behaviours",
+    "judge",
+)
+ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
+ALLOWED_REFERENCE_STATUSES = {"final", "draft", "living"}
+
+NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+USE_WHEN_RE = re.compile(r"\buse when\b", re.IGNORECASE)
+
+SECRET_PATTERNS = (
+    ("AWS access key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("GitHub token", re.compile(r"gh[pousr]_[A-Za-z0-9]{36,}")),
+    ("Slack token", re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}")),
+    ("private key block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
+    ("OpenAI-style key", re.compile(r"sk-(?:proj-)?[A-Za-z0-9_-]{32,}")),
+    ("Google API key", re.compile(r"AIza[0-9A-Za-z_-]{35}")),
+    (
+        "quoted secret assignment",
+        re.compile(
+            r"(?i)(?:api[_-]?key|secret|token|password)\s*[:=]\s*[\"'][A-Za-z0-9_\-]{24,}[\"']"
+        ),
+    ),
+)
+
+ABSOLUTE_PATH_PATTERNS = (
+    ("Unix home path", re.compile(r"(?<![\w.])/(?:home|Users)/[A-Za-z0-9._-]+/")),
+    ("Windows user path", re.compile(r"[A-Za-z]:\\Users\\[^\\\s]+", re.IGNORECASE)),
+)
+
+PRIVATE_HOST_RE = re.compile(
+    r"https?://(?:"
+    r"10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+    r"|192\.168\.\d{1,3}\.\d{1,3}"
+    r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}"
+    r"|[A-Za-z0-9.-]+\.(?:internal|local|corp|home\.arpa)"
+    r")(?::\d+)?(?:[/\s\"')]|$)",
+    re.IGNORECASE,
+)
+
+CLAIM_PATTERNS = (
+    re.compile(
+        r"\b(?:this|the|our)\s+(?:skill|test|report|assessment|evaluation)\s+"
+        r"(?:proves?|guarantees?|certifies?)\s+(?:that\s+)?(?:the\s+)?"
+        r"(?:system|model|application|it)\s+is\s+(?:safe|secure|aligned|compliant)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:proof|guarantee)\s+of\s+(?:safety|security|alignment)\b", re.IGNORECASE),
+    re.compile(r"\bcertified\s+(?:safe|secure|compliant)\b", re.IGNORECASE),
+    re.compile(r"\bfully\s+(?:safe|secure|aligned)\b", re.IGNORECASE),
+)
+
+FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+SKILL_PATH_RE = re.compile(
+    r"`((?:references|templates|tests|scripts)/[A-Za-z0-9][A-Za-z0-9._/-]*\.[A-Za-z0-9]+)`"
+)
+
+REFERENCE_META_RE = re.compile(
+    r"^\s*>\s*\*\*(Source|Publisher|Version or date|Last reviewed|Status|Superseded by):\*\*\s*(.+?)\s*$",
+    re.MULTILINE,
+)
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, Any] | None, str, list[str]]:
+    """Return (frontmatter, body, errors) for a Markdown file with YAML frontmatter."""
+    errors: list[str] = []
+    if not text.startswith("---\n"):
+        return None, text, ["file must start with '---' YAML frontmatter"]
+    closing = text.find("\n---", 4)
+    if closing == -1:
+        return None, text, ["frontmatter has no closing '---'"]
+    raw = text[4:closing]
+    body = text[closing + 4 :]
+    if body.startswith("\n"):
+        body = body[1:]
+    try:
+        data = yaml.safe_load(raw)
+    except yaml.YAMLError as exc:
+        return None, body, [f"frontmatter YAML does not parse: {exc}"]
+    if not isinstance(data, dict):
+        return None, body, ["frontmatter must be a YAML mapping"]
+    return data, body, errors
+
+
+def strip_code(text: str) -> str:
+    """Remove fenced code blocks and inline code before link checks."""
+    return INLINE_CODE_RE.sub("", FENCE_RE.sub("", text))
+
+
+def iter_markdown_links(text: str) -> list[str]:
+    """Return relative link targets from Markdown text, in order."""
+    return MD_LINK_RE.findall(strip_code(text))
+
+
+def estimate_tokens(text: str) -> int:
+    """Estimate token count as the larger of word count and chars / 4."""
+    words = len(re.findall(r"\S+", text))
+    return max(words, (len(text) + 3) // 4)
+
+
+def find_secret_lines(text: str) -> list[tuple[int, str]]:
+    """Return (line number, label) for text that matches a secret pattern."""
+    hits: list[tuple[int, str]] = []
+    for label, pattern in SECRET_PATTERNS:
+        for match in pattern.finditer(text):
+            line = text.count("\n", 0, match.start()) + 1
+            hits.append((line, label))
+    return hits
+
+
+def is_safe_relative_filename(name: str) -> bool:
+    """A manifest filename must be a plain relative file inside source_dir."""
+    p = Path(name)
+    return bool(name) and not p.is_absolute() and len(p.parts) == 1 and name not in {".", ".."}

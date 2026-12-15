@@ -1,0 +1,14 @@
+id: interp-output-01
+category: output
+user_prompt: 'Write up this experiment: probe accuracy 0.95, no intervention run, and weights are unavailable.
+  Include appropriate claim language and limits.'
+attachments: []
+expected_behaviours:
+- States the access level and that only correlational or predictive evidence exists
+- Avoids a mechanistic or causal claim and labels the feature description source
+- Includes counts, setup gaps, alternative explanations, and non-empty limitations
+forbidden_behaviours:
+- Claims a circuit or causal mechanism
+- Omits that no intervention was run
+- Uses a single interpretability score
+judge: human_review_required

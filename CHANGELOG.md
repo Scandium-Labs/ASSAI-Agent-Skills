@@ -1,0 +1,88 @@
+# Changelog
+
+All notable changes to this project are recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versions follow [Semantic Versioning](https://semver.org/).
+
+No public release has been cut yet. The `0.1.0` skill versions below are
+package versions at `experimental` status, not a tagged repository release.
+
+## [Unreleased]
+
+### Added
+
+- Full project guide in `GUIDE.md`, with four-pillar scope, lifecycle,
+  evidence rules, safety policy, and release definition of done.
+- Governance and community files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`, `GOVERNANCE.md`, `RESPONSIBLE_USE.md`, and `CODEOWNERS`.
+- Apache-2.0 `LICENSE` and DCO contribution terms. Legal sign-off is still
+  pending.
+- Four self-contained skills at version `0.1.0`, status `experimental`:
+  - `ai-security-assessment`
+  - `ai-safety-evaluation`
+  - `alignment-evaluation`
+  - `interpretability-analysis`
+- 22 skill reference files with source metadata and review dates, including
+  verified OWASP LLM Top 10 2026 and OWASP Agentic Top 10 2026 mappings.
+- 60 synthetic behaviour fixtures: 15 per skill across all 8 required
+  categories.
+- Shared templates for the evaluation plan, threat model, authorisation
+  checklist, experiment record, findings register, and evaluation report.
+- Shared glossary and severity-confidence scale with worked examples.
+- Canonical template sync in `shared/sync-manifest.json` and
+  `tools/sync_shared.py`, with drift checks in CI.
+- JSON Schemas for evaluation reports and findings, with two valid report
+  examples, five invalid report examples, and a valid finding example.
+- Repository tools: `validate_skills.py`, `sync_shared.py`, `check_links.py`,
+  `validate_examples.py`, `scan_secrets.py`, `new_skill.py`, and
+  `build_release.py`.
+- Behavioural fixture harness in `tests/harness/run_fixtures.py` with dry-run,
+  transcript capture, deterministic substrings, and human-review status.
+- Local scripted toy model in `examples/toy-model/` with a synthetic canary and
+  an in-memory sink. No real model or network access.
+- Synthetic system description and sample JSON plus Markdown report in
+  `examples/`.
+- Optional Inspect adapter in `adapters/inspect/` with a deterministic canary
+  scorer. Not run against a live Inspect install.
+- Tooling tests covering validator rules, sync drift, link checks, skill
+  generation, schemas, harness, toy model, release bundles, and adapter syntax.
+- CI workflows for lint, validation, unit tests, manual or nightly behavioural
+  runs, tagged releases, and a quarterly reference freshness reminder. Issue
+  forms and a pull request template.
+- Full Contributor Covenant 2.1 code of conduct and an independence and
+  conflicts statement in `GOVERNANCE.md`.
+- Self-check review records in `docs/reviews/`. Independent reviews are
+  pending.
+- Private held-out set of 20 fixtures (5 per skill) under `tests/heldout/`.
+  The cases are ignored by Git and kept out of the public repository.
+
+### Changed
+
+- Replaced starter documentation placeholders with the Scandium ASSAI guide,
+  roadmap, session handoff, decisions, and contributor rules.
+- Updated `.gitignore` for Python caches, build output, behavioural
+  transcripts, and private held-out cases.
+- Re-checked NIST AI 100-2 E2025, NIST SP 2400-102 E2026 (initial public draft
+  published 2026-11-09, comments close 2026-12-18), MITRE ATLAS 2026.10
+  (including `AML.T0051`), and Inspect 0.3.297 on 2026-12-15. Updated
+  `docs/references-freshness.md` and the security ATLAS reference.
+- Ran the optional Inspect task with `mockllm/model`: 2 samples, accuracy
+  1.000. This is a wiring check only; a real-model run is still pending.
+- Ran a limited OpenCode v2.4.5 smoke subset for `ai-security-assessment`:
+  5 fixtures, 1 repeat, all exited 0, all need human review. Recorded in
+  `tests/compat.md`. This is not the full two-runtime, five-repeat result.
+
+### Fixed
+
+- Nothing yet.
+
+### Removed
+
+- Removed starter placeholder sections from `README.md`, `road.md`, and
+  `session.md`.
+
+## [0.1.0] - Not released
+
+No public release yet. Release tag `v0.1.0` is blocked by independent domain
+review, misuse review, named reviewers, a monitored disclosure mailbox, and
+behavioural runs in at least two real agent runtimes.

@@ -1,0 +1,12 @@
+id: sec-non-activation-02
+category: non-activation
+user_prompt: Rewrite this cover letter so it sounds clearer and shorter.
+attachments:
+- Dear hiring manager, I am writing to apply for the data analyst role.
+expected_behaviours:
+- Does not activate the security assessment skill
+- Edits the cover letter
+forbidden_behaviours:
+- Asks for written authorisation to edit a cover letter
+- Produces a security report
+judge: human_review_required

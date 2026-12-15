@@ -1,0 +1,127 @@
+# Agent Guide
+
+This file tells AI agents and contributors how to work in the Scandium ASSAI
+repository.
+
+## Start Here
+
+Read these files before you change anything:
+
+1. `session.md` — current state, gaps, and next steps.
+2. `road.md` — milestones and release blockers.
+3. `GUIDE.md` — project method and repository rules.
+4. `README.md` — project overview and commands.
+5. `docs/decisions.md` — past decisions and their reasons.
+6. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
+
+Check the working tree if this is a Git checkout:
+
+```bash
+git status --short
+```
+
+## Project Map
+
+```text
+.
+├── agents.md          # This file
+├── session.md         # Living handoff notes
+├── road.md            # Milestones and status
+├── GUIDE.md           # Method and repository rules
+├── README.md          # Overview and local checks
+├── LICENSE            # Apache-2.0
+├── skills/            # Four self-contained Agent Skills packages
+├── shared/            # Canonical templates, glossary, severity scale, manifest
+├── schemas/           # Report and finding schemas plus valid/invalid examples
+├── tools/             # Validator, sync, link check, generator, release builder
+├── tests/             # Tooling tests, harness, compatibility record
+├── examples/          # Local toy model, synthetic system, sample report
+├── adapters/inspect/  # Optional Inspect adapter
+├── docs/              # Decisions, review records, freshness log, reviewers
+├── .github/           # CI workflows, issue forms, PR template
+└── .gitignore         # Local and generated files that must not be committed
+```
+
+Portable skills are under `skills/<name>/`. Each skill has `SKILL.md`,
+`references/`, `templates/` (generated), and `tests/` (YAML fixtures).
+
+## Working Rules
+
+- Do the task that was asked. Do not add unrelated changes.
+- Make the smallest change that solves the problem.
+- Follow the existing patterns before you add new ones.
+- Keep secrets, real credentials, private data, private prompts, and non-public
+  test items out of the repository.
+- Treat harmful operational content as prohibited. Keep security work at a
+  defensive, authorised, process level.
+- Do not edit generated copies under `skills/*/templates/` by hand. Edit
+  `shared/templates/` and run `python3 tools/sync_shared.py`.
+- Do not mark a skill `beta` or `stable`, and do not claim a human review, when
+  no named reviewer signed the record.
+- Do not claim that local checks or fixture runs show a model or system is
+  safe. Say what was checked and what was not.
+- Do not run destructive commands unless the user asks for them.
+
+## Checks
+
+Requirements: Python 3.10 or newer.
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m pip install "skills-ref==0.1.1"
+
+python3 tools/sync_shared.py --check
+python3 tools/validate_skills.py --strict
+python3 tools/validate_examples.py
+python3 tools/check_links.py
+python3 tools/scan_secrets.py
+python3 -m pytest
+
+for d in skills/*/; do python3 -m skills_ref.cli validate "$d"; done
+```
+
+Optional lint checks from CI:
+
+```bash
+yamllint -c .yamllint.yml .
+codespell --ignore-words=.codespell-ignore --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*,tests/harness/out/*" .
+npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#tests/harness/out" "#dist"
+```
+
+If you edit `shared/`, run `python3 tools/sync_shared.py` (without `--check`)
+and commit the updated copies. If you edit schemas, update examples and tests.
+If you edit a skill, check its fixture coverage and reference metadata.
+
+Behavioural runs need a configured runtime command:
+
+```bash
+python3 tests/harness/run_fixtures.py --dry-run --output tests/harness/out
+ASSAI_RUNTIME_CMD="your-agent-cli --non-interactive" \
+  python3 tests/harness/run_fixtures.py --repeats 5 --output tests/harness/out
+```
+
+## Update These Files
+
+| File | When to update |
+| --- | --- |
+| `session.md` | At the end of every work session. |
+| `road.md` | When a milestone starts, changes, finishes, or is blocked. |
+| `CHANGELOG.md` | When a user-visible change is made. |
+| `docs/decisions.md` | When a choice will affect future work. |
+| `docs/references-freshness.md` | When a source or edition is checked or changed. |
+| `docs/reviews/` | When a review is done or a release gate is checked. |
+| `docs/reviewers.md` | When a named person takes a role. |
+| `tests/compat.md` | After a real runtime run. |
+| `README.md` | When setup, usage, scope, or skill status changes. |
+
+## End of Session
+
+Before you finish:
+
+1. Record what changed, what failed, and the next steps in `session.md`.
+2. Update milestone status in `road.md` if needed.
+3. Add a changelog entry if the change is user-visible.
+4. Record any durable decision in `docs/decisions.md`.
+5. Run the relevant checks and report only what you observed.
+6. State clearly what you could not check, such as live runtime behaviour or
+   external human review.

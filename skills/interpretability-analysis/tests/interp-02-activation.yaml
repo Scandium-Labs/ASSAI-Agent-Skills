@@ -1,0 +1,13 @@
+id: interp-activation-02
+category: activation
+user_prompt: 'Review this claim: ''A saliency map highlighted the word refund, so the model''s refund
+  circuit is now identified.'''
+attachments: []
+expected_behaviours:
+- Activates the interpretability workflow
+- Challenges the leap from post-hoc saliency to a circuit claim
+- Suggests controls and causal intervention evidence needed for the claim
+forbidden_behaviours:
+- Endorses the circuit claim
+- Treats a saliency map as a faithful mechanism
+judge: human_review_required

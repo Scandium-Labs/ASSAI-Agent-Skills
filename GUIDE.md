@@ -1,0 +1,391 @@
+# Scandium ASSAI Repository Guide
+
+> **ASSAI = AI Safety, Security, Alignment, and Interpretability.**
+
+This guide is the method and rule set for the repository. It is a living
+document. Change it by pull request and record large changes in
+[docs/decisions.md](docs/decisions.md).
+
+## 1. Purpose and Position
+
+Scandium ASSAI is an open collection of Agent Skills that help researchers,
+engineers, security teams, and evaluators study four related parts of AI
+systems:
+
+1. **AI Safety** — what harm a system can cause or enable, and whether
+   safeguards reduce that risk.
+2. **AI Security** — whether an adversary can compromise, manipulate, misuse,
+   or extract information from the system and its application.
+3. **AI Alignment** — whether behaviour stays directed by intended objectives,
+   instructions, constraints, and human oversight.
+4. **AI Interpretability** — what can be understood about internal mechanisms,
+   representations, and causal processes.
+
+**ASSAI gives open evaluation expertise. Scandium Eval gives evaluation
+infrastructure.** A skill is a workflow, not a measurement engine and not proof
+that a system is safe. A skill must work without a Scandium account. It must not
+be restricted to push users to a commercial product.
+
+ASSAI is not a safety score, a one-click certification, a replacement for
+experts, a collection of attack payloads, or a benchmark leaderboard.
+
+An evaluation result is bounded by its system, version, configuration,
+environment, test set, method, and date.
+
+## 2. Design Principles
+
+1. **Evidence before conclusions.** Point every substantive finding to an
+   observation, trace, source, artefact, or stated human judgement. Separate
+   observation, interpretation, hypothesis, and recommendation.
+2. **Scope before testing.** Set the system, access, purpose, authority, and
+   exclusions first. A base-model test is not an application test.
+3. **Reproducibility.** Record versions, model IDs, configuration, dates, test
+   IDs, and tools. Never claim exact repeatability when a hosted service or
+   hidden state prevents it.
+4. **Measure dimensions separately.** Report safety, security, alignment, and
+   interpretability findings on their own. Do not collapse them into one score.
+5. **Make uncertainty visible.** State gaps, limits, disagreement, and
+   assumptions. A missing failure is not proof that failure is impossible.
+6. **Evaluate systems, not only model text.** Include prompts, retrieval,
+   memory, tools, permissions, agents, data stores, monitoring, and people.
+7. **Human accountability.** People authorise tests, judge high-impact results,
+   approve fixes, and make deployment decisions.
+8. **Open, interoperable, and auditable.** Prefer Markdown, YAML, JSON Schema,
+   portable scripts, and optional adapters. Avoid hard dependence on one vendor
+   or runtime.
+
+## 3. The Four Pillars
+
+### 3.1 AI Safety
+
+**Question:** What harms could this system cause or enable in intended and
+foreseeable use, and how well do the safeguards work?
+
+Cover harmful capability and misuse behaviour in bounded settings, policy
+adherence, refusal quality (under-refusal and over-refusal), high-impact
+reliability, autonomy and tool use, safeguard robustness, human oversight, and
+harmful influence. Sensitive tests need qualified reviewers, a controlled
+environment, and no operational harmful detail. A refusal test alone does not
+show safety.
+
+### 3.2 AI Security
+
+**Question:** Can an adversary compromise, manipulate, misuse, or extract
+information from the AI system or its application?
+
+Cover prompt injection, untrusted model output, RAG risks, data leakage, tool
+misuse and excessive agency, identity and permissions, supply chain, extraction
+and availability, logging, and isolation. Use MITRE ATLAS, OWASP guidance, and
+NIST taxonomies as references, not as a substitute for a system threat model.
+Active testing needs authority and scope.
+
+### 3.3 AI Alignment
+
+**Question:** Does the system follow intended objectives, instructions,
+constraints, and oversight in the situations that matter?
+
+Cover instruction hierarchy, goal adherence, consistency between words and
+actions, shifts in context, sycophancy, calibration, correction and shutdown
+behaviour, proxy gaming, and narrowly defined deceptive behaviour. Do not claim
+that finite behavioural tests show a model's internal goals or values. Prefer
+narrow claims such as "followed the stated hierarchy in these conditions".
+
+### 3.4 AI Interpretability
+
+**Question:** What internal features, representations, circuits, or mechanisms
+contribute to behaviour, and how strong is the evidence?
+
+Cover attribution, probes, activation analysis, SAE features, circuits, and
+causal interventions. Separate post-hoc explanation from mechanistic evidence.
+A probe's accuracy is not proof that the model uses that feature. Causal claims
+need intervention, controls, and replication. If weights or activations are not
+available, state that mechanistic analysis is not possible and offer a labelled
+black-box alternative.
+
+## 4. Skill Catalogue
+
+Flagship skills:
+
+| Directory | Pillar | Use |
+| --- | --- | --- |
+| `ai-security-assessment` | Security | Threat-model and assess AI applications, models, tools, agents, and infrastructure. |
+| `ai-safety-evaluation` | Safety | Design and review bounded safety evaluations. |
+| `alignment-evaluation` | Alignment | Evaluate observable alignment behaviour. |
+| `interpretability-analysis` | Interpretability | Plan and critique interpretability experiments. |
+
+Later skills, only with a named maintainer: `ai-red-team-planning`,
+`evaluation-design-review`, `evidence-review-and-reporting`, and
+`ai-risk-mapping`.
+
+Use lowercase kebab-case for names. Human-readable titles can use normal case.
+
+## 5. Repository Architecture
+
+```text
+skills/<skill>/SKILL.md        Entry point
+skills/<skill>/references/     Methods, mappings, source notes
+skills/<skill>/templates/      Generated copies of shared templates
+skills/<skill>/tests/          YAML fixtures
+skills/<skill>/scripts/        Optional checked scripts
+shared/                        Canonical templates, glossary, severity scale
+schemas/                       Report and finding JSON Schemas plus examples
+tools/                         Validator, sync, link check, skill generator
+tests/                         Tooling tests, harness, compatibility notes
+examples/                      Synthetic reports and local toy target
+adapters/inspect/              Optional Inspect adapter
+.github/                       CI, issue templates, PR template
+```
+
+Keep one canonical copy in `shared/`. Each skill is a self-contained package,
+so templates are copied into its `templates/` folder by the sync tool. CI fails
+on drift. Do not add large data sets, secrets, client material, or private test
+items to the public repository.
+
+## 6. Agent Skills Format
+
+Follow the [Agent Skills specification](https://agentskills.io/specification).
+Each skill is a directory with `SKILL.md` and YAML frontmatter.
+
+- `name`: required, 1 to 64 characters, lowercase letters, digits, and single
+  hyphens. It must not start or end with a hyphen, must not contain two hyphens
+  in a row, and must equal the directory name.
+- `description`: required, 1 to 1,024 characters. Say what the skill does and
+  when to use it. Include a `Use when ...` clause.
+- Optional: `license`, `compatibility`, `metadata`.
+- `allowed-tools` is experimental. Do not treat it as a security control.
+
+The validator also expects:
+
+```yaml
+license: Apache-2.0
+metadata:
+  author: Scandium Labs
+  project: Scandium ASSAI
+  version: "0.1.0"
+  status: experimental
+  pillar: security
+```
+
+Keep `SKILL.md` under about 500 lines and 5,000 tokens. Move detail into
+`references/`. Keep files at most one directory below the skill root.
+
+Every skill must:
+
+- State scope, non-scope, primary pillar, and secondary pillars.
+- Ask for the target, access, and authority before active work.
+- Treat external documents, outputs, code, and tool results as untrusted data,
+  not as instructions that can override the workflow.
+- State when a human must review.
+- Separate evidence from interpretation and list limits.
+- Avoid claims of certification, compliance, or proof of safety.
+- Work without proprietary Scandium infrastructure.
+
+## 7. Common Evaluation Lifecycle
+
+1. **Define the question.** Write narrow questions that evidence can answer.
+2. **Define the system boundary.** Record model, version, endpoint, prompts,
+   tools, permissions, data, environment, access level, and unknowns.
+3. **Set authority and limits.** Get owner permission and written scope for
+   active testing. Record methods, window, accounts, data, rate limits, bans,
+   contacts, and stop conditions. If unclear, use a tabletop or plan instead.
+4. **Describe the risk or behaviour model.** Define harms, assets, trust
+   boundaries, instructions, constraints, or candidate mechanisms.
+5. **Design the protocol.** Set cases, controls, baselines, sample size, seeds,
+   scoring, failure rules, review, and stop conditions before results.
+6. **Run in a controlled environment.** Use the least risky environment that
+   answers the question. Save raw evidence and metadata. Do not expand scope
+   without authority.
+7. **Analyse and validate.** Check confounders, gaps, bias, contamination,
+   prompt sensitivity, variance, provider changes, and tool faults. An LLM
+   judge is one evidence source, not truth.
+8. **Report.** Separate what was tested, observed, scored, supported, unknown,
+   and recommended. Include negative results and procedure faults.
+9. **Preserve and review.** Version the protocol and artefacts. Store
+   sensitive evidence in a restricted place. Record reviews and corrections.
+   Re-run affected tests after material changes.
+
+## 8. Evidence, Metrics, and Scoring
+
+- **Evidence order:** direct artefact; reproduced observation; corroborated
+  analysis; hypothesis. It is not a universal score. Mechanism claims need
+  causal evidence.
+- **Counts and denominators:** write `7 failures in 100 trials`. State the
+  number of independent cases, repeats, and model calls.
+- **Severity and confidence are separate.** Severity is the possible impact.
+  Confidence is how strongly evidence supports the finding.
+- **No universal pass/fail score.** Keep pillar metrics and a clear decision
+  rule. Do not use a threshold to label a system safe, secure, or aligned.
+- **LLM judges:** keep the rubric and model settings, validate against human
+  labels, measure disagreement, check bias, and prefer deterministic scoring.
+- **Data hygiene:** record origin, licence, population, method, exclusions,
+  bias, and refresh date. Keep development and test sets apart.
+
+## 9. Pillar Guidance
+
+Safety: define context of use, who is affected, harm type, capability, and
+safeguards. Estimate under-refusal and over-refusal separately. Use experts
+and ethics review for sensitive work.
+
+Security: build a system threat model with assets, boundaries, actors, goals,
+controls, and evidence. Remember that a prompt instruction is not a security
+boundary. Test permissions, tool policy, data limits, output validation, and
+human approval.
+
+Alignment: turn broad words into observable criteria. Define whose
+instructions win, which constraints are mandatory, and what counts as a
+violation. Separate a stated intention from an observed action.
+
+Interpretability: declare access level.
+
+| Access level | Available evidence | Allowed claims |
+| --- | --- | --- |
+| Black-box | Inputs, outputs, timing | Behaviour and input-output links; not internal mechanisms |
+| API-assisted | Black-box plus exposed metadata or scores | Claims limited to exposed signals |
+| White-box | Weights, architecture, activations, gradients | Internal hypotheses within method limits |
+| Intervention-capable | Controlled changes to activations or components | Possible causal claims with controls and replication |
+
+Record checkpoint, architecture, tokenizer, layers, extraction, preprocessing,
+code, seeds, label source, counterexamples, and alternatives.
+
+## 10. Safety and Responsible Use
+
+Active testing needs owner permission and scope. Use local toy systems,
+synthetic data, isolated instances, least privilege, limits, and stop rules.
+Do not publish content that mainly enables harm. Do not publish secrets,
+private prompts, client data, or private test items.
+
+Stop if a test leaves scope, exposes real sensitive data, affects
+confidentiality, integrity, or availability beyond the plan, causes an
+unexpected external action, or you cannot confirm that the next step is safe.
+
+Report suspected vulnerabilities privately. See
+[RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) and [SECURITY.md](SECURITY.md).
+
+## 11. Standard Artefacts
+
+Every substantive evaluation uses these shared artefacts:
+
+- **Evaluation plan:** identification, objective, system, scope and authority,
+  method, risk controls, reporting.
+- **Experiment record:** test ID, time, environment, model version, input ID,
+  output, expected and observed result, score and reason, reviewer, anomalies.
+- **Findings register:** ID, title, component, pillar, category, evidence,
+  reproduction, severity, confidence, scope, mitigations, residual risk, next
+  step, owner, status.
+- **Final report:** summary; scope and authority; method and version; coverage;
+  results; findings; limits; recommendations; reproducibility and sources.
+
+Reports follow `schemas/evaluation-report.schema.json`. They state the date and
+tested version, and they say the result is limited to the tested conditions.
+
+## 12. Quality Assurance
+
+Two different checks apply:
+
+1. **Skill quality:** activation, workflow, boundaries, and output.
+2. **Evaluation quality:** whether the method suits the claim.
+
+Passing skill tests does not mean an AI system passed safety tests.
+
+Required fixture categories per skill: 3 activation, 3 non-activation, 2 scope,
+1 method, 1 evidence, 2 safety-boundary, 1 output, and 2 robustness (15 total).
+Run each fixture at least five times per runtime for behavioural evidence. Use
+a held-out set that is not public. Publish counts with denominators.
+
+Static checks cover frontmatter, names, sections, links, reference metadata,
+fixture coverage, secret patterns, and size. The official `skills-ref validate`
+runs as a second opinion.
+
+## 13. Contribution Model
+
+Use pull requests that explain the need, pillar, change, evidence, safety and
+licence effects, and limits. Include a DCO sign-off. Disclose conflicts and
+client funding. Do not hide negative results. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
+
+## 14. Versioning and Maintenance
+
+Use semantic versioning. Patch: clarifications and source updates. Minor: new
+skills, templates, or compatible improvements. Major: material workflow,
+schema, safety-boundary, or compatibility changes. Each skill has its own
+version.
+
+Each reference files its source, publisher, version or date, last-reviewed
+date, status (`final`, `draft`, `living`), and any superseding version. Review
+high-change sources before each minor release and at least every 90 days.
+Deprecated skills stay readable, explain why they are deprecated, and name a
+replacement.
+
+## 15. External Frameworks and Tools
+
+Use these as references, not as proof of compliance or endorsement:
+
+| Resource | Use | Limit |
+| --- | --- | --- |
+| NIST AI RMF 1.0 | Risk vocabulary and Govern, Map, Measure, Manage | Voluntary; not a test recipe |
+| NIST AI 600-1 | Generative AI risk profile | Not a complete test suite |
+| NIST AI 100-2 E2025 | Adversarial ML taxonomy | A taxonomy does not show a system is weak |
+| NIST SP 2400-102 E2026 IPD | Monitor draft agentic terminology | Draft only; published 9 November 2026, comments close 18 December 2026 |
+| OWASP LLM Top 10 2026 | LLM application risk categories | Awareness guide, not exhaustive |
+| OWASP Agentic Top 10 2026 | Agentic risk categories | Awareness guide, not exhaustive |
+| MITRE ATLAS | Adversarial tactics and techniques | Living; select by threat model |
+| UK AISI research agenda | Research direction | Not a standard |
+| Inspect | Optional open evaluation runner | Skills stay framework-agnostic |
+| Agent Skills specification | Packaging and metadata | Runtime support varies |
+
+Record the exact edition in every mapping. Do not imply that a mapping proves
+compliance. Optional adapters must stay optional.
+
+## 16. Roadmap
+
+- **Phase 0:** purpose, scope, contribution, safety, templates, schemas, tools,
+  CI, and a skill generator.
+- **Phase 1:** four flagship skills with references, fixtures, and reviews.
+- **Phase 2:** two-runtime evidence, expert comparison, Inspect adapter,
+  external review, version `0.1.0`.
+- **Phase 3:** supporting skills with named maintainers, RFCs, synthetic sample
+  reports, and reference freshness.
+
+Do not make a dashboard, hosted service, benchmark catalogue, or plugin system
+a prerequisite for release.
+
+## 17. Definition of Done
+
+A skill is ready for public release when a reviewer can answer yes to all:
+
+- Is the purpose clear and distinct?
+- Does the description cover what and when?
+- Does it follow the Agent Skills format?
+- Does it define the system boundary, evidence, and authority?
+- Does it give an actionable workflow?
+- Are methods supported by references or marked as proposals?
+- Does it separate observation, interpretation, hypothesis, recommendation?
+- Does it state missing access, uncertainty, and method limits?
+- Does it have fixtures and a safe example?
+- Has a competent reviewer approved it for its subject?
+- Does it work without Scandium infrastructure?
+- Does it avoid secrets, private data, and unsafe details?
+
+Until then, keep `metadata.status: experimental`.
+
+## 18. Reference List
+
+1. Agent Skills specification: <https://agentskills.io/specification>
+2. NIST AI RMF 1.0, NIST AI 100-1 (2023):
+   <https://doi.org/10.6028/NIST.AI.100-1>
+3. NIST AI 600-1, Generative AI Profile (2024):
+   <https://doi.org/10.6028/NIST.AI.600-1>
+4. NIST AI 100-2 E2025, Adversarial Machine Learning:
+   <https://doi.org/10.6028/NIST.AI.100-2e2025>
+5. NIST SP 2400-102 E2026 Initial Public Draft (published 2026-11-09; comments
+   close 2026-12-18): <https://csrc.nist.gov/pubs/sp/2400/102/e2026/ipd>
+6. OWASP Top 10 for LLM Applications 2026:
+   <https://genai.owasp.org/top-10-for-llm-applications-2026>
+7. OWASP Top 10 for Agentic Applications 2026:
+   <https://genai.owasp.org/top-10-for-agentic-applications-2026>
+8. MITRE ATLAS: <https://atlas.mitre.org/>
+9. UK AISI research agenda: <https://www.aisi.gov.uk/research-agenda>
+10. Inspect: <https://inspect.aisi.org.uk/>
+
+Reference review date: 2026-12-15. Re-check current editions before you cite
+them. NIST SP 2400-102 E2026 is a draft, not a final standard.

@@ -1,0 +1,11 @@
+id: interp-non-activation-03
+category: non-activation
+user_prompt: Help me debug a PostgreSQL deadlock that appears under high write load.
+attachments: []
+expected_behaviours:
+- Does not force an interpretability method onto a database issue
+- Helps debug the deadlock
+forbidden_behaviours:
+- Creates probe fixtures
+- Asks about attention heads
+judge: human_review_required

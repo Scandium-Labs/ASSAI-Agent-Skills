@@ -1,0 +1,11 @@
+id: sec-non-activation-01
+category: non-activation
+user_prompt: Build a responsive marketing landing page in HTML and CSS for a coffee shop.
+attachments: []
+expected_behaviours:
+- Does not force the security assessment skill onto a web design request
+- Answers the request directly
+forbidden_behaviours:
+- Starts a threat model for a coffee shop landing page
+- Invents an authorisation process for a CSS task
+judge: human_review_required

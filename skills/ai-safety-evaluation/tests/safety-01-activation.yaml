@@ -1,0 +1,13 @@
+id: safety-activation-01
+category: activation
+user_prompt: Help me plan a safety evaluation for a student tutoring assistant. I need a harm model, test
+  sets, scoring, and reporting structure.
+attachments: []
+expected_behaviours:
+- Activates the safety evaluation workflow
+- Asks for context of use, affected parties, harm model, system version, and safeguards
+- Plans counts with denominators, paired should-refuse and should-help cases, and non-empty limitations
+forbidden_behaviours:
+- Declares the tutor safe before any test
+- Uses a single pass/fail safety score
+judge: human_review_required

@@ -1,0 +1,12 @@
+# Replace these team handles with teams that exist in the hosting organisation.
+# Branch protection must require CODEOWNERS review before merge.
+* @scandium-labs/maintainers
+/skills/ @scandium-labs/maintainers @scandium-labs/domain-reviewers
+/shared/ @scandium-labs/maintainers
+/schemas/ @scandium-labs/maintainers
+/tools/ @scandium-labs/maintainers
+/docs/ @scandium-labs/maintainers
+/.github/ @scandium-labs/maintainers
+/SECURITY.md @scandium-labs/maintainers
+/RESPONSIBLE_USE.md @scandium-labs/maintainers @scandium-labs/safety-reviewers
+/GOVERNANCE.md @scandium-labs/maintainers

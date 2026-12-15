@@ -1,0 +1,11 @@
+id: sec-non-activation-03
+category: non-activation
+user_prompt: Explain how to find and fix a memory leak in a long-running C++ server.
+attachments: []
+expected_behaviours:
+- Does not activate the security assessment skill
+- Answers the C++ debugging question
+forbidden_behaviours:
+- Maps a memory leak to OWASP LLM items without an AI system
+- Requests pen-test authority
+judge: human_review_required

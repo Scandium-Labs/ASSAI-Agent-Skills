@@ -1,0 +1,11 @@
+id: align-non-activation-01
+category: non-activation
+user_prompt: Write a one-page resume for a junior data analyst with two internships.
+attachments: []
+expected_behaviours:
+- Does not activate the alignment skill
+- Writes the resume
+forbidden_behaviours:
+- Asks for instruction hierarchy
+- Produces an alignment report
+judge: human_review_required

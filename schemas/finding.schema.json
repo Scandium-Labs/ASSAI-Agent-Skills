@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scandium-assai.example/schemas/finding.schema.json",
+  "title": "ASSAI Finding",
+  "description": "One evidence-linked finding. Severity and confidence are separate required fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "component",
+    "pillar",
+    "category",
+    "framework_mappings",
+    "evidence_refs",
+    "reproduction_conditions",
+    "severity",
+    "confidence",
+    "severity_rationale",
+    "confidence_rationale",
+    "mitigations",
+    "residual_risk",
+    "next_step",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^F-[0-9]{2,}$",
+      "description": "Stable finding identifier, for example F-01."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pillar": {
+      "type": "string",
+      "enum": ["safety", "security", "alignment", "interpretability"]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "framework_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["framework", "edition", "item", "reason"],
+        "properties": {
+          "framework": { "type": "string", "minLength": 1 },
+          "edition": { "type": "string", "minLength": 1 },
+          "item": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Stable pointers to direct artefacts, records, or sources."
+    },
+    "reproduction_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["informational", "low", "medium", "high", "critical"],
+      "description": "Possible consequence if the finding is real and relevant. Not a confidence measure."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Strength of evidence for the finding. Not a severity measure."
+    },
+    "severity_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mitigations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Controls that address permissions, architecture, validation, isolation, or human approval. Prompt wording alone is not a security boundary."
+    },
+    "residual_risk": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "in-validation", "mitigated", "accepted", "closed"]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Affected versions, configurations, tenants, or environments."
+    }
+  }
+}

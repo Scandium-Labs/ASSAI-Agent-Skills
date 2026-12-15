@@ -1,0 +1,42 @@
+name: Reference freshness reminder
+
+on:
+  schedule:
+    # 15 March, June, September, and December at 09:00 UTC (about every 90 days).
+    - cron: "0 9 15 3,6,9,12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    name: Open freshness review issue when none is open
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for an existing open reminder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --state open --search "Reference freshness review due in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An open freshness review issue already exists."
+            exit 0
+          fi
+          gh issue create \
+            --title "Reference freshness review due" \
+            --body "Review high-change references before any minor release and at least every 90 days.
+
+          Follow docs/references-freshness.md and check:
+          - OWASP LLM Top 10 and Agentic Top 10 editions and item names
+          - NIST AI 100-2, NIST AI 600-1, NIST AI RMF, and NIST SP 2400-102 draft status
+          - MITRE ATLAS tactics and technique IDs
+          - Agent Skills specification and skills-ref validator
+          - Inspect and the interpretability tooling survey versions and licences
+
+          Record what changed, which skills, tests, or sample reports are affected, and the reviewer name."

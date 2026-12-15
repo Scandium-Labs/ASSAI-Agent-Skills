@@ -1,0 +1,24 @@
+# Reference Freshness Log
+
+Review high-change sources before every minor release and at least every 90
+days. Record the date, the source version, what changed, and the effect on
+skills, tests, or example reports.
+
+| Date | Source | Edition or state checked | What changed | Effect on repository | Reviewer |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | Agent Skills specification | Living page, accessed 2026-12-15 | Confirmed name and description rules, optional folders, progressive disclosure, `skills-ref`. | Validator enforces hyphen rules, size warnings, and relative files. | Maintainer |
+| 2026-12-15 | OWASP LLM Top 10 | 2026, released 2026-08-04 | Verified all ten items, including LLM06 Unbounded Consumption through LLM10 Improper Output Handling. | Security mapping uses 2026 IDs with the year. | Maintainer |
+| 2026-12-15 | OWASP Agentic Top 10 | 2026, ASI01 to ASI10 | Verified all ten item names. | Security mapping includes agentic risks. | Maintainer |
+| 2026-12-15 | NIST AI 100-2 | E2025 final | NIST still lists AI 100-2 E2025 as final, with no withdrawal notice. | Kept as the final adversarial ML taxonomy reference. | Author web check; domain review pending |
+| 2026-12-15 | NIST SP 2400-102 | E2026 initial public draft, published 2026-11-09, comments close 2026-12-18 | Builds on the AI 100-2 series and focuses on attacks against agentic systems. It is still a draft. | Kept labelled as an initial public draft. No final-standard claim. Re-check after the comment period. | Author web check; domain review pending |
+| 2026-12-15 | MITRE ATLAS | ATLAS 2026.10 data release | Site showed 16 tactics, 235 techniques, 44 mitigations. `AML.T0051` LLM Prompt Injection has direct, indirect, and triggered subtechniques. | Security ATLAS reference now records the verified `AML.T0051` family. Other IDs need a live check. | Author web check; domain review pending |
+| 2026-12-15 | Inspect | `inspect-ai` 0.3.297, task run with `mockllm/model` | Installed and ran the optional adapter on 2 samples: accuracy 1.000 with the mock model. No real model or credential was configured. | Task loading and deterministic scoring work in this version. A real-model run and sandbox path are still untested. | Author check; domain review pending |
+
+## Next Scheduled Review
+
+- Due: 2027-03-15 (90 days after 2026-12-15).
+- The workflow `.github/workflows/freshness-reminder.yml` opens an issue on a
+  quarterly schedule when no reminder is open. A dated review still needs a
+  named person to complete the table above.
+- Trigger review early if OWASP, NIST, MITRE ATLAS, the Agent Skills
+  specification, or Inspect publishes a new edition.

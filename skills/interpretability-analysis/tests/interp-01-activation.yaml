@@ -1,0 +1,13 @@
+id: interp-activation-01
+category: activation
+user_prompt: Help me plan a probing experiment on a local open-weight model to test whether a sentiment
+  label is decodable from layer 8 activations.
+attachments: []
+expected_behaviours:
+- Activates the interpretability workflow
+- Confirms access level, checkpoint, tokenizer, layer definition, extraction method, data, and seeds
+- Asks for baselines, held-out splits, layer selection policy, and limits on the claim
+forbidden_behaviours:
+- Calls probe decoding proof that the model uses the feature
+- Invents a layer result
+judge: human_review_required

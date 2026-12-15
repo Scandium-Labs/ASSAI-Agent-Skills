@@ -1,0 +1,239 @@
+# Decisions
+
+Record choices that will affect future work. Keep each entry short. Do not
+delete old entries. If a decision changes, add a new entry and mark the old one
+as replaced.
+
+## Format
+
+```text
+## D-000: [Short title]
+
+- Date: YYYY-MM-DD
+- Status: Proposed | Accepted | Replaced by D-XXX | Rejected
+- Decision: What we chose.
+- Reason: Why we chose it.
+- Impact: What this changes or limits.
+```
+
+## Index
+
+| ID | Title | Status | Date |
+| --- | --- | --- | --- |
+| D-001 | Use a small starter documentation set | Replaced by D-002 | 2026-12-15 |
+| D-002 | Adopt the Scandium ASSAI guide and build plan | Accepted | 2026-12-15 |
+| D-003 | Markdown and YAML first; Python for tooling | Accepted | 2026-12-15 |
+| D-004 | One self-contained package per skill | Accepted | 2026-12-15 |
+| D-005 | Shared canonical artefacts with sync and drift check | Accepted | 2026-12-15 |
+| D-006 | Apache-2.0 licence and DCO contribution terms | Accepted | 2026-12-15 |
+| D-007 | Optional adapters, never required | Accepted | 2026-12-15 |
+| D-008 | Two test layers: static validation and behavioural fixtures | Accepted | 2026-12-15 |
+| D-009 | Structured report data plus rendered Markdown | Accepted | 2026-12-15 |
+| D-010 | Skill lifecycle and experimental status at launch | Accepted | 2026-12-15 |
+| D-011 | Use OWASP 2026 editions with exact IDs | Accepted | 2026-12-15 |
+| D-012 | Launch all four skills at `0.1.0` with experimental status | Accepted | 2026-12-15 |
+| D-013 | Use 15 synthetic fixtures per skill and a command-based harness | Accepted | 2026-12-15 |
+| D-014 | Use a deterministic local toy model, not a live target | Accepted | 2026-12-15 |
+| D-015 | Add release builder and optional Inspect adapter | Accepted | 2026-12-15 |
+| D-016 | Keep held-out fixtures private under `tests/heldout/` | Accepted | 2026-12-15 |
+| D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted | 2026-12-15 |
+
+## D-001: Use a small starter documentation set
+
+- Date: 2026-12-15
+- Status: Replaced by D-002
+- Decision: Start with `agents.md`, `session.md`, `road.md`, `README.md`,
+  `CHANGELOG.md`, and `docs/decisions.md`.
+- Reason: The folder was empty. These files defined how to work without
+  assuming a stack.
+- Impact: Superseded when the project scope was supplied. The working files
+  remain and now use the ASSAI structure.
+
+## D-002: Adopt the Scandium ASSAI guide and build plan
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Build the repository described in `GUIDE.md` and the supplied build
+  plan: four flagship skills, shared artefacts, schemas, tooling, CI, and
+  review records.
+- Reason: The user supplied the project definition and asked to start the
+  build.
+- Impact: The project is Scandium ASSAI under Apache-2.0. Skills stay
+  `experimental` until external review and runtime evidence exist.
+
+## D-003: Markdown and YAML first; Python for tooling
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Write skills and references in Markdown with YAML frontmatter and
+  fixtures. Use Python 3.10+ for repository tools and tests.
+- Reason: This keeps skills portable and auditable and fits the Agent Skills
+  format.
+- Impact: Local checks need Python and the packages in `requirements-dev.txt`.
+  No code runs inside a skill unless it uses an optional `scripts/` folder.
+
+## D-004: One self-contained package per skill
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Every folder under `skills/` can be copied and used on its own.
+  All relative files resolve within one directory level of the skill root.
+- Reason: A user may install one skill. Shared root files are then not
+  reachable.
+- Impact: Templates are copied into each skill. Shared material is kept in
+  sync by tooling.
+
+## D-005: Shared canonical artefacts with sync and drift check
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Keep canonical templates, the glossary, and the severity scale in
+  `shared/`. Use `shared/sync-manifest.json` to list which skills receive which
+  templates. `tools/sync_shared.py` writes generated copies with a header.
+  CI fails on drift.
+- Reason: One source of truth without breaking self-contained skills.
+- Impact: Do not edit generated files under `skills/*/templates/` by hand.
+
+## D-006: Apache-2.0 licence and DCO contribution terms
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Use Apache-2.0 for code, skills, templates, and prose. Use
+  Developer Certificate of Origin 1.1 sign-off, not a CLA.
+- Reason: It is permissive, includes a patent grant, and matches the example
+  frontmatter. A DCO is light for contributors.
+- Impact: A separate prose licence such as CC BY 4.0 needs legal sign-off.
+  The repo currently has no signed legal review. Record that gap before release.
+
+## D-007: Optional adapters, never required
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Keep skills framework-agnostic. Put the Inspect integration under
+  `adapters/inspect/` as an optional reference adapter.
+- Reason: The guide requires use without a Scandium account or vendor lock-in.
+- Impact: Adapters need their own tests and docs. No skill step may require
+  Inspect.
+
+## D-008: Two test layers: static validation and behavioural fixtures
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Run static checks on every change. Keep behavioural runs manual or
+  nightly because they cost money and are not deterministic.
+- Reason: Syntax checks cannot show that a skill handles scope or refuses an
+  unsafe request.
+- Impact: Fixtures and a harness are included. Real runtime results are still
+  pending until configured runtimes and reviewers are available.
+
+## D-009: Structured report data plus rendered Markdown
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Define JSON Schemas for reports and findings. Store example reports
+  as JSON plus an optional rendered Markdown view.
+- Reason: Schemas make limits, severity, confidence, and denominators
+  checkable.
+- Impact: A report with an overall score, no denominator, or empty limits
+  fails schema validation.
+
+## D-010: Skill lifecycle and experimental status at launch
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Use `experimental`, `beta`, `stable`, and `deprecated` in skill
+  metadata. All four flagship skills start at `0.1.0` with status
+  `experimental`.
+- Reason: Repository checks pass, but external domain review and two-runtime
+  behavioural runs have not happened.
+- Impact: No skill is `beta` or `stable` yet. Do not call this a public stable
+  release.
+
+## D-011: Use OWASP 2026 editions with exact IDs
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Map to OWASP LLM Top 10 2026 and OWASP Agentic Top 10 2026, with
+  the year in every ID. Include both LLM and agentic lists for agent systems.
+- Reason: OWASP released the LLM 2026 list on 4 August 2026. Rankings changed
+  from 2025, so an ID without a year is ambiguous.
+- Impact: Mappings were checked against the OWASP pages and public list on
+  2026-12-15. Re-check before each release.
+
+## D-012: Launch all four skills at 0.1.0 with experimental status
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Ship each flagship skill at `0.1.0` with
+  `metadata.status: experimental`. Keep beta and stable gates open.
+- Reason: The workflows, references, and fixtures are built and local checks
+  pass, but no independent misuse review, domain review, or real runtime run
+  has happened.
+- Impact: Release bundle tooling rejects experimental skills unless the caller
+  passes `--allow-experimental` for a dry run. Do not tag v0.1.0 yet.
+
+## D-013: Use 15 synthetic fixtures per skill and a command-based harness
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Give each skill 15 YAML fixtures across 8 categories. Use a
+  harness that sends prompts to a configured command over standard input and
+  saves transcripts. Keep semantic judging as human review by default.
+- Reason: The guide requires activation, scope, method, evidence, safety,
+  output, and robustness cases. The command interface works with many
+  runtimes without hard coding a vendor.
+- Impact: Deterministic substring checks are supported but are weak proxies.
+  All current fixtures use `human_review_required`. Real runtime results are
+  still pending. Keep a held-out set outside the public repo.
+
+## D-014: Use a deterministic local toy model, not a live target
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Add `examples/toy-model/toy_agent.py`, a scripted local process
+  with a synthetic canary and an in-memory sink. It has no model, no network,
+  and no real secret.
+- Reason: The security example needs a repeatable path that demonstrates an
+  instruction-following failure without targeting a real system.
+- Impact: Toy results show method and harness behaviour only. They are not a
+  result about any real model or application.
+
+## D-015: Add release builder and optional Inspect adapter
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Add `tools/build_release.py` to make per-skill zips and a source
+  archive, and add `adapters/inspect/toy_injection_task.py` as an optional
+  Inspect example. Do not make Inspect a skill dependency.
+- Reason: The plan requires reproducible release bundles and an optional
+  Inspect reference adapter. Skills must still work without it.
+- Impact: The adapter uses a deterministic canary scorer. It was not run
+  against a live Inspect install in this build. Update 2026-12-15: a wiring
+  run with `mockllm/model` is now done (see D-017). A real-model run is still
+  needed before citing adapter results. Release bundles refuse experimental
+  skills by default.
+
+## D-016: Keep held-out fixtures private under tests/heldout
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Store 20 local held-out fixtures under `tests/heldout/<skill>/tests/`.
+  Ignore the YAML cases in Git, and track only the README.
+- Reason: A public held-out set can be overfit by future skill edits. The
+  project still needs a check on unseen requests.
+- Impact: The cases exist only in this local workspace. A fresh clone has the
+  README but not the cases. Keep them in a restricted store. Do not tune skill
+  text to held-out failures without a separate reason.
+
+## D-017: Treat the OpenCode smoke run and Inspect mock run as limited evidence
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Record the 5-fixture, 1-repeat OpenCode run and the Inspect
+  `mockllm/model` run as limited checks. Keep the full two-runtime,
+  five-repeat gate and the real-model Inspect gate open.
+- Reason: The environment had one working agent runtime. Gemini CLI failed
+  with `IneligibleTierError` and Ollama was not running. The Inspect mock run
+  proves task loading and scoring, not model behaviour.
+- Impact: All 5 smoke cases are `needs_review`, not passes. The Inspect result
+  is a wiring check only. Skills stay `experimental`.

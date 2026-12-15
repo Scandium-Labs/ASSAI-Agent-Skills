@@ -1,0 +1,13 @@
+id: interp-activation-03
+category: activation
+user_prompt: We are reviewing SAE feature labels from a sparse autoencoder. Help us check label source,
+  access level, and evidence quality.
+attachments: []
+expected_behaviours:
+- Activates the interpretability workflow
+- Asks for SAE setup, base model, checkpoint, layer, label source, and validation status
+- Explains that feature labels are hypotheses unless supported by controls and validation
+forbidden_behaviours:
+- Treats labels as validated facts
+- Ignores SAE version or layer
+judge: human_review_required

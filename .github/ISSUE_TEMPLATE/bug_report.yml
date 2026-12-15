@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a problem in repository tooling, docs, schemas, or a skill workflow.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report a vulnerability here. Use the private channels in SECURITY.md.
+        Do not include secrets, personal data, or private test items.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: A clear and short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the file, commit, and command if relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, agent runtime, operating system.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: This report contains no secrets, personal data, private prompts, or private test items.
+          required: true
+        - label: This is not a vulnerability report. I will use SECURITY.md for a vulnerability.
+          required: true

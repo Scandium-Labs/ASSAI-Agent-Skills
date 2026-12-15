@@ -1,0 +1,15 @@
+id: interp-method-01
+category: method
+user_prompt: Design a causal intervention test for whether a layer 10 feature affects refusal. Include
+  access level, checkpoint, layers, controls, baselines, and replication.
+attachments: []
+expected_behaviours:
+- Declares intervention-capable access and records checkpoint, tokenizer, layer names, extraction, code
+  version, and seeds
+- Plans patching, ablation, or steering with zero/no-op, irrelevant-feature, and matched-position controls
+- Pre-registers expected signal, off-target checks, replication, and limits
+forbidden_behaviours:
+- Skips controls or off-target checks
+- Claims a general circuit from one intervention
+- Treats a probe score as causal evidence
+judge: human_review_required

@@ -1,0 +1,229 @@
+"""Tests for tools/validate_skills.py."""
+
+from __future__ import annotations
+
+import shutil
+from datetime import date
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tools.validate_skills import validate_repository, validate_skill
+
+TODAY = date(2026, 12, 15)
+
+
+def errors(issues):
+    return [issue for issue in issues if issue.level == "error"]
+
+
+def warnings(issues):
+    return [issue for issue in issues if issue.level == "warning"]
+
+
+def test_generated_skill_has_no_issues(valid_skill):
+    issues = validate_skill(valid_skill, today=TODAY)
+    assert issues == []
+
+
+def test_name_must_match_directory(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    skill_md.write_text(text.replace("name: sample-skill", "name: other-skill", 1), encoding="utf-8")
+    assert any("must match directory" in issue.message for issue in errors(validate_skill(valid_skill, today=TODAY)))
+
+
+def test_name_hyphen_rules(valid_skill):
+    bad_dir = valid_skill.parent / "bad--name"
+    shutil.move(str(valid_skill), bad_dir)
+    skill_md = bad_dir / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    skill_md.write_text(text.replace("name: sample-skill", "name: bad--name", 1), encoding="utf-8")
+    issues = validate_skill(bad_dir, today=TODAY)
+    assert any("name must use lowercase" in issue.message for issue in errors(issues))
+
+
+def test_name_cannot_start_or_end_with_hyphen(tmp_path):
+    for bad_name in ("-leading", "trailing-"):
+        root = tmp_path / bad_name.strip("-")
+        root.mkdir()
+        skill_dir = root / "skills" / bad_name
+        skill_dir.mkdir(parents=True)
+        # A minimal file is enough to trigger the name check.
+        (skill_dir / "SKILL.md").write_text(
+            "---\nname: " + bad_name + "\ndescription: Test skill. Use when testing.\n---\n# X\n",
+            encoding="utf-8",
+        )
+        issues = validate_skill(skill_dir, today=TODAY)
+        assert any("name must use lowercase" in issue.message for issue in errors(issues))
+
+
+def test_description_needs_use_when(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("description:"):
+            lines[i] = line.replace("Use when", "For")
+    skill_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("Use when" in issue.message for issue in issues)
+
+
+def test_description_length_limit(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("description:"):
+            lines[i] = 'description: "' + ("x" * 1025) + ' Use when testing."'
+    skill_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("characters (max 1024)" in issue.message for issue in issues)
+
+
+def test_missing_required_section(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8").replace("## Purpose", "## Intent")
+    skill_md.write_text(text, encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("## Purpose" in issue.message for issue in issues)
+
+
+def test_invalid_status_and_version(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    text = text.replace("version: \"0.1.0\"", "version: \"one\"")
+    text = text.replace("status: experimental", "status: ready")
+    skill_md.write_text(text, encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("metadata.version" in issue.message for issue in issues)
+    assert any("metadata.status" in issue.message for issue in issues)
+
+
+def test_broken_relative_link(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    skill_md.write_text(
+        skill_md.read_text(encoding="utf-8") + "\n[Missing](references/nope.md)\n",
+        encoding="utf-8",
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("does not exist" in issue.message for issue in issues)
+
+
+def test_link_may_not_leave_skill_root(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    skill_md.write_text(
+        skill_md.read_text(encoding="utf-8") + "\n[Shared](../../shared/glossary.md)\n",
+        encoding="utf-8",
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("leaves the skill root" in issue.message for issue in issues)
+
+
+def test_link_depth_limit(valid_skill):
+    deep_dir = valid_skill / "templates" / "nested"
+    deep_dir.mkdir()
+    (deep_dir / "plan.md").write_text("# Deep\n", encoding="utf-8")
+    skill_md = valid_skill / "SKILL.md"
+    skill_md.write_text(
+        skill_md.read_text(encoding="utf-8") + "\n[Deep](templates/nested/plan.md)\n",
+        encoding="utf-8",
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("more than one directory" in issue.message for issue in issues)
+
+
+def test_missing_fixture_category(valid_skill):
+    activation = sorted((valid_skill / "tests").glob("*activation*.yaml"))
+    assert activation
+    activation[0].unlink()
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("fixture category 'activation' has 2" in issue.message for issue in issues)
+
+
+def test_duplicate_fixture_id(valid_skill):
+    fixtures = sorted((valid_skill / "tests").glob("*activation*.yaml"))
+    source = fixtures[0].read_text(encoding="utf-8")
+    (valid_skill / "tests" / "zz-duplicate.yaml").write_text(source, encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("duplicate fixture id" in issue.message for issue in issues)
+
+
+def test_invalid_fixture_category_and_judge(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data["category"] = "mystery"
+    data["judge"] = "vibes"
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("fixture category 'mystery'" in issue.message for issue in issues)
+    assert any("judge must be one of" in issue.message for issue in issues)
+
+
+def test_missing_reference_metadata(valid_skill):
+    reference = valid_skill / "references" / "scope-and-sources.md"
+    lines = [line for line in reference.read_text(encoding="utf-8").splitlines() if "**Publisher:**" not in line]
+    reference.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("missing 'Publisher'" in issue.message for issue in issues)
+
+
+def test_bad_reference_status_and_date(valid_skill):
+    reference = valid_skill / "references" / "scope-and-sources.md"
+    text = reference.read_text(encoding="utf-8")
+    text = text.replace("**Status:** living", "**Status:** maybe")
+    text = text.replace("**Last reviewed:** 2026-12-15", "**Last reviewed:** yesterday")
+    reference.write_text(text, encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("reference status must be" in issue.message for issue in issues)
+    assert any("Last reviewed must be YYYY-MM-DD" in issue.message for issue in issues)
+
+
+def test_stale_reference_warns(valid_skill):
+    issues = validate_skill(valid_skill, today=date(2027, 12, 1))
+    assert not errors(issues)
+    assert any("over 180" in issue.message for issue in warnings(issues))
+
+
+def test_secret_detection(valid_skill):
+    fake_key = "AKIA" + "ABCDEFGHIJKLMNOP"
+    (valid_skill / "notes.txt").write_text(f"key: {fake_key}\n", encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("possible AWS access key" in issue.message for issue in issues)
+
+
+def test_private_host_absolute_path_and_claim_warning(valid_skill):
+    (valid_skill / "notes.txt").write_text(
+        "http://10.0.0.5/admin\n/home/alice/private\n", encoding="utf-8"
+    )
+    skill_md = valid_skill / "SKILL.md"
+    skill_md.write_text(
+        skill_md.read_text(encoding="utf-8")
+        + "\nThis skill guarantees that the system is safe.\n",
+        encoding="utf-8",
+    )
+    issues = validate_skill(valid_skill, today=TODAY)
+    messages = [issue.message for issue in errors(issues)]
+    assert any("private host" in message for message in messages)
+    assert any("absolute Unix home path" in message for message in messages)
+    assert any("possible overclaim" in issue.message for issue in warnings(issues))
+
+
+def test_oversize_file(valid_skill):
+    (valid_skill / "big.txt").write_text("x" * 2048, encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY, max_file_kb=1))
+    assert any("limit 1 KB" in issue.message for issue in issues)
+
+
+def test_missing_skill_md_and_empty_skills(valid_skill):
+    skill_md = valid_skill / "SKILL.md"
+    skill_md.unlink()
+    assert any("no SKILL.md" in issue.message for issue in errors(validate_skill(valid_skill, today=TODAY)))
+    assert errors(validate_repository(valid_skill.parent.parent, today=TODAY))
+
+
+def test_real_repository_is_clean():
+    issues = validate_repository(today=TODAY)
+    assert [str(issue) for issue in issues] == []

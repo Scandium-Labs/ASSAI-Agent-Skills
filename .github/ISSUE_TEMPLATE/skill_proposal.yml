@@ -1,0 +1,68 @@
+name: New skill proposal (RFC)
+description: Propose a new ASSAI skill or a large workflow change.
+title: "rfc: "
+labels: ["rfc", "skill-proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      description: Lowercase kebab-case, for example evidence-review-and-reporting.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: User need and distinct workflow
+      description: What request would activate this skill, and why cannot an existing skill cover it?
+    validations:
+      required: true
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Primary pillar
+      options:
+        - safety
+        - security
+        - alignment
+        - interpretability
+        - cross-pillar
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Named maintainer
+      description: A skill needs a person who will maintain it.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety boundary and misuse review plan
+      description: Could the skill enable harm? What content is excluded? Who reviews it?
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Fixture and output plan
+      description: How will you test activation, scope, evidence, safety boundaries, and output?
+    validations:
+      required: true
+  - type: textarea
+    id: maintenance
+    attributes:
+      label: Reference freshness and maintenance plan
+      description: Which sources change often, and when will they be reviewed?
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I read GUIDE.md, GOVERNANCE.md, and RESPONSIBLE_USE.md.
+          required: true
+        - label: I understand this proposal must stay open for comment for at least seven days.
+          required: true
