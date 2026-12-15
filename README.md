@@ -14,7 +14,7 @@ scope a question, choose a method, inspect evidence, state limits, and produce
 a structured result.
 
 Maintainer: Scandium Labs. Ecosystem: Scandium Eval. Licence: Apache-2.0.
-Repository name: `scandium-assai-agent-skills`.
+Repository name: `assai-agent-skills`.
 
 ## Status
 
