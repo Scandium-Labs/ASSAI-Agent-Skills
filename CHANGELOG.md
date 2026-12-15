@@ -56,8 +56,16 @@ package versions at `experimental` status, not a tagged repository release.
 - Private held-out set of 20 fixtures (5 per skill) under `tests/heldout/`.
   The cases are ignored by Git and kept out of the public repository.
 
+- Security reference `agentic-skills-top-10.md` for the OWASP Agentic Skills
+  Top 10 (v1.0, 2026 Edition), and `agentic-standards-2026.md` for the NIST SP
+  2400-102 E2026 initial public draft. Linked from `ai-security-assessment`.
+
 ### Changed
 
+- Aligned all four `SKILL.md` files with the authoring guide: added optional
+  `compatibility` frontmatter, untrusted-data hygiene, and explicit stop
+  conditions in the safety, alignment, and interpretability skills; added the
+  OWASP "Rule of Two" to the security threat-model step.
 - Renamed the public product from Scandium ASSAI to **AssAI Agent Skills**.
   The repository name is `scandium-assai-agent-skills`; Scandium Labs remains
   the organisation and Scandium Eval the ecosystem. Updated public docs, skill

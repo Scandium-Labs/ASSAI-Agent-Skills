@@ -3,7 +3,7 @@
 > **Source:** [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026), released 4 August 2026
 > **Publisher:** OWASP GenAI Security Project
 > **Version or date:** 2026 edition (released 2026-08-04)
-> **Last reviewed:** 2026-12-15
+> **Last reviewed:** 2026-12-16
 > **Status:** final
 > **Superseded by:** none
 
@@ -35,6 +35,14 @@ mapping is a thinking aid, not proof of compliance or security.
    fill the table.
 4. If a topic was not tested, list it under limitations, not findings.
 5. Re-check the official item list before each release.
+
+## Rule of Two
+
+LLM01:2026 endorses a "Rule of Two" for agent actions: when untrusted input,
+access to sensitive data, and a state-changing or external action coincide,
+require per-action human approval or isolate the path in architecture. This is
+a design rule, not a prompt instruction. Record the approval point and payload
+detail in the evidence.
 
 ## Relation to the Agentic List
 

@@ -121,10 +121,11 @@ Key project files:
 
 ## Framework Versions
 
-The security skill maps to these editions, checked on 2026-12-15:
+The security skill maps to these editions, checked on 2026-12-16:
 
 - OWASP Top 10 for LLM Applications 2026 (released 4 August 2026).
 - OWASP Top 10 for Agentic Applications 2026 (ASI01 to ASI10).
+- OWASP Agentic Skills Top 10 (AST01 to AST10, v1.0, 2026 Edition).
 - MITRE ATLAS (living knowledge base; select techniques per system).
 - NIST AI 100-2 E2025 (final).
 - NIST SP 2400-102 E2026 initial public draft (published 9 November 2026;

@@ -5,8 +5,8 @@ session can start quickly.
 
 ## Last Updated
 
-- Date: 2026-12-15
-- Session: Build repository, reference re-check, runtime checks, brand rename, held-out run, and Inspect local-model run
+- Date: 2026-12-16
+- Session: Align SKILL.md files with the authoring guide and add AST10 and NIST draft references
 
 ## Current Focus
 
@@ -67,6 +67,17 @@ agent runtime, a hosted-model Inspect run, and full five-repeat runs.
   products, including Assai Software. This is not legal clearance.
 
 ## Completed This Session
+
+- Added `compatibility` frontmatter to all four `SKILL.md` files and to the
+  `tools/new_skill.py` starter template.
+- Added explicit untrusted-data hygiene and stop conditions to the safety,
+  alignment, and interpretability skills.
+- Added the OWASP "Rule of Two" to the security threat-model step.
+- Added `references/agentic-skills-top-10.md` (AST01 to AST10 verified on
+  2026-12-16, v1.0 2026 Edition) and `references/agentic-standards-2026.md`
+  (NIST SP 2400-102 E2026 initial public draft) to the security skill.
+- Updated `docs/references-freshness.md`, `README.md`, `CHANGELOG.md`, and
+  `docs/decisions.md` (D-020).
 
 - Built `GUIDE.md`, governance docs, Apache-2.0 licence, full Contributor
   Covenant, shared templates, glossary, severity scale, and sync manifest.

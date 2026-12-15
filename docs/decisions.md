@@ -278,3 +278,23 @@ as replaced.
   "Assai" is used by other products, including Assai Software for industrial
   asset information. This is not a legal clearance. Complete trademark, domain,
   and package-name checks before public or commercial use.
+
+## D-020: Align SKILL.md files with the authoring guide and add AST10 reference
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Add `compatibility` frontmatter to all four skills. Add explicit
+  untrusted-data hygiene and stop conditions to the safety, alignment, and
+  interpretability skills. Add the OWASP "Rule of Two" to the security threat
+  model. Add `agentic-skills-top-10.md` for OWASP Agentic Skills Top 10 v1.0
+  (2026 Edition) and `agentic-standards-2026.md` for the NIST SP 2400-102
+  E2026 initial public draft. Keep the `metadata.pillar` convention in this
+  repository.
+- Reason: The supplied authoring guide requires every ASSAI-grade `SKILL.md`
+  to include untrusted-data hygiene and hard stop conditions, and requires
+  exact taxonomy editions with drafts labelled as drafts.
+- Impact: The security skill now cites AST10 and the NIST draft. AST10 item
+  names and severities were checked on the official OWASP visual overview on
+  2026-12-16. The NIST draft remains a draft and must be re-checked after
+  the 2026-12-18 comment period. Skill versions stay `0.1.0` and status stays
+  `experimental`; no runtime or independent review claim changes.

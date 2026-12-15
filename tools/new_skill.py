@@ -164,6 +164,7 @@ def _skill_markdown(name: str, description: str, pillar: str, version: str, stat
 name: {name}
 description: {json.dumps(description)}
 license: Apache-2.0
+compatibility: Requires file read/write tools; optional script runner for fixtures and scoring. No proprietary platform account required.
 metadata:
   author: Scandium Labs
   project: AssAI Agent Skills
