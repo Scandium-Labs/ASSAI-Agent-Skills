@@ -25,11 +25,13 @@ agent runtimes. Do not treat a skill as an audit, a safety case, or a
 certification.
 
 As of 2026-12-15, local static checks pass, the official `skills-ref`
-validator accepts all four skills, and the tooling tests pass. A limited
-5-fixture OpenCode smoke run and an Inspect mock-model wiring check are done.
-Full 60-fixture runs in two real agent runtimes, a real-model Inspect run,
-external reviews, a monitored disclosure mailbox, and legal sign-off are still
-pending. See [session.md](session.md) and [road.md](road.md) for the open gates.
+validator accepts all four skills, and the tooling tests pass. Evidence is
+limited: a 5-fixture OpenCode smoke run, a 20-case held-out OpenCode run
+(all need human review), an Inspect mock-model check, and an Inspect run with a
+local `qwen2.5:0.5b-instruct` model. Full 60-fixture runs in two real agent
+runtimes, a hosted-model Inspect run, external reviews, a monitored disclosure
+mailbox, and legal sign-off are still pending. See [session.md](session.md) and
+[road.md](road.md) for the open gates.
 
 ## Skills
 

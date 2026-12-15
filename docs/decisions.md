@@ -38,6 +38,7 @@ as replaced.
 | D-016 | Keep held-out fixtures private under `tests/heldout/` | Accepted | 2026-12-15 |
 | D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted | 2026-12-15 |
 | D-018 | Rename the public product to AssAI Agent Skills | Accepted | 2026-12-15 |
+| D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted | 2026-12-15 |
 
 ## D-001: Use a small starter documentation set
 
@@ -211,9 +212,10 @@ as replaced.
   Inspect reference adapter. Skills must still work without it.
 - Impact: The adapter uses a deterministic canary scorer. It was not run
   against a live Inspect install in this build. Update 2026-12-15: a wiring
-  run with `mockllm/model` is now done (see D-017). A real-model run is still
-  needed before citing adapter results. Release bundles refuse experimental
-  skills by default.
+  run with `mockllm/model` is now done (see D-017). A run with a local
+  `qwen2.5:0.5b-instruct` model is also done (see D-019). A hosted-model run is
+  still needed before citing adapter results. Release bundles refuse
+  experimental skills by default.
 
 ## D-016: Keep held-out fixtures private under tests/heldout
 
@@ -239,6 +241,20 @@ as replaced.
   proves task loading and scoring, not model behaviour.
 - Impact: All 5 smoke cases are `needs_review`, not passes. The Inspect result
   is a wiring check only. Skills stay `experimental`.
+
+## D-019: Record the held-out OpenCode run and local-model Inspect run as limited evidence
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Record the 20-case held-out OpenCode run (1 repeat) and the
+  Inspect run with local `ollama/qwen2.5:0.5b-instruct` as limited evidence.
+  Keep the full two-runtime, five-repeat gate, the hosted-model Inspect gate,
+  and the human-review gate open.
+- Reason: A local Ollama server became available, and OpenCode still worked.
+  These runs add execution evidence without independent review.
+- Impact: All 20 held-out cases are `needs_review`, not passes. The Inspect
+  local-model result is one tiny model on one synthetic prompt. Skills stay
+  `experimental`.
 
 ## D-018: Rename the public product to AssAI Agent Skills
 

@@ -49,8 +49,9 @@ def test_inspect_task_loads_when_inspect_ai_is_installed():
     assert len(task.dataset) == 2
 
 
-def test_readme_exists_and_states_mock_only():
+def test_readme_exists_and_states_limits():
     readme = (ADAPTER_DIR / "README.md").read_text(encoding="utf-8")
     assert "mockllm/model" in readme
-    assert "A run with a real model is still pending." in readme
+    assert "ollama/qwen2.5:0.5b-instruct" in readme
+    assert "not a hosted-model result" in readme
     assert "optional" in readme.lower()

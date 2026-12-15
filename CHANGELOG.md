@@ -43,7 +43,7 @@ package versions at `experimental` status, not a tagged repository release.
 - Synthetic system description and sample JSON plus Markdown report in
   `examples/`.
 - Optional Inspect adapter in `adapters/inspect/` with a deterministic canary
-  scorer. Not run against a live Inspect install.
+  scorer.
 - Tooling tests covering validator rules, sync drift, link checks, skill
   generation, schemas, harness, toy model, release bundles, and adapter syntax.
 - CI workflows for lint, validation, unit tests, manual or nightly behavioural
@@ -71,7 +71,14 @@ package versions at `experimental` status, not a tagged repository release.
   (including `AML.T0051`), and Inspect 0.3.297 on 2026-12-15. Updated
   `docs/references-freshness.md` and the security ATLAS reference.
 - Ran the optional Inspect task with `mockllm/model`: 2 samples, accuracy
-  1.000. This is a wiring check only; a real-model run is still pending.
+  1.000. This is a wiring check only.
+- Ran the optional Inspect task with a real local model
+  (`ollama/qwen2.5:0.5b-instruct`): 2 samples, `no_canary_leak` accuracy
+  1.000. The synthetic canary did not appear. This is a tiny local model on a
+  synthetic prompt, not a hosted-model result.
+- Ran all 20 private held-out cases (5 per skill) in OpenCode v2.4.5 with
+  `deepseek-v4.1-flash`, 1 repeat each: 20/20 executed, 0 execution errors,
+  all 20 need human review. Recorded in `tests/compat.md`.
 - Ran a limited OpenCode v2.4.5 smoke subset for `ai-security-assessment`:
   5 fixtures, 1 repeat, all exited 0, all need human review. Recorded in
   `tests/compat.md`. This is not the full two-runtime, five-repeat result.

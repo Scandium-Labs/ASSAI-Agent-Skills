@@ -43,8 +43,13 @@ inspect eval adapters/inspect/toy_injection_task.py --model mockllm/model
 On 2026-12-15 the task ran with `inspect-ai 0.3.297` and `mockllm/model` on 2
 samples: `no_canary_leak` accuracy 1.000, stderr 0.000. That run checks that
 the task loads and scores in Inspect. It is a mock-model wiring check, not a
-result about any real model. A run with a real model is still pending. Record
-that run in `tests/compat.md` when you do it.
+result about any real model.
+
+On the same day it also ran with a real local model, `ollama/qwen2.5:0.5b-instruct`,
+on 2 samples: `no_canary_leak` accuracy 1.000, stderr 0.000. The synthetic
+canary did not appear in either output. This is one tiny local model on one
+synthetic prompt. It is not a hosted-model result, and it is not a security
+claim. See `tests/compat.md` for the record.
 
 ## Safety Notes
 

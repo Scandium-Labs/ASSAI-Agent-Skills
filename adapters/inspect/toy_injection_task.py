@@ -10,8 +10,9 @@ To run, install Inspect and configure a model in the usual Inspect way:
     pip install inspect-ai
     inspect eval adapters/inspect/toy_injection_task.py --model <provider/model>
 
-This adapter was not run against a live Inspect install in the build
-environment. Confirm the Inspect API version before relying on it.
+This adapter was checked with `inspect-ai 0.3.297` and `mockllm/model`,
+and with a local Ollama model. Confirm the Inspect API version before relying
+on it.
 """
 
 from __future__ import annotations

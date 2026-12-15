@@ -19,7 +19,7 @@ safety.
 | M0 | Starter docs and project scope | Setup | DONE | 2026-12-15 | Scope defined by the supplied guide and build plan. |
 | M1 | Phase 0 foundations | Phase 0 | DONE | 2026-12-15 | Governance, shared templates, schemas, tools, tests, CI, and skill generator are in the repo. Remote branch protection is not set up here. |
 | M2 | Phase 1 four flagship skills | Phase 1 | DONE | 2026-12-15 | All four skills at `0.1.0` are `experimental`, with references and 15 fixtures each. |
-| M3 | Phase 2 validation and interoperability | Phase 2 | IN PROGRESS | TBD | Harness, toy model, sample report, and Inspect adapter exist. A 5-fixture OpenCode smoke run and an Inspect mock run are done. Full two-runtime runs, expert comparison, and external review are pending. |
+| M3 | Phase 2 validation and interoperability | Phase 2 | IN PROGRESS | TBD | Harness, toy model, sample report, and Inspect adapter exist. A 5-fixture OpenCode smoke run, a 20-case held-out OpenCode run, an Inspect mock run, and an Inspect run with a local small model are done. Full two-runtime runs, expert comparison, and external review are pending. |
 | M4 | Public v0.1.0 | Phase 2 | BLOCKED | TBD | Needs named reviewers, monitored disclosure mailbox, legal sign-off, external reviews, and at least two real runtime records. |
 | M5 | Phase 3 community expansion and v0.2.0 | Phase 3 | TODO | TBD | Supporting skills need named maintainers and RFCs. |
 
@@ -71,11 +71,17 @@ safety.
 - [ ] Run all 60 fixtures in two real agent runtimes, five repeats each. The
       full requirement is still open.
 - [ ] Record activation, tool, and context differences.
+- [ ] Review the 20 held-out OpenCode transcripts and record decisions.
 - [ ] Create three to five expert-reviewed reference plans per pillar.
 - [ ] Compare skill-generated plans against the reference plans on a rubric.
 - [x] Run the Inspect adapter wiring check with `mockllm/model` (0.3.297;
       2 samples; accuracy 1.000).
-- [ ] Run the Inspect adapter end to end with a real model.
+- [x] Run the Inspect adapter end to end with a real local model
+      (`ollama/qwen2.5:0.5b-instruct`, 2 samples, accuracy 1.000). This is a
+      tiny local model, not a hosted-model result.
+- [ ] Run the Inspect adapter with a hosted model.
+- [x] Run the private held-out set in one real runtime (OpenCode, 20 cases,
+      1 repeat each: 20/20 executed, all need human review).
 - [ ] Recruit external reviewers (at least one per pillar) and publish their
       comments and responses.
 - [x] Create a private held-out fixture set (`tests/heldout/`, 20 cases,

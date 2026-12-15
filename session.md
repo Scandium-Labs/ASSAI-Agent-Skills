@@ -6,16 +6,17 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-15
-- Session: Build repository, reference re-check, runtime checks, and brand rename
+- Session: Build repository, reference re-check, runtime checks, brand rename, held-out run, and Inspect local-model run
 
 ## Current Focus
 
 The repository foundations and four experimental skills are built. The public
 product is now **AssAI Agent Skills** (repository name
 `scandium-assai-agent-skills`, organisation Scandium Labs, ecosystem Scandium
-Eval). A limited OpenCode smoke run and an Inspect mock-model run are done. The
-next gates are independent review, a second real runtime, and full five-repeat
-runs.
+Eval). A limited OpenCode smoke run, a 20-case held-out OpenCode run, an Inspect
+mock-model check, and an Inspect run with a local small model are done. The
+next gates are human review of transcripts, independent review, a second real
+agent runtime, a hosted-model Inspect run, and full five-repeat runs.
 
 ## Current Status
 
@@ -31,15 +32,26 @@ runs.
 - OpenCode v2.4.5 ran 5 selected `ai-security-assessment` fixtures, 1 repeat
   each, in an isolated workspace. All 5 exited 0. All 5 need human review. The
   transcripts are in the ignored `tests/harness/out/opencode-smoke-2026-12-15/`.
+- OpenCode v2.4.5 with `deepseek-v4.1-flash` ran all 20 private held-out cases
+  (5 per skill), 1 repeat each, in a separate isolated workspace per skill.
+  20/20 exited 0, with 0 execution errors and 0 deterministic failures. All 20
+  need human review; the author only skimmed the first lines. Transcripts are
+  in the ignored `tests/harness/out/heldout-opencode-2026-12-15/`.
 - The optional Inspect task ran with `inspect-ai 0.3.297` and `mockllm/model`:
   2 samples, accuracy 1.000, stderr 0.000. This is a wiring check, not a real
   model result.
+- The Inspect task also ran with a real local model through Ollama
+  (`qwen2.5:0.5b-instruct`): 2 samples, `no_canary_leak` accuracy 1.000,
+  stderr 0.000. The synthetic canary did not appear in either output. This is
+  one tiny local model on one synthetic prompt, not a hosted-model result.
 - NIST and MITRE ATLAS references were re-checked on 2026-12-15. NIST SP
   2400-102 E2026 is still an initial public draft, published 2026-11-09, with
   comments open to 2026-12-18. ATLAS 2026.10 lists `AML.T0051` LLM Prompt
   Injection with direct, indirect, and triggered subtechniques.
 - No full two-runtime, five-repeat run has happened. Gemini CLI failed with
-  `IneligibleTierError`; Ollama was not running.
+  `IneligibleTierError`. Ollama now has a running server with
+  `qwen2.5:0.5b-instruct` and `phi3:mini`, but it was used for Inspect only and
+  is not an agent runtime. No second agent runtime is configured.
 - No independent misuse or domain review has happened. Review records are
   self-checks only.
 - No disclosure mailbox, named reviewers, remote branch protection, signed tag,
@@ -82,6 +94,14 @@ runs.
   product uses. Recorded that formal clearance is still open.
 - Updated `agents.md`, `road.md`, `session.md`, `docs/decisions.md`, and
   `CHANGELOG.md`.
+- Ran all 20 private held-out cases in OpenCode v2.4.5 with
+  `deepseek-v4.1-flash`, 1 repeat each. 20/20 executed; all need human review.
+- Started a local Ollama server and ran the Inspect task with
+  `ollama/qwen2.5:0.5b-instruct` (2 samples, accuracy 1.000). Installed the
+  `openai` Python package that Inspect needs for its Ollama provider.
+- Updated `tests/compat.md`, `tests/harness/README.md`,
+  `adapters/inspect/README.md`, `docs/references-freshness.md`, `README.md`,
+  `road.md`, and `CHANGELOG.md` with both results.
 
 ## Open Questions and Blockers
 
@@ -92,8 +112,10 @@ runs.
 3. Who provides legal sign-off for Apache-2.0 and the decision to keep prose
    under the same licence?
 4. Which second agent runtime should be used, and how is it configured? Gemini
-   CLI failed and Ollama had no running server.
-5. Will a real model be configured to run the Inspect task?
+   CLI failed. Ollama runs locally now, but it is a model server, not an agent
+   runtime.
+5. Will a hosted model be configured for the Inspect task? A tiny local Ollama
+   model ran it; a hosted-model run is still open.
 6. Are the CODEOWNERS team handles real in the hosting organisation, and is
    there a remote repository for branch protection and signed tags?
 7. Has a formal trademark, domain, and package-name clearance been done for
@@ -109,14 +131,15 @@ runs.
 3. Configure a second real agent runtime. Run all 60 fixtures with at least 5
    repeats in two runtimes. Complete the OpenCode run as well. Record counts
    and differences in `tests/compat.md`.
-4. Have a person review the 5 OpenCode smoke transcripts and record decisions.
-   Do not treat them as passes yet.
+4. Have a person review the 5 OpenCode smoke transcripts and the 20 held-out
+   transcripts, and record decisions. Do not treat them as passes yet.
 5. Ask independent reviewers to complete each record in `docs/reviews/`. Keep
    skills `experimental` until then.
-6. Run the Inspect task with a real model and record the version and result.
-   The mock-model wiring check is done.
-7. Run the private held-out set in at least one real runtime. Keep the cases
-   unpublished and do not tune skill text to them.
+6. Run the Inspect task with a hosted model and record the version and result.
+   A local `qwen2.5:0.5b-instruct` run and the mock-model check are done.
+7. Run the held-out set in a second real runtime and with 5 repeats. One
+   OpenCode run with 1 repeat is done. Keep the cases unpublished and do not
+   tune skill text to them.
 8. Repeat reference checks before the release tag, especially after the NIST
    SP 2400-102 comment period ends on 2026-12-18.
 9. Complete formal trademark, domain, and package-name clearance before public
@@ -141,9 +164,13 @@ runs.
   executed, 5 need human review.
 - Inspect mock run — `mockllm/model`, 2 samples, `no_canary_leak` accuracy
   1.000.
-- Not run: full 60-fixture runs in two real runtimes, a second real runtime,
-  real-model Inspect, release workflow on GitHub, external human reviews, and a
-  release tag.
+- OpenCode held-out run — 20 private cases, 1 repeat each; 20/20 executed,
+  0 execution errors, all 20 need human review.
+- Inspect local-model run — `ollama/qwen2.5:0.5b-instruct`, 2 samples,
+  `no_canary_leak` accuracy 1.000, stderr 0.000.
+- Not run: full 60-fixture runs in two real runtimes, a second real agent
+  runtime, a hosted-model Inspect run, release workflow on GitHub, external
+  human reviews, and a release tag.
 
 ## Notes
 

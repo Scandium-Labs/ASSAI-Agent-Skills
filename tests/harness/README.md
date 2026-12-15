@@ -104,5 +104,7 @@ same `tests/*.yaml` layout, so pass a held-out skill directory to
 ## Current Status
 
 A small OpenCode smoke run covered 5 selected security fixtures with 1 repeat
-in an isolated workspace. It is not the full 60-fixture, five-repeat,
-two-runtime record. See [`tests/compat.md`](../compat.md).
+in an isolated workspace. A second OpenCode run covered the 20 private held-out
+cases (5 per skill), 1 repeat each: 20/20 executed, 0 execution errors, all 20
+need human review. Neither run is the full 60-fixture, five-repeat, two-runtime
+record. See [`tests/compat.md`](../compat.md).

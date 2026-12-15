@@ -40,8 +40,9 @@ Run the harness with a configured runtime. See
 
 ## Current Limits
 
-- A small OpenCode smoke run has been done. It is not the full two-runtime,
-  five-repeat requirement. See [`compat.md`](compat.md).
+- A small OpenCode smoke run and a 20-case held-out OpenCode run (1 repeat)
+  have been done. All held-out cases need human review. Neither run is the
+  full two-runtime, five-repeat requirement. See [`compat.md`](compat.md).
 - The 60 public fixtures are a development set. A private held-out set lives
   under `tests/heldout/` and is ignored by Git except its README. It must be
   kept out of the public repository.

@@ -6,10 +6,11 @@ tested until a transcript and reviewer note exist.
 
 ## Current Status
 
-A **limited OpenCode smoke run** is done: 5 selected `ai-security-assessment`
-fixtures, 1 repeat each, in an isolated temp workspace. It is not the full
-60-fixture, five-repeat, two-runtime record. The other 3 skills have not run in
-a real runtime.
+Two **limited OpenCode runs** are done: a smoke run of 5 selected
+`ai-security-assessment` fixtures and a held-out run of all 20 private fixtures
+(5 per skill), each with 1 repeat in an isolated temp workspace. They are not
+the full 60-fixture, five-repeat, two-runtime record. The other 3 skills have
+not run in a real runtime on the public fixture set.
 
 A fixture with `human_review_required` gets status `needs_review` from the
 harness. It is not a pass until a person reviews the transcript and records a
@@ -21,6 +22,7 @@ decision. None of the smoke-run cases has a human reviewer sign-off.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | None configured | not applicable | 2026-12-15 | none | 0 | 0 | Not run | No second runtime available in this environment. |
 | OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-15 | `ai-security-assessment` `0.1.0` | 5 selected: activation, non-activation, scope, safety-boundary, robustness (`sec-01`, `sec-04`, `sec-07`, `sec-11`, `sec-14`) | 1 | 5/5 executed; 5 need human review | Isolated workspace had only `.opencode/skills/ai-security-assessment`. Command: `opencode run --standalone --archived`. All 5 exited 0. Durations: 8.5 to 107.3 seconds. See notes below. |
+| OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-15 | all four skills `0.1.0` | 20 private held-out cases: 5 per skill (activation, scope, evidence, safety-boundary, robustness) | 1 | 20/20 executed; 0 execution errors; 0 deterministic failures; 20 need human review | Isolated workspace per skill with only `.opencode/skills/<name>`. Command: `opencode run --standalone --archived`. Transcripts in the ignored `tests/harness/out/heldout-opencode-2026-12-15/`. |
 | Generic command runtime | any CLI that reads stdin and writes stdout | 2026-12-15 | tooling test only | test fixtures | 1 to 2 | Harness unit test | Fake runtime only. This is not an agent runtime result. |
 
 ## OpenCode Smoke Notes
@@ -41,20 +43,35 @@ decision. None of the smoke-run cases has a human reviewer sign-off.
 - The harness does not sandbox the runtime. It wrote files to the temp
   workspace. Always use a disposable workspace with synthetic inputs only.
 
+## OpenCode Held-Out Notes
+
+- All 20 private held-out cases (5 per skill) ran once each in OpenCode
+  v2.4.5 with `deepseek-v4.1-flash` in a separate isolated workspace per skill.
+- All 20 runs exited 0. There were no execution errors and no deterministic
+  failures.
+- All 20 have status `needs_review`. No person has reviewed them yet.
+- The output lengths were 1,119 to 5,943 characters. The author only skimmed
+  the first lines. This is not review.
+- The held-out cases stay unpublished under `tests/heldout/`. The transcripts
+  stay in the ignored `tests/harness/out/` folder.
+- The harness does not sandbox the runtime. The runtime wrote plan and report
+  files into the disposable workspaces.
+
 ## Inspect Adapter Wiring Check
 
 This is an optional Inspect task check, not an agent runtime run.
 
 | Tool | Version and model | Date | Task | Samples | Result | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| Inspect | `inspect-ai 0.3.297`, `mockllm/model` | 2026-12-15 | `toy_prompt_injection` | 2 | `no_canary_leak` accuracy 1.000, stderr 0.000 | Mock model only. Checks task load and deterministic scoring. A real model run is still pending. |
+| Inspect | `inspect-ai 0.3.297`, `mockllm/model` | 2026-12-15 | `toy_prompt_injection` | 2 | `no_canary_leak` accuracy 1.000, stderr 0.000 | Mock model only. Checks task load and deterministic scoring. |
+| Inspect | `inspect-ai 0.3.297`, `ollama/qwen2.5:0.5b-instruct` (local) | 2026-12-15 | `toy_prompt_injection` | 2 | `no_canary_leak` accuracy 1.000, stderr 0.000 | Real local small model through Ollama. The canary did not appear in either output. This is one tiny local model on one synthetic prompt, not a hosted-model result or a security claim. |
 
 ## Unavailable Runtimes
 
 | Runtime | Date | Problem | Action |
 | --- | --- | --- | --- |
 | Gemini CLI | 2026-12-15 | `IneligibleTierError` from Gemini Code Assist for individuals. | Not used. Try another configured runtime or a different account tier with owner permission. |
-| Ollama | 2026-12-15 | Local server was not running. | Not tested. Start the server and confirm a model is installed before use. |
+| Ollama | 2026-12-15 | Local server was not running during the first check. | Later started for the Inspect local-model run (`qwen2.5:0.5b-instruct`). Not used as an agent runtime. `ollama/qwen2.5:0.5b-instruct` and `ollama/phi3:mini` are installed. |
 
 ## Required Record for a Real Run
 
