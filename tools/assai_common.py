@@ -55,6 +55,7 @@ ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
 ALLOWED_REFERENCE_STATUSES = {"final", "draft", "living"}
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+FIXTURE_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 USE_WHEN_RE = re.compile(r"\buse when\b", re.IGNORECASE)

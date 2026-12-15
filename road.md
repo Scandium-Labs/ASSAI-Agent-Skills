@@ -62,6 +62,14 @@ safety.
 ## M3 — Phase 2 Validation and Interoperability
 
 - [x] Fixture format and harness with dry-run, transcripts, and counts.
+- [x] Harness hardening (2026-12-16): explicit sandbox or unsandboxed mode,
+      restricted environment, workspace, process-group cleanup, safe fixture
+      IDs, output confinement, and non-empty deterministic assertions. See
+      `docs/security-hardening.md`.
+- [x] Semantic report checks and `confidence_interval` /
+      `missing_observations` schema fields (2026-12-16).
+- [x] Correct the Rule of Two attribution to Meta (2025-10-31) in the security
+      skill and OWASP LLM mapping.
 - [x] Local toy model with a synthetic canary and local sink.
 - [x] Synthetic system and sample report in JSON and Markdown.
 - [x] Optional Inspect adapter with deterministic canary scorer.

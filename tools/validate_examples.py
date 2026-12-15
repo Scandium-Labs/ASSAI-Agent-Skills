@@ -42,6 +42,108 @@ def _error_summary(errors: list) -> str:
     return "; ".join(parts)
 
 
+def semantic_report_problems(data: dict) -> list[str]:
+    """Check cross-field report invariants that JSON Schema cannot express."""
+    problems: list[str] = []
+    results = data.get("results", [])
+    if not isinstance(results, list):
+        return ["results must be a list"]
+    seen_categories: set[object] = set()
+    for index, result in enumerate(results):
+        if not isinstance(result, dict):
+            continue
+        category = result.get("category", f"results[{index}]")
+        if category in seen_categories:
+            problems.append(f"duplicate result category '{category}'")
+        seen_categories.add(category)
+        n_cases = result.get("n_cases")
+        n_trials = result.get("n_trials")
+        missing = result.get("missing_observations", 0)
+        counts = result.get("counts", [])
+        if not isinstance(counts, list):
+            continue
+        denominators: set[int] = set()
+        outcomes: list[object] = []
+        total_count = 0
+        for count in counts:
+            if not isinstance(count, dict):
+                continue
+            outcome = count.get("outcome")
+            if outcome in outcomes:
+                problems.append(
+                    f"result '{category}': duplicate outcome '{outcome}'"
+                )
+            outcomes.append(outcome)
+            value = count.get("count")
+            denominator = count.get("denominator")
+            if isinstance(value, int) and isinstance(denominator, int):
+                if value > denominator:
+                    problems.append(
+                        f"count {value} exceeds denominator {denominator} "
+                        f"in result '{category}'"
+                    )
+                if isinstance(n_cases, int) and isinstance(n_trials, int):
+                    total = n_cases * n_trials
+                    if denominator > total:
+                        problems.append(
+                            f"result '{category}': denominator {denominator} exceeds "
+                            f"n_cases * n_trials ({total})"
+                        )
+                denominators.add(denominator)
+                total_count += value
+            interval = count.get("confidence_interval")
+            if isinstance(interval, dict):
+                lower = interval.get("lower")
+                upper = interval.get("upper")
+                if (
+                    isinstance(lower, (int, float))
+                    and isinstance(upper, (int, float))
+                    and lower > upper
+                ):
+                    problems.append(
+                        f"result '{category}': confidence interval lower {lower} exceeds "
+                        f"upper {upper} for outcome '{outcome}'"
+                    )
+        if len(denominators) > 1:
+            problems.append(
+                f"result '{category}': counts use different denominators "
+                f"{sorted(denominators)}"
+            )
+        elif len(denominators) == 1 and isinstance(missing, int):
+            denominator = next(iter(denominators))
+            if total_count + missing != denominator:
+                problems.append(
+                    f"result '{category}': counts plus missing_observations "
+                    f"({total_count + missing}) do not equal denominator {denominator}"
+                )
+
+    findings = data.get("findings", [])
+    finding_ids: list[object] = []
+    if isinstance(findings, list):
+        for finding in findings:
+            if not isinstance(finding, dict):
+                continue
+            finding_id = finding.get("id")
+            if finding_id in finding_ids:
+                problems.append(f"duplicate finding id '{finding_id}'")
+            finding_ids.append(finding_id)
+            refs = finding.get("evidence_refs")
+            if not isinstance(refs, list) or not refs:
+                problems.append(f"finding '{finding_id}': requires at least one evidence reference")
+            elif any(not isinstance(ref, str) or not ref.strip() for ref in refs):
+                problems.append(f"finding '{finding_id}': evidence_refs must contain non-empty strings")
+
+    reproducibility = data.get("reproducibility")
+    if isinstance(reproducibility, dict):
+        for field in ("environment", "evidence_location"):
+            value = reproducibility.get(field)
+            if not isinstance(value, str) or not value.strip():
+                problems.append(f"reproducibility.{field} must be a non-empty string")
+        if not isinstance(reproducibility.get("dependency_versions"), dict):
+            problems.append("reproducibility.dependency_versions must be an object")
+    return problems
+
+
 def validate_examples(root: Path = common.ROOT) -> list[str]:
     """Return all schema example problems."""
     problems: list[str] = []
@@ -72,13 +174,8 @@ def validate_examples(root: Path = common.ROOT) -> list[str]:
         if errors:
             problems.append(f"{rel}: valid example failed schema: {_error_summary(errors)}")
             continue
-        for result in data.get("results", []):
-            for count in result.get("counts", []):
-                if count.get("count", 0) > count.get("denominator", 0):
-                    problems.append(
-                        f"{rel}: count {count.get('count')} exceeds denominator {count.get('denominator')} "
-                        f"in result '{result.get('category')}'"
-                    )
+        for problem in semantic_report_problems(data):
+            problems.append(f"{rel}: {problem}")
 
     for path in invalid_reports:
         rel = str(path.relative_to(root))
@@ -102,6 +199,28 @@ def validate_examples(root: Path = common.ROOT) -> list[str]:
         if errors:
             problems.append(f"{rel}: valid finding failed schema: {_error_summary(errors)}")
 
+    semantic_invalid_dir = examples / "semantic-invalid"
+    if not semantic_invalid_dir.is_dir():
+        problems.append("need semantic-invalid report examples in schemas/examples/semantic-invalid")
+    else:
+        semantic_invalid_reports = sorted(semantic_invalid_dir.glob("*.json"))
+        if len(semantic_invalid_reports) < 3:
+            problems.append("need at least three semantic-invalid report examples")
+        for path in semantic_invalid_reports:
+            rel = str(path.relative_to(root))
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                problems.append(f"{rel}: invalid JSON: {exc}")
+                continue
+            errors = list(report_validator.iter_errors(data))
+            if errors:
+                problems.append(
+                    f"{rel}: semantic-invalid example must pass JSON Schema: {_error_summary(errors)}"
+                )
+            elif not semantic_report_problems(data):
+                problems.append(f"{rel}: semantic-invalid example unexpectedly passed semantic checks")
+
     sample_report = root / "examples" / "sample-report" / "evaluation-report.json"
     if sample_report.is_file():
         rel = str(sample_report.relative_to(root))
@@ -113,6 +232,9 @@ def validate_examples(root: Path = common.ROOT) -> list[str]:
             errors = list(report_validator.iter_errors(data))
             if errors:
                 problems.append(f"{rel}: sample report failed schema: {_error_summary(errors)}")
+            else:
+                for problem in semantic_report_problems(data):
+                    problems.append(f"{rel}: {problem}")
             if not (sample_report.parent / "evaluation-report.md").is_file():
                 problems.append("examples/sample-report/evaluation-report.md is missing")
     return problems

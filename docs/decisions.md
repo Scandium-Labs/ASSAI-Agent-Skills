@@ -41,6 +41,7 @@ as replaced.
 | D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted | 2026-12-15 |
 | D-020 | Align SKILL.md files with the authoring guide and add AST10 reference | Accepted | 2026-12-16 |
 | D-021 | Record one-repeat public fixture runs in two agent runtimes | Accepted | 2026-12-16 |
+| D-022 | Harden the fixture harness, fixture validation, and report checks | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -320,3 +321,28 @@ as replaced.
   2026-12-16. The NIST draft remains a draft and must be re-checked after
   the 2026-12-18 comment period. Skill versions stay `0.1.0` and status stays
   `experimental`; no runtime or independent review claim changes.
+
+## D-022: Harden the fixture harness, fixture validation, and report checks
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Require an explicit execution mode for real harness runs
+  (`--sandbox-command` or `--allow-unsandboxed`). Always use an allowlisted
+  environment, an explicit or temporary workspace, process-group termination on
+  timeout, strict fixture IDs, confined output paths with symlink checks and
+  atomic writes, and a non-empty assertion requirement for deterministic
+  fixtures. Add semantic report checks (denominator, outcome sum,
+  missing-observation reconciliation, confidence interval, duplicate finding
+  IDs, evidence references, reproducibility fields) and optional
+  `confidence_interval` and `missing_observations` schema fields. Correct the
+  Rule of Two attribution to Meta (2025-10-31).
+- Reason: Source-level audit findings T-01, T-02, T-03, T-04, and S-01. A
+  successful harness run must not come from a vacuous deterministic check or
+  write outside its output directory, and a structurally valid report must not
+  contain inconsistent counts.
+- Impact: Existing harness command lines need `--sandbox-command` or
+  `--allow-unsandboxed`; prepared workspaces need `--workspace`. The harness is
+  still not an OS sandbox by itself; OS isolation depends on the wrapper. No
+  runtime evidence status changes, no skills move from `experimental`, and no
+  new independent review is claimed.
+

@@ -227,3 +227,43 @@ def test_missing_skill_md_and_empty_skills(valid_skill):
 def test_real_repository_is_clean():
     issues = validate_repository(today=TODAY)
     assert [str(issue) for issue in issues] == []
+
+
+@pytest.mark.parametrize(
+    "bad_id",
+    ["../escape", "a/b", "/abs", "Upper", "under_score", "-leading", "two--x"],
+)
+def test_fixture_id_must_be_safe_slug(valid_skill, bad_id):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data["id"] = bad_id
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any(
+        "fixture id must use lowercase letters, digits, and single hyphens" in issue.message
+        for issue in issues
+    )
+
+
+def test_deterministic_fixture_requires_assertions(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data["judge"] = "deterministic"
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("deterministic fixture requires at least one assertion" in issue.message for issue in issues)
+
+    data["required_substrings"] = ["Limitations"]
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert errors(validate_skill(valid_skill, today=TODAY)) == []
+
+
+def test_deterministic_fixture_rejects_empty_assertions(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data["judge"] = "deterministic"
+    data["required_substrings"] = [""]
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("'required_substrings' must be a list of non-empty strings" in issue.message for issue in issues)
+    assert any("deterministic fixture requires at least one assertion" in issue.message for issue in issues)

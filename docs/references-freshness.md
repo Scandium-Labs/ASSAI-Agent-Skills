@@ -16,6 +16,8 @@ skills, tests, or example reports.
 | 2026-12-15 | MITRE ATLAS | ATLAS 2026.10 data release | Site showed 16 tactics, 235 techniques, 44 mitigations. `AML.T0051` LLM Prompt Injection has direct, indirect, and triggered subtechniques. | Security ATLAS reference now records the verified `AML.T0051` family. Other IDs need a live check. | Author web check; domain review pending |
 | 2026-12-15 | Inspect | `inspect-ai` 0.3.297, task run with `mockllm/model` and with local `ollama/qwen2.5:0.5b-instruct` | Mock run on 2 samples: accuracy 1.000. Real local small-model run on 2 samples: accuracy 1.000, stderr 0.000, canary did not appear. | Task loading and deterministic scoring work in this version with a mock model and one tiny local model. No hosted-model run and no sandbox path have been tested. | Author check; domain review pending |
 
+| 2026-12-16 | Meta Agents Rule of Two | Published 2025-10-31, "Agents Rule of Two: A Practical Approach to AI Agent Security" | Checked the Meta AI blog page on 2026-12-16. Confirmed the date, the three properties, and the inspiration links to Chromium and the lethal-trifecta concept. | Corrected the attribution in the security `SKILL.md` and the OWASP LLM mapping. It is a Meta design rule, not an OWASP rule. | Author web check; domain review pending |
+
 ## Next Scheduled Review
 
 - Due: 2027-03-15 (90 days after 2026-12-15).

@@ -7,6 +7,15 @@ on:
         description: Runtime command that reads stdin and prints a response
         required: false
         type: string
+      sandbox_command:
+        description: Sandbox wrapper prefix appended before the runtime command (preferred)
+        required: false
+        type: string
+      allow_unsandboxed:
+        description: Run without a sandbox wrapper on this ephemeral runner (trusted runtimes only)
+        required: false
+        default: false
+        type: boolean
       repeats:
         description: Runs per fixture
         required: false
@@ -48,6 +57,9 @@ jobs:
         env:
           INPUT_RUNTIME_COMMAND: ${{ inputs.runtime_command }}
           REPOSITORY_RUNTIME_COMMAND: ${{ vars.ASSAI_RUNTIME_CMD }}
+          INPUT_SANDBOX_COMMAND: ${{ inputs.sandbox_command }}
+          REPOSITORY_SANDBOX_COMMAND: ${{ vars.ASSAI_SANDBOX_CMD }}
+          INPUT_ALLOW_UNSANDBOXED: ${{ inputs.allow_unsandboxed }}
           INPUT_REPEATS: ${{ inputs.repeats }}
           INPUT_SKILL: ${{ inputs.skill }}
         run: |
@@ -58,7 +70,16 @@ jobs:
             exit 0
           fi
           repeats="${INPUT_REPEATS:-5}"
+          sandbox_command="${INPUT_SANDBOX_COMMAND:-$REPOSITORY_SANDBOX_COMMAND}"
           args=(--runtime-command "$command" --repeats "$repeats" --output tests/harness/out)
+          if [ -n "$sandbox_command" ]; then
+            args+=(--sandbox-command "$sandbox_command")
+          elif [ "${INPUT_ALLOW_UNSANDBOXED:-false}" = "true" ]; then
+            args+=(--allow-unsandboxed)
+          else
+            echo "::error::No sandbox command configured. Set ASSAI_SANDBOX_CMD or pass sandbox_command. To run a trusted runtime without a wrapper, pass allow_unsandboxed=true."
+            exit 1
+          fi
           if [ -n "$INPUT_SKILL" ]; then
             args+=(--skill-dir "skills/$INPUT_SKILL")
           fi

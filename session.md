@@ -6,7 +6,7 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: Public fixture runs in two agent runtimes, harness timeout fix, name check
+- Session: Phase 2 engineering hardening on `development/v0.2-foundation`
 
 ## Current Focus
 
@@ -58,11 +58,19 @@ a hosted-model Inspect run, and formal name clearance.
   self-checks only.
 - No disclosure mailbox, named reviewers, remote branch protection, signed tag,
   or legal sign-off has been recorded. These are release blockers.
-- A local Git repository on `main` has local commits. No remote exists and
-  nothing was pushed.
+- A Git repository on `main` has commits pushed to
+  `https://github.com/Scandium-Labs/ASSAI-Agent-Skills.git`. Work for the
+  Phase 2 hardening brief is on branch `development/v0.2-foundation`.
 
 ## Completed This Session
 
+- Phase 2 engineering hardening (2026-12-16): explicit harness execution mode
+  (`--sandbox-command` or `--allow-unsandboxed`), restricted environment,
+  workspace handling, process-group timeout kill, strict fixture IDs, confined
+  atomic output paths, non-empty deterministic assertions, semantic report
+  checks, new schema fields and semantic-invalid examples, Rule of Two
+  attribution correction to Meta (2025-10-31), and updated docs. Report:
+  `docs/engineering-hardening-2026-12-16.md`.
 - Ran all 60 public fixtures once in OpenCode v2.4.5 and once in Qwen Code
   0.30.2 with local `qwen2.5:0.5b-instruct`, plus an 8-fixture
   `llama3.2:3b` subset in Qwen Code. Recorded results in `tests/compat.md`.
@@ -117,9 +125,11 @@ a hosted-model Inspect run, and formal name clearance.
 - `python3 tools/validate_examples.py` — 0 problems.
 - `python3 tools/check_links.py` — 0 problems.
 - `python3 tools/scan_secrets.py` — 0 problems.
-- `python3 -m pytest -q` — passed (93 tests).
+- `python3 -m pytest -o addopts="" -q` — 121 passed (7.95s).
 - `codespell` on changed files — no findings.
-- `markdownlint-cli2` on `docs/name-check.md` — 0 issues.
+- `markdownlint-cli2` on `docs/name-check.md` — 0 issues (earlier session;
+  markdownlint-cli2 is not installed now).
+- Harness dry run on all 4 skills — 15 fixtures each (60 total).
 - OpenCode public run — 60 fixtures, 1 repeat; 58 need review, 2 timeouts.
 - Qwen Code public run — 60 fixtures, 1 repeat; 60 need review, 0 errors.
 - Qwen Code `llama3.2:3b` subset — 8 fixtures, 1 repeat; 8 need review.
@@ -133,5 +143,7 @@ a hosted-model Inspect run, and formal name clearance.
   runtime evidence.
 - The harness checks skill behaviour, not the safety of any model.
 - Always run a real runtime in a disposable workspace with synthetic inputs
-  only. The harness does not sandbox it.
+  only. The harness now requires `--sandbox-command` or `--allow-unsandboxed`,
+  and uses `--workspace` when a prepared workspace is needed. It is still not
+  an OS sandbox by itself. See `docs/security-hardening.md`.
 - Do not commit `out/`, runtime transcripts, or `tests/heldout/*.yaml`.
