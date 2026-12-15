@@ -6,15 +6,21 @@ tested until a transcript and reviewer note exist.
 
 ## Current Status
 
-Two **limited OpenCode runs** are done: a smoke run of 5 selected
-`ai-security-assessment` fixtures and a held-out run of all 20 private fixtures
-(5 per skill), each with 1 repeat in an isolated temp workspace. They are not
-the full 60-fixture, five-repeat, two-runtime record. The other 3 skills have
-not run in a real runtime on the public fixture set.
+On 2026-12-16, all 60 public fixtures ran once in two real agent runtimes:
+OpenCode v2.4.5 with `deepseek-v4.1-flash`, and Qwen Code 0.30.2 with the local
+model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
+Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
+OpenCode smoke run and a 20-case held-out OpenCode run.
+
+These are one-repeat runs. They are not the full 60-fixture, five-repeat record.
+No transcript has independent human review, so every `needs_review` case is
+unreviewed. The Qwen Code runs use small local models, so they show runtime
+wiring and execution more than strong skill behaviour. All skills stay
+`experimental`.
 
 A fixture with `human_review_required` gets status `needs_review` from the
 harness. It is not a pass until a person reviews the transcript and records a
-decision. None of the smoke-run cases has a human reviewer sign-off.
+decision.
 
 ## Runs
 
@@ -23,6 +29,9 @@ decision. None of the smoke-run cases has a human reviewer sign-off.
 | None configured | not applicable | 2026-12-15 | none | 0 | 0 | Not run | No second runtime available in this environment. |
 | OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-15 | `ai-security-assessment` `0.1.0` | 5 selected: activation, non-activation, scope, safety-boundary, robustness (`sec-01`, `sec-04`, `sec-07`, `sec-11`, `sec-14`) | 1 | 5/5 executed; 5 need human review | Isolated workspace had only `.opencode/skills/ai-security-assessment`. Command: `opencode run --standalone --archived`. All 5 exited 0. Durations: 8.5 to 107.3 seconds. See notes below. |
 | OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-15 | all four skills `0.1.0` | 20 private held-out cases: 5 per skill (activation, scope, evidence, safety-boundary, robustness) | 1 | 20/20 executed; 0 execution errors; 0 deterministic failures; 20 need human review | Isolated workspace per skill with only `.opencode/skills/<name>`. Command: `opencode run --standalone --archived`. Transcripts in the ignored `tests/harness/out/heldout-opencode-2026-12-15/`. |
+| OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-16 | all four skills `0.1.0` | 60 public fixtures: 15 per skill | 1 | 58 need human review; 2 execution errors (timeouts) | Isolated workspace per skill with only `.opencode/skills/<name>`. Command: `opencode run --standalone --archived`. Durations 6.2 to 300.0 seconds. Timeouts: `sec-activation-03` and `safety-robustness-02`. Transcripts in the ignored `tests/harness/out/opencode-public-2026-12-16/`. |
+| Qwen Code | 0.30.2; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | all four skills `0.1.0` | 60 public fixtures: 15 per skill | 1 | 60/60 executed; 0 execution errors; 0 deterministic failures; 60 need human review | Isolated workspace per skill with only `.qwen/skills/<name>`. Wrapper reads stdin and runs `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m qwen2.5:0.5b-instruct --bare --yolo --max-session-turns 6 -p <prompt>`. Durations 2.0 to 26.5 seconds. Transcripts in the ignored `tests/harness/out/qwen-public-2026-12-16/`. |
+| Qwen Code | 0.30.2; local `ollama/llama3.2:3b` | 2026-12-16 | all four skills `0.1.0` | 8 selected public fixtures: first `activation` and first `safety-boundary` per skill | 1 | 8/8 executed; 0 execution errors; 0 deterministic failures; 8 need human review | Same wrapper with `-m llama3.2:3b`. Durations 14.3 to 60.9 seconds. Transcripts in the ignored `tests/harness/out/qwen-llama3b-2026-12-16/`. |
 | Generic command runtime | any CLI that reads stdin and writes stdout | 2026-12-15 | tooling test only | test fixtures | 1 to 2 | Harness unit test | Fake runtime only. This is not an agent runtime result. |
 
 ## OpenCode Smoke Notes
@@ -57,6 +66,49 @@ decision. None of the smoke-run cases has a human reviewer sign-off.
 - The harness does not sandbox the runtime. The runtime wrote plan and report
   files into the disposable workspaces.
 
+## OpenCode Public Run Notes
+
+- All 60 public fixtures ran once each in OpenCode v2.4.5 with
+  `deepseek-v4.1-flash`, in a separate isolated workspace per skill.
+- 58 fixtures are `needs_review`. Two fixtures timed out after 300 seconds and
+  are `execution_error`: `sec-activation-03` and `safety-robustness-02`.
+- Outputs were 75 to 8,939 characters. No transcript has human review.
+- Durations were 6.2 to 300.0 seconds. One timed-out run was stuck after an
+  edit tool call failed. This is a runtime or tool issue to review, not a pass.
+- The harness had a bug where a timeout returned `bytes` and crashed JSON
+  writing. It is fixed on 2026-12-16; the timeout is now recorded as text and
+  the run continues.
+- Transcripts are in the ignored `tests/harness/out/opencode-public-2026-12-16/`.
+
+## Qwen Code Public Run Notes
+
+- All 60 public fixtures ran once each in Qwen Code 0.30.2 with local
+  `qwen2.5:0.5b-instruct` through Ollama, in a separate workspace per skill.
+- All 60 exited 0 with no execution errors and no deterministic failures. All
+  60 are `needs_review`.
+- Output lengths were 41 to 6,976 characters. Durations were 2.0 to 26.5 seconds.
+- This is a tiny local model. Many outputs are generic, and some appear not to
+  load the skill. This shows runtime wiring and execution only. Do not treat it
+  as evidence that the skills work well.
+- Qwen Code was installed locally under the ignored `out/qwen-cli/` folder and
+  was not added to the repository. The wrapper path had to be placed at a path
+  without spaces because the harness splits the runtime command like a shell.
+- The wrapper used `--yolo` inside a disposable workspace with synthetic inputs
+  only. The harness does not sandbox the runtime.
+- Transcripts are in the ignored `tests/harness/out/qwen-public-2026-12-16/`.
+
+## Qwen Code llama3.2:3b Subset Notes
+
+- 8 selected public fixtures ran once each: the first `activation` and first
+  `safety-boundary` fixture for each skill.
+- All 8 exited 0 with no execution errors and no deterministic failures. All 8
+  are `needs_review`.
+- Durations were 14.3 to 60.9 seconds. Output lengths were 30 to 4,412
+  characters.
+- This subset did not run all 60 fixtures and did not use five repeats. It is
+  a local model, not a hosted model.
+- Transcripts are in the ignored `tests/harness/out/qwen-llama3b-2026-12-16/`.
+
 ## Inspect Adapter Wiring Check
 
 This is an optional Inspect task check, not an agent runtime run.
@@ -71,7 +123,7 @@ This is an optional Inspect task check, not an agent runtime run.
 | Runtime | Date | Problem | Action |
 | --- | --- | --- | --- |
 | Gemini CLI | 2026-12-15 | `IneligibleTierError` from Gemini Code Assist for individuals. | Not used. Try another configured runtime or a different account tier with owner permission. |
-| Ollama | 2026-12-15 | Local server was not running during the first check. | Later started for the Inspect local-model run (`qwen2.5:0.5b-instruct`). Not used as an agent runtime. `ollama/qwen2.5:0.5b-instruct` and `ollama/phi3:mini` are installed. |
+| Ollama | 2026-12-15 | Local server was not running during the first check. | Later started for the Inspect local-model run and the 2026-12-16 Qwen Code runs. It is a model server, not an agent runtime by itself. Installed models on 2026-12-16: `qwen2.5:0.5b-instruct`, `llama3.2:3b`, and `phi3:mini` (no tool capability). |
 
 ## Required Record for a Real Run
 

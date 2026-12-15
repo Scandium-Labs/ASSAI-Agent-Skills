@@ -19,7 +19,7 @@ safety.
 | M0 | Starter docs and project scope | Setup | DONE | 2026-12-15 | Scope defined by the supplied guide and build plan. |
 | M1 | Phase 0 foundations | Phase 0 | DONE | 2026-12-15 | Governance, shared templates, schemas, tools, tests, CI, and skill generator are in the repo. Remote branch protection is not set up here. |
 | M2 | Phase 1 four flagship skills | Phase 1 | DONE | 2026-12-15 | All four skills at `0.1.0` are `experimental`, with references and 15 fixtures each. |
-| M3 | Phase 2 validation and interoperability | Phase 2 | IN PROGRESS | TBD | Harness, toy model, sample report, and Inspect adapter exist. A 5-fixture OpenCode smoke run, a 20-case held-out OpenCode run, an Inspect mock run, and an Inspect run with a local small model are done. Full two-runtime runs, expert comparison, and external review are pending. |
+| M3 | Phase 2 validation and interoperability | Phase 2 | IN PROGRESS | TBD | Harness, toy model, sample report, and Inspect adapter exist. One-repeat runs of all 60 public fixtures are done in OpenCode v2.4.5 and Qwen Code 0.30.2 (local small model), plus an 8-fixture local 3B subset in Qwen Code. A 5-fixture OpenCode smoke run, a 20-case held-out OpenCode run, an Inspect mock run, and an Inspect run with a local small model are also done. Five-repeat runs, expert comparison, hosted-model Inspect, and external review are pending. |
 | M4 | Public v0.1.0 | Phase 2 | BLOCKED | TBD | Needs named reviewers, monitored disclosure mailbox, legal sign-off, external reviews, and at least two real runtime records. |
 | M5 | Phase 3 community expansion and v0.2.0 | Phase 3 | TODO | TBD | Supporting skills need named maintainers and RFCs. |
 
@@ -68,10 +68,19 @@ safety.
 - [x] `tests/compat.md` compatibility record.
 - [x] Run a limited OpenCode smoke subset (5 security fixtures, 1 repeat).
       All 5 executed; all need human review.
+- [x] Run all 60 public fixtures once in OpenCode v2.4.5 with
+      `deepseek-v4.1-flash` (58 need human review; 2 timeout execution errors).
+- [x] Run all 60 public fixtures once in a second real runtime, Qwen Code
+      0.30.2 with local `qwen2.5:0.5b-instruct` (60/60 executed; all need
+      human review). The small local model limits what this shows.
+- [x] Run an 8-fixture subset in Qwen Code with local `llama3.2:3b`
+      (8/8 executed; all need human review).
 - [ ] Run all 60 fixtures in two real agent runtimes, five repeats each. The
-      full requirement is still open.
-- [ ] Record activation, tool, and context differences.
-- [ ] Review the 20 held-out OpenCode transcripts and record decisions.
+      full requirement is still open; the 2026-12-16 runs use 1 repeat.
+- [ ] Record activation, tool, and context differences in a structured
+      comparison. Runtime notes are in `tests/compat.md`.
+- [ ] Review all public and the 20 held-out OpenCode transcripts and record
+      decisions.
 - [ ] Create three to five expert-reviewed reference plans per pillar.
 - [ ] Compare skill-generated plans against the reference plans on a rubric.
 - [x] Run the Inspect adapter wiring check with `mockllm/model` (0.3.297;
@@ -95,7 +104,10 @@ safety.
 - [ ] Record legal sign-off for the licence choice.
 - [ ] Replace self-check review records with signed reviews.
 - [x] Re-check high-change references and record changes (done 2026-12-15;
-      repeat before the actual tag).
+      NIST SP 2400-102 re-checked 2026-12-16 with corrected URL and DOI; repeat
+      before the actual tag).
+- [x] Record informal name and repository checks in `docs/name-check.md`
+      (2026-12-16). This is not legal clearance.
 - [ ] Move all four skills to `beta` when their Definition of Done gates pass.
 - [ ] Pass full local and CI checks.
 - [ ] Tag signed `v0.1.0` and run the release workflow.
@@ -126,7 +138,7 @@ safety.
 | --- | --- | --- | --- |
 | No named domain reviewers | High; blocks beta and v0.1.0 | Recruit one reviewer per pillar | Maintainers |
 | No disclosure mailbox | High; blocks release | Create and monitor a private channel | Maintainers |
-| No real runtime runs | High; skills stay experimental | Configure two runtimes and run harness | Maintainers |
+| Only 1-repeat runtime runs; no human review | High; skills stay experimental | Run 5 repeats, review transcripts, and record decisions | Maintainers |
 | References change | Medium; mappings age | 90-day review and release checks | Maintainers |
 | Review gaps hidden by local checks | High; false confidence | Keep self-checks labelled, require signed records | Reviewers |
 | Inspect not run | Medium; adapter may drift | Test with pinned Inspect version | Maintainer |

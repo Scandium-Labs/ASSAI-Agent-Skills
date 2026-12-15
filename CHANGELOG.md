@@ -59,6 +59,13 @@ package versions at `experimental` status, not a tagged repository release.
 - Security reference `agentic-skills-top-10.md` for the OWASP Agentic Skills
   Top 10 (v1.0, 2026 Edition), and `agentic-standards-2026.md` for the NIST SP
   2400-102 E2026 initial public draft. Linked from `ai-security-assessment`.
+- One-repeat runs of all 60 public fixtures in OpenCode v2.4.5 (58 need human
+  review, 2 timeouts) and in Qwen Code 0.30.2 with local
+  `qwen2.5:0.5b-instruct` (60/60 executed, all need human review), plus an
+  8-fixture `llama3.2:3b` subset in Qwen Code. Transcripts stay ignored and
+  need human review.
+- `docs/name-check.md` with dated, informal product and repository name checks.
+  It is not legal clearance.
 
 ### Changed
 
@@ -66,6 +73,10 @@ package versions at `experimental` status, not a tagged repository release.
   `compatibility` frontmatter, untrusted-data hygiene, and explicit stop
   conditions in the safety, alignment, and interpretability skills; added the
   OWASP "Rule of Two" to the security threat-model step.
+- Corrected the NIST SP 2400-102 reference URL to
+  `https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd` and added the DOI
+  `10.6028/NIST.SP.2400-102e2026.ipd`. Re-checked draft status on 2026-12-16;
+  comments still close on 2026-12-18.
 - Renamed the public product from Scandium ASSAI to **AssAI Agent Skills**.
   The repository name is `scandium-assai-agent-skills`; Scandium Labs remains
   the organisation and Scandium Eval the ecosystem. Updated public docs, skill
@@ -93,7 +104,10 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Fixed
 
-- Nothing yet.
+- Fixture harness: a timed-out runtime returned `bytes` for `stdout`/`stderr`,
+  which crashed JSON transcript writing. The harness now decodes them to text,
+  records `execution_error`, and continues with the next fixture. Added a
+  regression test.
 
 ### Removed
 

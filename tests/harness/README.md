@@ -70,8 +70,13 @@ The harness does not sandbox the runtime. A real agent runtime can use tools
 and write files in its working directory. Run it in a disposable workspace
 that has only the skill copy and synthetic inputs, never in a sensitive folder.
 For OpenCode, place a copy of the skill at `.opencode/skills/<name>/` in that
-workspace. For a generic smoke run not tied to a skill, a real runtime may
-activate no skill at all.
+workspace. For Qwen Code, place it at `.qwen/skills/<name>/`. For a generic
+smoke run not tied to a skill, a real runtime may activate no skill at all.
+
+The harness splits `--runtime-command` like a shell. If a wrapper script path
+contains spaces, quote the path or place the wrapper at a path without spaces.
+On timeout, the harness records `stdout` and `stderr` as text and sets status
+`execution_error`; the run continues with the next fixture.
 
 ## Run at Least Five Times
 
@@ -103,8 +108,10 @@ same `tests/*.yaml` layout, so pass a held-out skill directory to
 
 ## Current Status
 
-A small OpenCode smoke run covered 5 selected security fixtures with 1 repeat
-in an isolated workspace. A second OpenCode run covered the 20 private held-out
-cases (5 per skill), 1 repeat each: 20/20 executed, 0 execution errors, all 20
-need human review. Neither run is the full 60-fixture, five-repeat, two-runtime
-record. See [`tests/compat.md`](../compat.md).
+On 2026-12-16, all 60 public fixtures ran once in OpenCode v2.4.5 (58 need
+human review, 2 timeouts) and once in Qwen Code 0.30.2 with local
+`qwen2.5:0.5b-instruct` (60/60 executed, all need human review). An 8-fixture
+subset also ran in Qwen Code with local `llama3.2:3b`. Earlier runs covered 5
+selected security fixtures and 20 private held-out cases in OpenCode.
+None of these runs has five repeats or independent human review. See
+[`tests/compat.md`](../compat.md).

@@ -39,6 +39,8 @@ as replaced.
 | D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted | 2026-12-15 |
 | D-018 | Rename the public product to AssAI Agent Skills | Accepted | 2026-12-15 |
 | D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted | 2026-12-15 |
+| D-020 | Align SKILL.md files with the authoring guide and add AST10 reference | Accepted | 2026-12-16 |
+| D-021 | Record one-repeat public fixture runs in two agent runtimes | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -278,6 +280,26 @@ as replaced.
   "Assai" is used by other products, including Assai Software for industrial
   asset information. This is not a legal clearance. Complete trademark, domain,
   and package-name checks before public or commercial use.
+
+## D-021: Record one-repeat public fixture runs in two agent runtimes
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Record the 2026-12-16 public fixture runs with 1 repeat: all 60
+  fixtures in OpenCode v2.4.5 with `deepseek-v4.1-flash`, all 60 in Qwen Code
+  0.30.2 with local `qwen2.5:0.5b-instruct` through Ollama, and an 8-fixture
+  local `llama3.2:3b` subset in Qwen Code. Fix the harness timeout `bytes` bug
+  found during the OpenCode run. Add `docs/name-check.md` for informal name
+  checks. Keep all skills `experimental`.
+- Reason: A second Agent Skills compatible runtime (Qwen Code) and a local
+  Ollama server became available. This completes one-repeat public fixture
+  coverage in two runtimes and exposes a real harness bug on timeout.
+- Impact: OpenCode: 58 `needs_review`, 2 `execution_error` timeouts
+  (`sec-activation-03`, `safety-robustness-02`). Qwen Code `qwen2.5:0.5b-instruct`:
+  60 `needs_review`, 0 execution errors; the tiny model limits this to wiring
+  and execution evidence. Qwen Code `llama3.2:3b`: 8 `needs_review`. No run has
+  5 repeats or independent human review. A hosted-model Inspect run, formal
+  name clearance, named reviewers, and a disclosure mailbox stay open.
 
 ## D-020: Align SKILL.md files with the authoring guide and add AST10 reference
 

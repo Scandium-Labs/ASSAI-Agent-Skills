@@ -40,9 +40,12 @@ Run the harness with a configured runtime. See
 
 ## Current Limits
 
-- A small OpenCode smoke run and a 20-case held-out OpenCode run (1 repeat)
-  have been done. All held-out cases need human review. Neither run is the
-  full two-runtime, five-repeat requirement. See [`compat.md`](compat.md).
+- One-repeat runs of all 60 public fixtures are done in OpenCode v2.4.5 and
+  in Qwen Code 0.30.2 with local `qwen2.5:0.5b-instruct`; an 8-fixture subset
+  also ran in Qwen Code with local `llama3.2:3b`. A small OpenCode smoke run
+  and a 20-case held-out OpenCode run (1 repeat) were done earlier. All
+  transcripts need human review. None of these is the full five-repeat
+  requirement. See [`compat.md`](compat.md).
 - The 60 public fixtures are a development set. A private held-out set lives
   under `tests/heldout/` and is ignored by Git except its README. It must be
   kept out of the public repository.

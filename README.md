@@ -24,14 +24,19 @@ they have not received independent domain review or behavioural runs in real
 agent runtimes. Do not treat a skill as an audit, a safety case, or a
 certification.
 
-As of 2026-12-15, local static checks pass, the official `skills-ref`
+As of 2026-12-16, local static checks pass, the official `skills-ref`
 validator accepts all four skills, and the tooling tests pass. Evidence is
-limited: a 5-fixture OpenCode smoke run, a 20-case held-out OpenCode run
-(all need human review), an Inspect mock-model check, and an Inspect run with a
-local `qwen2.5:0.5b-instruct` model. Full 60-fixture runs in two real agent
-runtimes, a hosted-model Inspect run, external reviews, a monitored disclosure
-mailbox, and legal sign-off are still pending. See [session.md](session.md) and
-[road.md](road.md) for the open gates.
+still limited: one-repeat runs of all 60 public fixtures in OpenCode v2.4.5
+(58 need review, 2 timeouts) and in Qwen Code 0.30.2 with local
+`qwen2.5:0.5b-instruct` (60 executed, all need review), an 8-fixture local
+`llama3.2:3b` subset in Qwen Code, an earlier 5-fixture OpenCode smoke run, a
+20-case held-out OpenCode run, an Inspect mock-model check, and an Inspect run
+with a local small model. No transcript has independent human review.
+Five-repeat runs in two real runtimes, a hosted-model Inspect run, external
+reviews, a monitored disclosure mailbox, and legal sign-off are still pending.
+Informal name checks are recorded in [docs/name-check.md](docs/name-check.md)
+and are not legal clearance. See [session.md](session.md) and [road.md](road.md)
+for the open gates.
 
 ## Skills
 

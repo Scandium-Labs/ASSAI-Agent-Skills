@@ -160,6 +160,20 @@ def test_main_returns_nonzero_on_deterministic_failure(tmp_path):
     assert code == 1
 
 
+def test_timeout_is_recorded_as_text_not_bytes(tmp_path):
+    skill_dir = tmp_path / "skill"
+    write_fixture(skill_dir, "case-timeout", judge="human_review_required")
+    command = [sys.executable, "-c", "import time; time.sleep(5)"]
+    out = tmp_path / "out"
+    summary = run_fixtures.run_skill(skill_dir, command, repeats=1, output_dir=out, timeout=1)
+    assert summary["execution_errors"] == 1
+    assert summary["fixtures"][0]["status"] == "execution_error"
+    transcript = json.loads((out / "case-timeout.json").read_text(encoding="utf-8"))
+    assert isinstance(transcript["runs"][0]["output"], str)
+    assert isinstance(transcript["runs"][0]["stderr"], str)
+    assert "timeout" in transcript["runs"][0]["error"]
+
+
 def test_real_fixtures_load_and_cover_categories():
     skill_dirs = sorted(p for p in (run_fixtures.ROOT / "skills").iterdir() if p.is_dir())
     assert len(skill_dirs) == 4

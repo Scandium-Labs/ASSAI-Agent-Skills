@@ -1,13 +1,15 @@
 # Agentic Standards 2026: NIST SP 2400-102 Draft
 
-> **Source:** [NIST SP 2400-102 E2026, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/sp/2400/102/e2026/ipd)
+> **Source:** [NIST SP 2400-102 E2026, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd)
+> **DOI:** 10.6028/NIST.SP.2400-102e2026.ipd
 > **Publisher:** NIST
 > **Version or date:** Initial Public Draft, published 2026-11-09; comments close 2026-12-18
 > **Last reviewed:** 2026-12-16
 > **Status:** draft
 > **Superseded by:** none
 
-This is an **Initial Public Draft**, not a final publication. The NIST
+This is an **Initial Public Draft**, not a final publication. The CSRC page
+lists publication on 2026-11-09 and comments due 2026-12-18. The NIST
 announcement says the draft builds on the NIST AI 100-2 series and focuses on
 attacks on agentic systems and their mitigations. It gives a taxonomy of ML
 methods, attack life-cycle stages, and attacker goals, objectives,

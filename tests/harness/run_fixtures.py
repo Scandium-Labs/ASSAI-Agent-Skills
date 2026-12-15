@@ -82,10 +82,16 @@ def run_prompt(command: list[str], prompt: str, timeout: int) -> dict:
             "error": None,
         }
     except subprocess.TimeoutExpired as exc:
+        stdout = exc.stdout or ""
+        stderr = exc.stderr or ""
+        if isinstance(stdout, bytes):
+            stdout = stdout.decode("utf-8", errors="replace")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
         return {
             "returncode": None,
-            "stdout": exc.stdout or "",
-            "stderr": exc.stderr or "",
+            "stdout": stdout,
+            "stderr": stderr,
             "duration_seconds": round(time.monotonic() - started, 3),
             "error": f"timeout after {timeout} seconds",
         }
