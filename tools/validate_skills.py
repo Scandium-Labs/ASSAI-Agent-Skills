@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ASSAI skills: format, links, references, fixtures, and basic safety checks."""
+"""Validate AssAI Agent Skills packages: format, links, references, fixtures, and basic safety checks."""
 
 from __future__ import annotations
 

@@ -1,1 +1,1 @@
-"""Scandium ASSAI repository tooling tests."""
+"""AssAI Agent Skills repository tooling tests."""

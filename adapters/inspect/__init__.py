@@ -1,1 +1,1 @@
-"""Optional Inspect adapter for Scandium ASSAI."""
+"""Optional Inspect adapter for AssAI Agent Skills."""

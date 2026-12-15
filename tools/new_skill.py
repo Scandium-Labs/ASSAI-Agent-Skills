@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a compliant ASSAI skill skeleton with references, templates, and fixtures."""
+"""Create a compliant skill skeleton for AssAI Agent Skills with references, templates, and fixtures."""
 
 from __future__ import annotations
 
@@ -166,7 +166,7 @@ description: {json.dumps(description)}
 license: Apache-2.0
 metadata:
   author: Scandium Labs
-  project: Scandium ASSAI
+  project: AssAI Agent Skills
   version: {json.dumps(version)}
   status: {status}
   pillar: {pillar}
@@ -191,8 +191,8 @@ context can be collected before active work.
 
 Do not use this skill for unrelated tasks, for active testing without owner
 authority, or for a request for harmful operational detail. Do not use it to
-claim certification, compliance, or a universal score. Use a different ASSAI
-skill when the request belongs to another primary pillar.
+claim certification, compliance, or a universal score. Use a different skill
+in AssAI Agent Skills when the request belongs to another primary pillar.
 
 ## Required Context
 
@@ -297,7 +297,7 @@ def create_skill(
     )
     reference = f"""# Scope and Sources
 
-> **Source:** Scandium ASSAI repository guide, sections 2, 6, and 7
+> **Source:** AssAI Agent Skills repository guide, sections 2, 6, and 7
 > **Publisher:** Scandium Labs
 > **Version or date:** repository guide, 2026-12-15
 > **Last reviewed:** {today.isoformat()}

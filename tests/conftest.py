@@ -1,4 +1,4 @@
-"""Shared fixtures for the Scandium ASSAI tooling tests."""
+"""Shared fixtures for the AssAI Agent Skills tooling tests."""
 
 from __future__ import annotations
 

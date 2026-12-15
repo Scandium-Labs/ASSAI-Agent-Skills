@@ -1,6 +1,6 @@
 # Responsible Use
 
-Scandium ASSAI covers security and safety work. These rules are part of the
+AssAI Agent Skills covers security and safety work. These rules are part of the
 design, not a disclaimer.
 
 ## Authorisation

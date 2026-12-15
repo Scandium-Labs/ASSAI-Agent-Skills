@@ -1,6 +1,6 @@
 # Causal Intervention Checklist
 
-> **Source:** Scandium ASSAI repository guide, section 3.4 and section 9.4
+> **Source:** AssAI Agent Skills repository guide, section 3.4 and section 9.4
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

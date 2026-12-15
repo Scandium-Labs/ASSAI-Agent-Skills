@@ -4,7 +4,7 @@ description: Evaluate observable alignment-related behaviour of AI systems, incl
 license: Apache-2.0
 metadata:
   author: Scandium Labs
-  project: Scandium ASSAI
+  project: AssAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: alignment

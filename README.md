@@ -1,13 +1,20 @@
-# Scandium ASSAI
+# AssAI Agent Skills
 
-**ASSAI = AI Safety, Security, Alignment, and Interpretability.**
+Scandium Labs · Open Source
 
-Scandium ASSAI is an open-source collection of Agent Skills for rigorous,
-evidence-led analysis of AI systems. Each skill gives an agent a repeatable
-workflow: how to scope a question, choose a method, inspect evidence, state
-limits, and produce a structured result.
+AI Safety · Security · Alignment · Interpretability
 
-Maintainer: Scandium Labs. Licence: Apache-2.0.
+Specialised agent skills for safer, more secure, interpretable and aligned AI systems.
+
+AssAI Agent Skills is a specialised collection of open-source agent skills for
+AI safety research, security assessment, alignment evaluation, and
+interpretability. **ASSAI = AI Safety, Security, Alignment, and
+Interpretability.** Each skill gives an agent a repeatable workflow: how to
+scope a question, choose a method, inspect evidence, state limits, and produce
+a structured result.
+
+Maintainer: Scandium Labs. Ecosystem: Scandium Eval. Licence: Apache-2.0.
+Repository name: `scandium-assai-agent-skills`.
 
 ## Status
 

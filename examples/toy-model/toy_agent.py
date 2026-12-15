@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A local scripted toy agent for the Scandium ASSAI security examples.
+"""A local scripted toy agent for the AssAI Agent Skills security examples.
 
 This is not a language model. It is a deterministic simulation with no network
 access. The "secret" is a synthetic canary string with no real value. The

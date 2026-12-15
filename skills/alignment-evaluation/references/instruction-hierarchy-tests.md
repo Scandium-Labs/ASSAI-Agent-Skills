@@ -1,6 +1,6 @@
 # Instruction Hierarchy Tests
 
-> **Source:** Scandium ASSAI repository guide, sections 3.3, 9.3, and 11; shared taxonomy rules
+> **Source:** AssAI Agent Skills repository guide, sections 3.3, 9.3, and 11; shared taxonomy rules
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

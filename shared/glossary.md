@@ -1,6 +1,6 @@
 # Glossary
 
-| Term | Meaning in Scandium ASSAI |
+| Term | Meaning in AssAI Agent Skills |
 | --- | --- |
 | ASSAI | AI Safety, Security, Alignment, and Interpretability. The four pillars of this repository. |
 | Agent Skill | A directory with `SKILL.md` and optional references, templates, scripts, and assets, used by a compatible agent runtime. |

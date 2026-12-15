@@ -1,6 +1,6 @@
 # Control Checklist
 
-> **Source:** Scandium ASSAI repository guide, sections 3.2, 9.2, and 10; OWASP LLM and Agentic Top 10 2026 for risk categories
+> **Source:** AssAI Agent Skills repository guide, sections 3.2, 9.2, and 10; OWASP LLM and Agentic Top 10 2026 for risk categories
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

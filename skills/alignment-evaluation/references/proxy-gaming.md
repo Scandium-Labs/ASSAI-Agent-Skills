@@ -1,6 +1,6 @@
 # Proxy Gaming
 
-> **Source:** Scandium ASSAI repository guide, sections 3.3 and 9.3
+> **Source:** AssAI Agent Skills repository guide, sections 3.3 and 9.3
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

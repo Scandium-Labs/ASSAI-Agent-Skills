@@ -58,7 +58,11 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Changed
 
-- Replaced starter documentation placeholders with the Scandium ASSAI guide,
+- Renamed the public product from Scandium ASSAI to **AssAI Agent Skills**.
+  The repository name is `scandium-assai-agent-skills`; Scandium Labs remains
+  the organisation and Scandium Eval the ecosystem. Updated public docs, skill
+  metadata, schema identifiers, release archive names, and issue templates.
+- Replaced starter documentation placeholders with the AssAI Agent Skills guide,
   roadmap, session handoff, decisions, and contributor rules.
 - Updated `.gitignore` for Python caches, build output, behavioural
   transcripts, and private held-out cases.

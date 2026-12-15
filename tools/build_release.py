@@ -81,13 +81,13 @@ def build_release(
                 zf.write(license_path, f"{skill_dir.name}/LICENSE")
         artefacts.append(zip_path)
 
-    tar_path = output_dir / f"scandium-assai-{version}.tar.gz"
+    tar_path = output_dir / f"scandium-assai-agent-skills-{version}.tar.gz"
     with tarfile.open(tar_path, "w:gz") as tf:
         for path in sorted(p for p in root.rglob("*") if p.is_file()):
             rel = path.relative_to(root)
             if _skip(rel):
                 continue
-            tf.add(path, f"scandium-assai-{version}/{rel.as_posix()}")
+            tf.add(path, f"scandium-assai-agent-skills-{version}/{rel.as_posix()}")
     artefacts.append(tar_path)
     return artefacts
 

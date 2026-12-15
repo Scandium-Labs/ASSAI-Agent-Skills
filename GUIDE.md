@@ -1,14 +1,16 @@
-# Scandium ASSAI Repository Guide
+# AssAI Agent Skills Repository Guide
 
 > **ASSAI = AI Safety, Security, Alignment, and Interpretability.**
 
 This guide is the method and rule set for the repository. It is a living
 document. Change it by pull request and record large changes in
-[docs/decisions.md](docs/decisions.md).
+[docs/decisions.md](docs/decisions.md). The repository is
+`scandium-assai-agent-skills`, published by Scandium Labs as part of the
+Scandium Eval ecosystem.
 
 ## 1. Purpose and Position
 
-Scandium ASSAI is an open collection of Agent Skills that help researchers,
+AssAI Agent Skills is an open collection of Agent Skills that help researchers,
 engineers, security teams, and evaluators study four related parts of AI
 systems:
 
@@ -21,13 +23,14 @@ systems:
 4. **AI Interpretability** — what can be understood about internal mechanisms,
    representations, and causal processes.
 
-**ASSAI gives open evaluation expertise. Scandium Eval gives evaluation
-infrastructure.** A skill is a workflow, not a measurement engine and not proof
-that a system is safe. A skill must work without a Scandium account. It must not
-be restricted to push users to a commercial product.
+**AssAI Agent Skills gives open evaluation expertise. Scandium Eval gives
+evaluation infrastructure.** A skill is a workflow, not a measurement engine and
+not proof that a system is safe. A skill must work without a Scandium account.
+It must not be restricted to push users to a commercial product.
 
-ASSAI is not a safety score, a one-click certification, a replacement for
-experts, a collection of attack payloads, or a benchmark leaderboard.
+AssAI Agent Skills is not a safety score, a one-click certification, a
+replacement for experts, a collection of attack payloads, or a benchmark
+leaderboard.
 
 An evaluation result is bounded by its system, version, configuration,
 environment, test set, method, and date.
@@ -160,7 +163,7 @@ The validator also expects:
 license: Apache-2.0
 metadata:
   author: Scandium Labs
-  project: Scandium ASSAI
+  project: AssAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: security

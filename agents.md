@@ -1,6 +1,6 @@
 # Agent Guide
 
-This file tells AI agents and contributors how to work in the Scandium ASSAI
+This file tells AI agents and contributors how to work in the AssAI Agent Skills
 repository.
 
 ## Start Here

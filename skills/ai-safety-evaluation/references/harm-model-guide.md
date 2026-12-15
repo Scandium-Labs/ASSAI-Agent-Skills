@@ -1,6 +1,6 @@
 # Harm Model Guide
 
-> **Source:** Scandium ASSAI repository guide, sections 3.1 and 9.1; NIST AI 600-1 for generative AI risk considerations
+> **Source:** AssAI Agent Skills repository guide, sections 3.1 and 9.1; NIST AI 600-1 for generative AI risk considerations
 > **Publisher:** Scandium Labs (with NIST source reference)
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

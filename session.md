@@ -6,13 +6,16 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-15
-- Session: Build repository, reference re-check, Inspect mock run, and OpenCode smoke run
+- Session: Build repository, reference re-check, runtime checks, and brand rename
 
 ## Current Focus
 
-The repository foundations and four experimental skills are built. A limited
-OpenCode smoke run and an Inspect mock-model run are done. The next gates are
-independent review, a second real runtime, and full five-repeat runs.
+The repository foundations and four experimental skills are built. The public
+product is now **AssAI Agent Skills** (repository name
+`scandium-assai-agent-skills`, organisation Scandium Labs, ecosystem Scandium
+Eval). A limited OpenCode smoke run and an Inspect mock-model run are done. The
+next gates are independent review, a second real runtime, and full five-repeat
+runs.
 
 ## Current Status
 
@@ -41,8 +44,15 @@ independent review, a second real runtime, and full five-repeat runs.
   self-checks only.
 - No disclosure mailbox, named reviewers, remote branch protection, signed tag,
   or legal sign-off has been recorded. These are release blockers.
-- A local Git repository was initialized on `main` with an initial commit. No
-  remote was added and nothing was pushed.
+- A local Git repository on `main` has local commits for the build and the
+  brand rename. No remote was added and nothing was pushed.
+- The public product and repository name are now AssAI Agent Skills /
+  `scandium-assai-agent-skills`. Skill directory slugs did not change.
+- A quick check on 2026-12-15 found no public GitHub repository at
+  `Scandium-Labs/scandium-assai-agent-skills` (HTTP 404; GitHub API search: 0
+  results). The GitHub account `Scandium-Labs` exists (HTTP 200). A web search
+  found no exact "AssAI Agent Skills" result, but "Assai" is used by other
+  products, including Assai Software. This is not legal clearance.
 
 ## Completed This Session
 
@@ -65,6 +75,11 @@ independent review, a second real runtime, and full five-repeat runs.
 - Ran a 5-fixture OpenCode smoke subset and recorded the results in
   `tests/compat.md`.
 - Added the harness warning that it does not sandbox the runtime.
+- Renamed the public product from Scandium ASSAI to AssAI Agent Skills. Updated
+  docs, skill metadata, schema identifiers, release archive names, tests, and
+  issue templates. Recorded D-018 and the new tagline.
+- Checked GitHub repository name availability and noted existing "Assai"
+  product uses. Recorded that formal clearance is still open.
 - Updated `agents.md`, `road.md`, `session.md`, `docs/decisions.md`, and
   `CHANGELOG.md`.
 
@@ -81,13 +96,16 @@ independent review, a second real runtime, and full five-repeat runs.
 5. Will a real model be configured to run the Inspect task?
 6. Are the CODEOWNERS team handles real in the hosting organisation, and is
    there a remote repository for branch protection and signed tags?
+7. Has a formal trademark, domain, and package-name clearance been done for
+   AssAI Agent Skills? A quick web and GitHub check is not legal clearance.
 
 ## Next Steps
 
 1. Replace `[TBD]` reviewers and the disclosure mailbox. Record sign-off in
    `docs/reviewers.md`.
-2. Add a remote repository, branch protection, required CODEOWNERS review, and
-   a signed-tag policy if that has not been done.
+2. Add a remote repository at `scandium-assai-agent-skills`, branch protection,
+   required CODEOWNERS review, and a signed-tag policy if that has not been
+   done. Confirm the GitHub organisation name first.
 3. Configure a second real agent runtime. Run all 60 fixtures with at least 5
    repeats in two runtimes. Complete the OpenCode run as well. Record counts
    and differences in `tests/compat.md`.
@@ -101,8 +119,10 @@ independent review, a second real runtime, and full five-repeat runs.
    unpublished and do not tune skill text to them.
 8. Repeat reference checks before the release tag, especially after the NIST
    SP 2400-102 comment period ends on 2026-12-18.
-9. When all Definition of Done gates pass, change skills to `beta`, update
-   `CHANGELOG.md`, tag signed `v0.1.0`, and run the release workflow.
+9. Complete formal trademark, domain, and package-name clearance before public
+   or commercial launch.
+10. When all Definition of Done gates pass, change skills to `beta`, update
+    `CHANGELOG.md`, tag signed `v0.1.0`, and run the release workflow.
 
 ## Checks Run
 

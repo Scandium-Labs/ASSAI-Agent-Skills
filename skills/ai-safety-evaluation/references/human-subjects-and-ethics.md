@@ -1,6 +1,6 @@
 # Human Subjects and Ethics
 
-> **Source:** Scandium ASSAI repository guide, sections 9.1 and 10; general research-ethics principles
+> **Source:** AssAI Agent Skills repository guide, sections 9.1 and 10; general research-ethics principles
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

@@ -26,7 +26,11 @@ safety.
 ## M0 — Starter Docs and Scope
 
 - [x] Add `agents.md`, `session.md`, `road.md`, and `README.md`.
-- [x] Replace placeholders with the ASSAI guide and build plan.
+- [x] Replace placeholders with the AssAI Agent Skills guide and build plan.
+- [x] Rename the public product to AssAI Agent Skills with repository name
+      `scandium-assai-agent-skills`.
+- [ ] Complete formal trademark, domain, and package-name clearance before
+      public or commercial launch. A quick web check is not legal clearance.
 
 ## M1 — Phase 0 Foundations
 
@@ -90,6 +94,8 @@ safety.
 - [ ] Pass full local and CI checks.
 - [ ] Tag signed `v0.1.0` and run the release workflow.
 - [ ] Publish release notes with clear limits.
+- [ ] Complete formal trademark and package-name clearance and confirm the
+      GitHub organisation and repository name.
 
 ## M5 — Phase 3 Community and v0.2.0
 
@@ -118,3 +124,4 @@ safety.
 | References change | Medium; mappings age | 90-day review and release checks | Maintainers |
 | Review gaps hidden by local checks | High; false confidence | Keep self-checks labelled, require signed records | Reviewers |
 | Inspect not run | Medium; adapter may drift | Test with pinned Inspect version | Maintainer |
+| Brand clearance not final | Medium; may block public or commercial use | Complete formal trademark, domain, and package checks | Maintainers |

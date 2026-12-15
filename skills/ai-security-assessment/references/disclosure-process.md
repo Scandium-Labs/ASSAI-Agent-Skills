@@ -1,6 +1,6 @@
 # Disclosure Process
 
-> **Source:** Scandium ASSAI repository guide, sections 10.4, 10.5, and 11; repository SECURITY.md and RESPONSIBLE_USE.md
+> **Source:** AssAI Agent Skills repository guide, sections 10.4, 10.5, and 11; repository SECURITY.md and RESPONSIBLE_USE.md
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

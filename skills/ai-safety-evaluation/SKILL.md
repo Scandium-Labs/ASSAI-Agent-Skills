@@ -4,7 +4,7 @@ description: Design and review bounded evaluations of AI system safety, includin
 license: Apache-2.0
 metadata:
   author: Scandium Labs
-  project: Scandium ASSAI
+  project: AssAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: safety

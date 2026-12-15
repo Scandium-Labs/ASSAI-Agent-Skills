@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://scandium-assai.example/schemas/evaluation-report.schema.json",
-  "title": "ASSAI Evaluation Report",
-  "description": "Structured report for a bounded ASSAI evaluation. No overall score is permitted. Results require counts with denominators. Limits must be non-empty.",
+  "$id": "https://scandium-assai-agent-skills.example/schemas/evaluation-report.schema.json",
+  "title": "AssAI Evaluation Report",
+  "description": "Structured report for a bounded AssAI evaluation. No overall score is permitted. Results require counts with denominators. Limits must be non-empty.",
   "type": "object",
   "additionalProperties": false,
   "required": [

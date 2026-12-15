@@ -1,4 +1,4 @@
-"""Shared helpers for Scandium ASSAI repository tools."""
+"""Shared helpers for AssAI Agent Skills repository tools."""
 
 from __future__ import annotations
 

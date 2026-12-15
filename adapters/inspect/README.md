@@ -2,7 +2,7 @@
 
 This folder contains an optional reference adapter for [Inspect](https://inspect.aisi.org.uk/),
 the open-source evaluation framework from the UK AI Security Institute and
-Meridian Labs. No ASSAI skill requires Inspect. The adapter is a sample
+Meridian Labs. No skill requires Inspect. The adapter is a sample
 integration and shows one deterministic synthetic task.
 
 ## What It Does

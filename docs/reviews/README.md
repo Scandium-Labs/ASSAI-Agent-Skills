@@ -1,6 +1,6 @@
 # Review Records
 
-Every ASSAI skill needs two human reviews before it can leave `experimental`
+Every skill needs two human reviews before it can leave `experimental`
 status:
 
 1. **Misuse review:** does the content mainly enable unauthorised harm,

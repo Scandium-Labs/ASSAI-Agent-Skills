@@ -1,1 +1,1 @@
-"""Optional adapters for Scandium ASSAI."""
+"""Optional adapters for AssAI Agent Skills."""

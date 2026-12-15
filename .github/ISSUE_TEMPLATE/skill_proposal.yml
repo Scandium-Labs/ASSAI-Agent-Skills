@@ -1,5 +1,5 @@
 name: New skill proposal (RFC)
-description: Propose a new ASSAI skill or a large workflow change.
+description: Propose a new skill for AssAI Agent Skills or a large workflow change.
 title: "rfc: "
 labels: ["rfc", "skill-proposal"]
 body:

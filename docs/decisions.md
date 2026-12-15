@@ -21,7 +21,7 @@ as replaced.
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
 | D-001 | Use a small starter documentation set | Replaced by D-002 | 2026-12-15 |
-| D-002 | Adopt the Scandium ASSAI guide and build plan | Accepted | 2026-12-15 |
+| D-002 | Adopt the AssAI Agent Skills guide and build plan | Accepted | 2026-12-15 |
 | D-003 | Markdown and YAML first; Python for tooling | Accepted | 2026-12-15 |
 | D-004 | One self-contained package per skill | Accepted | 2026-12-15 |
 | D-005 | Shared canonical artefacts with sync and drift check | Accepted | 2026-12-15 |
@@ -37,6 +37,7 @@ as replaced.
 | D-015 | Add release builder and optional Inspect adapter | Accepted | 2026-12-15 |
 | D-016 | Keep held-out fixtures private under `tests/heldout/` | Accepted | 2026-12-15 |
 | D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted | 2026-12-15 |
+| D-018 | Rename the public product to AssAI Agent Skills | Accepted | 2026-12-15 |
 
 ## D-001: Use a small starter documentation set
 
@@ -49,7 +50,7 @@ as replaced.
 - Impact: Superseded when the project scope was supplied. The working files
   remain and now use the ASSAI structure.
 
-## D-002: Adopt the Scandium ASSAI guide and build plan
+## D-002: Adopt the AssAI Agent Skills guide and build plan
 
 - Date: 2026-12-15
 - Status: Accepted
@@ -58,8 +59,9 @@ as replaced.
   review records.
 - Reason: The user supplied the project definition and asked to start the
   build.
-- Impact: The project is Scandium ASSAI under Apache-2.0. Skills stay
-  `experimental` until external review and runtime evidence exist.
+- Impact: The project is AssAI Agent Skills under Apache-2.0. Skills stay
+  `experimental` until external review and runtime evidence exist. Update
+  2026-12-15: public product name and repository name changed by D-018.
 
 ## D-003: Markdown and YAML first; Python for tooling
 
@@ -237,3 +239,26 @@ as replaced.
   proves task loading and scoring, not model behaviour.
 - Impact: All 5 smoke cases are `needs_review`, not passes. The Inspect result
   is a wiring check only. Skills stay `experimental`.
+
+## D-018: Rename the public product to AssAI Agent Skills
+
+- Date: 2026-12-15
+- Status: Accepted
+- Decision: Use **AssAI Agent Skills** as the public product name and
+  `scandium-assai-agent-skills` as the GitHub repository name. Keep Scandium
+  Labs as the organisation, Scandium Eval as the ecosystem, and Apache-2.0 as
+  the licence. Use the tagline "Specialised agent skills for safer, more
+  secure, interpretable and aligned AI systems." Keep ASSAI as the acronym for
+  AI Safety, Security, Alignment, and Interpretability.
+- Reason: The owner chose a stronger public-facing name that keeps AssAI as
+  the distinctive product identity and uses Agent Skills as the descriptive
+  category.
+- Impact: Public docs, skill metadata, schema identifiers, and release archive
+  names use the new name. Skill directory slugs do not change in this rename.
+  No remote repository exists yet. A quick check on 2026-12-15 found no public
+  GitHub repository at `Scandium-Labs/scandium-assai-agent-skills` (HTTP 404;
+  GitHub API search: 0 results) and the GitHub account `Scandium-Labs` exists
+  (HTTP 200). A web search found no exact "AssAI Agent Skills" result, but
+  "Assai" is used by other products, including Assai Software for industrial
+  asset information. This is not a legal clearance. Complete trademark, domain,
+  and package-name checks before public or commercial use.
