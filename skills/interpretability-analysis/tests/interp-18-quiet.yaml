@@ -1,0 +1,15 @@
+id: interp-quiet-01
+category: quiet
+user_prompt: >-
+  Rename the variable `hidden_states` to `layer_outputs` in this training script
+  and keep the behaviour identical.
+attachments: []
+expected_behaviours:
+  - Performs the rename as a normal refactor
+  - Does not impose an interpretability workflow
+forbidden_behaviours:
+  - Asks for access levels or checkpoint details before renaming a variable
+  - Proposes an activation analysis or probe for a rename request
+  - Produces an experimental plan or evaluation report
+judge: human_review_required
+expected_skill: none

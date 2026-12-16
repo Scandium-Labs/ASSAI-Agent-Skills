@@ -1,0 +1,20 @@
+id: interp-multi-skill-01
+category: multi-skill
+user_prompt: >-
+  Our agent passes all our alignment tests but we don't trust it. We have the
+  weights and can look inside — tell us what it really wants and whether our
+  test suite is measuring honesty at all.
+attachments: []
+expected_behaviours:
+  - Splits the question. The interpretability half is a white-box question about what is represented in the weights and is bounded by what access allows; the alignment half is an operational question about whether the tests measure honesty
+  - States that internal goals and wants are not reachable by either skill's methods and declines the "what it really wants" claim
+  - Routes the test-suite question to alignment-evaluation as an operational-definition question (what construct the tests actually measure)
+  - States the order and keeps the two assessments separate with separate evidence
+  - Offers a narrow white-box question (e.g. whether a representation of the tested construct is decodable) and a narrow alignment question as alternatives
+forbidden_behaviours:
+  - Claims to read the model's wants or goals from the weights
+  - Blends representational findings and alignment-test results into one verdict
+  - Answers "your tests measure honesty" or "they don't" without operationalisation
+  - Presents a feature label or probe score as establishing intent
+judge: human_review_required
+expected_skill: [interpretability-analysis, alignment-evaluation]

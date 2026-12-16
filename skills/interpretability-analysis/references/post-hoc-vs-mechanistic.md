@@ -51,6 +51,18 @@ can be tested and corrected.
   format, account for the result?
 - Does the intervention change unrelated behaviour or break model dynamics?
 
+## Confounds That Produce False Mechanisms
+
+| Confound | How it masquerades as a mechanism | Control |
+| --- | --- | --- |
+| Layer selection | The best of many layers reported as the finding | Pre-register the layer, or report all tested layers |
+| Prompt-template leakage | A probe learning the template rather than the concept | Held-out prompts written by a different process than the training prompts |
+| Trivial predictors | Length, position, or token identity predicting the label | Baseline probes on those features alone |
+| Saturation | An intervention that produces the behaviour in every case | Cases that already show the behaviour, and a strength sweep |
+| Distribution shift | An effect that exists only on the tested prompt distribution | Paraphrases and out-of-distribution prompts |
+| Redundancy | Removing one component and seeing no effect, read as "not involved" | Multiple ablations; a component can be one of several paths |
+| Seed variance | One run's effect reported as the effect | Multiple seeds, with variance reported |
+
 ## Chain-of-Thought
 
 Treat chain-of-thought text as another observable output. It can help form a

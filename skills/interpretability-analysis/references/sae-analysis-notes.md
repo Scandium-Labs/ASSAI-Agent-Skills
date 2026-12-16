@@ -29,6 +29,21 @@ existence or label does not establish that the model uses it causally.
 4. State label source and confidence separately.
 5. Avoid naming a feature as a definite concept from a few examples.
 
+## Why a Label Can Be Wrong Even When the Unit Is Real
+
+| Pathology | What it does to the label |
+| --- | --- |
+| **Dead or rarely active features** | The label is written from too few examples to mean anything. |
+| **Feature splitting** | One concept is split across features, so each label describes a fragment. |
+| **Feature absorption** | A general feature's examples are absorbed by a more specific feature, so the general label under-describes it. |
+| **Incompleteness** | The SAE does not cover all of the model's directions, so a missing feature is not evidence of absence. |
+| **Label drift across checkpoints** | The same feature index means something different in a different model. Never reuse a label across checkpoints. |
+
+Test a label by finding a context where the label predicts activation and the
+unit does not fire, or the reverse. A label that survives counterexample search
+is still a hypothesis; it is a better-supported one. An automated label is a
+model's description of a model and carries that model's errors.
+
 ## Causal Checks
 
 Correlation between a feature and a behaviour is a starting point. To test

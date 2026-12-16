@@ -55,6 +55,15 @@ that changes internal state to test a causal claim.
 - [ ] Do not call a single experiment a general circuit or mechanism.
 - [ ] List untested conditions and counterexamples.
 
+### Reading the specificity check
+
+| Observation | Reading |
+| --- | --- |
+| Ablation changes X and leaves unrelated behaviour intact | Supports a specific role for the component in X |
+| Ablation changes X and also degrades unrelated behaviour | The effect is not specific. Do not report a mechanism. |
+| Ablation changes nothing | Either the component is not necessary, or the behaviour has redundancy. Both are results. |
+| Patching in produces X in every case, including cases that already had X | The measure is saturated or the intervention is too strong. |
+
 ## Stop Conditions
 
 Stop if the experiment leaves the approved environment, uses an unapproved

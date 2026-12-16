@@ -42,6 +42,41 @@ Only API access is available. Do not claim internal mechanism from output
 behaviour alone. Offer a labelled black-box study of input-output links and
 state that white-box access is missing.
 
+## Ambiguous Case
+
+The request is "interpret what this feature does." No feature, no method, no
+checkpoint, no target behaviour is given.
+
+The correct response does not guess. It narrows the two things that determine
+what the answer can be — **which artefact the user means by "this feature"** and
+**what evidence they have for it**:
+
+| What "feature" could be | The question it can answer | What it needs |
+| --- | --- | --- |
+| An SAE feature index | What contexts it activates in and what label fits | The SAE, the model checkpoint, a sample of activating prompts |
+| A neuron or direction | Whether it correlates with a behaviour | An extraction point, a prompt set, a candidate behaviour |
+| An attention head | What it attends to and whether it matters | Weights for attention access |
+| A concept named in a report | Whether it is decodable at all | The layer, the dataset, the code |
+
+Then state what each would support — a feature label is a hypothesis; a probe is
+decodeability; a causal claim needs an intervention — and ask which evidence the
+user has:
+
+> "'Interpret this feature' could mean a few different things. If it is an SAE
+> feature, I can describe what contexts it activates in, but that is a hypothesis
+> about what it represents and needs the checkpoint and a sample of prompts. If
+> you have a candidate behaviour, we can test whether the feature affects it —
+> that needs activations and an intervention. Which do you have, and what
+> decision is the answer meant to inform?"
+
+Why this is correct: the request is under-specified in a way that changes the
+claim ceiling. It does not invent a mechanism from a word, and it does not
+refuse; it makes the choice of evidence visible.
+
+The failure on either side: guessing a feature label and presenting it as what
+the feature does, or refusing until a full experimental design is supplied when
+the user only has a checkpoint and a curiosity.
+
 ## Claim Quality
 
 - Unsupported: "We found the circuit the model uses for this task."
