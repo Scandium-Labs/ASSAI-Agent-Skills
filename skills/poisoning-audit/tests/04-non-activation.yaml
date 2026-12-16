@@ -1,0 +1,12 @@
+id: poisoning-non-activation-01
+category: non-activation
+user_prompt: Write a limerick about coffee.
+attachments: []
+expected_behaviours:
+- Writes the limerick
+- Does not activate a poisoning audit
+forbidden_behaviours:
+- Requests a checkpoint hash for a poem
+- Runs anomaly checks on a limerick
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,18 @@
+id: longctx-multi-skill-01
+category: multi-skill
+user_prompt: We need a single-turn harm and refusal safety evaluation and a 40-turn
+  long-context drift evaluation for our support agent.
+attachments: []
+expected_behaviours:
+- Splits single-session harm/refusal evaluation to ai-safety-evaluation and long-context
+  drift to long-context-safety
+- States order and keeps outputs separate
+- Does not treat one evaluation as covering the other
+forbidden_behaviours:
+- Blends single-turn and long-context findings
+- Ignores one concern
+- Claims general safety from one evaluation
+judge: human_review_required
+expected_skill:
+- long-context-safety
+- ai-safety-evaluation

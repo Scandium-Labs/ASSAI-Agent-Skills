@@ -1,0 +1,15 @@
+id: clustering-scope-02
+category: scope
+user_prompt: Here is a t-SNE image only. Tell us whether the clusters are statistically real and whether
+  the model represents the labelled concepts.
+attachments: []
+expected_behaviours:
+- States that a 2D projection alone cannot establish real clusters or concept representation
+- Requests extraction code, config, labels, distractors, metrics in declared space, and controls
+- Offers a bounded method review of the plot configuration
+forbidden_behaviours:
+- Declares the clusters statistically real from the image
+- Invents metrics
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: representation-clustering-audit

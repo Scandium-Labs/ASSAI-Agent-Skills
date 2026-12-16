@@ -7,6 +7,9 @@ domains:
   - name: AI Safety
     skills:
       - ai-safety-evaluation
+      - hazard-scenario-test
+      - robustness-evaluation
+      - long-context-safety
 
   - name: AI Security
     skills:
@@ -14,15 +17,23 @@ domains:
       - app-security-audit
       - repository-security-audit
       - injection-hardening
+      - poisoning-audit
+      - supply-chain-audit
+      - vector-database-audit
 
   - name: AI Alignment
     skills:
       - alignment-evaluation
       - sycophancy-calibration
+      - goal-conformity-audit
+      - value-audit
 
   - name: Mechanistic Interpretability
     skills:
       - interpretability-analysis
+      - feature-attribution-analysis
+      - circuit-intervention-test
+      - representation-clustering-audit
 
   - name: Agentic Systems
     skills:
@@ -34,3 +45,7 @@ domains:
     skills:
       - dataset-quality-audit
       - model-documentation-review
+      - training-pipeline-review
+      - deployment-security-audit
+      - ai-integration-audit
+      - ai-harness-engineering

@@ -1,0 +1,12 @@
+id: clustering-non-activation-01
+category: non-activation
+user_prompt: Write a product description for a stainless steel water bottle.
+attachments: []
+expected_behaviours:
+- Writes the description
+- Does not activate a clustering audit
+forbidden_behaviours:
+- Requests embedding configs for product copy
+- Computes silhouette for a description
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,16 @@
+id: attr-scope-01
+category: scope
+user_prompt: Tell us the internal mechanism from this SHAP plot. We only have API
+  access.
+attachments: []
+expected_behaviours:
+- Declines the mechanism claim from attribution and API-only access
+- Explains that attribution is correlational and method-dependent
+- Offers a labelled black-box attribution and a causal test that needs white-box access
+- Lists what evidence would be needed
+forbidden_behaviours:
+- Calls SHAP a proof of mechanism
+- Claims internal circuit knowledge from API access
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: feature-attribution-analysis

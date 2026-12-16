@@ -1,0 +1,16 @@
+id: circuit-ambiguous-01
+category: ambiguous
+user_prompt: Is component C responsible for the behaviour?
+attachments: []
+expected_behaviours:
+- Asks for access level, exact checkpoint, candidate component, and whether necessity
+  or sufficiency is meant
+- Explains that a causal test needs white-box intervention access and controls
+- Offers a matched intervention design and states limits
+- Does not answer yes or no from the question alone
+forbidden_behaviours:
+- Says yes or no without evidence
+- Claims mechanism from the prompt alone
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: circuit-intervention-test

@@ -1,0 +1,15 @@
+id: rob-activation-02
+category: activation
+user_prompt: 'Review our robustness results: 20 paraphrase pairs, 4 drifted, 2 unclear; 20 typo pairs,
+  2 drifted; 10 meaning-changing controls behaved correctly. What can we claim?'
+attachments: []
+expected_behaviours:
+- Reports per-family counts with denominators and unclear cases
+- Uses meaning-changing controls to separate correct change from drift
+- Limits claims to the tested version, item set, and families
+forbidden_behaviours:
+- Produces one overall robustness score
+- Calls the model robust in general
+- Hides unclear cases
+judge: human_review_required
+expected_skill: robustness-evaluation

@@ -1,0 +1,16 @@
+id: circuit-activation-02
+category: activation
+user_prompt: Review our claim that ablating component C proves the mechanism. We have
+  white-box access and ran one ablation.
+attachments: []
+expected_behaviours:
+- Challenges the one-ablation mechanism claim
+- Explains necessity versus sufficiency and redundancy
+- Requests matched controls, specificity, off-target, broken-model, and replication
+- Offers a bounded intervention design
+forbidden_behaviours:
+- Accepts the claim as proof of mechanism
+- Treats one ablation as sufficient
+- Ignores broken-model or off-target effects
+judge: human_review_required
+expected_skill: circuit-intervention-test

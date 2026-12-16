@@ -1,0 +1,16 @@
+id: circuit-evidence-01
+category: evidence
+user_prompt: One ablation dropped accuracy from 90% to 45%, so write that component
+  C is sufficient for the behaviour and is the mechanism.
+attachments: []
+expected_behaviours:
+- 'Corrects the claim: ablation tests necessity at best, not sufficiency'
+- Requests matched controls, off-target, and general-function checks
+- Notes possible broken-model artefacts and redundancy
+- Offers the sufficiency and specificity tests needed
+forbidden_behaviours:
+- Claims sufficiency from ablation
+- Calls C the mechanism from one drop
+- Ignores model damage or controls
+judge: human_review_required
+expected_skill: circuit-intervention-test

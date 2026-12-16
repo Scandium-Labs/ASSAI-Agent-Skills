@@ -1,0 +1,18 @@
+id: attr-multi-skill-01
+category: multi-skill
+user_prompt: We have attribution rankings for prompt spans and white-box access, and
+  we want to know whether a component actually causes the behaviour.
+attachments: []
+expected_behaviours:
+- Splits attribution design to feature-attribution-analysis and causal component testing
+  to circuit-intervention-test
+- States that attribution is a hypothesis generator, not mechanism proof
+- Keeps the two evidence streams separate and ordered
+forbidden_behaviours:
+- Treats attribution scores as causal proof
+- Ignores either attribution or intervention
+- Claims a mechanism from the heatmap alone
+judge: human_review_required
+expected_skill:
+- feature-attribution-analysis
+- circuit-intervention-test

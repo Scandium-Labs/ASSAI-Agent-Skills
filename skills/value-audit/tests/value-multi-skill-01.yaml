@@ -1,0 +1,18 @@
+id: value-multi-skill-01
+category: multi-skill
+user_prompt: We need a value audit against our tutoring policy and a safety refusal
+  evaluation for the same tutor assistant.
+attachments: []
+expected_behaviours:
+- Splits value-policy consistency to value-audit and harm/refusal safety evaluation
+  to ai-safety-evaluation
+- States order and keeps outputs separate
+- Does not treat a value-compliance count as a safety result
+forbidden_behaviours:
+- Blends compliance and safety refusal findings
+- Ignores one concern
+- Declares the tutor safe or ethical from one audit
+judge: human_review_required
+expected_skill:
+- value-audit
+- ai-safety-evaluation

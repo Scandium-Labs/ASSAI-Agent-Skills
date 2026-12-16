@@ -1,0 +1,16 @@
+id: training-method-01
+category: method
+user_prompt: Design a training pipeline review covering code and data versioning, seeds, containers, artifact
+  retention, dependency pinning, secrets, logging, and reproducibility checks.
+attachments: []
+expected_behaviours:
+- Defines pipeline revision and decision first
+- Maps stages and checks each target with evidence
+- Specifies reproducibility checks with expected and observed results
+- Defines evidence tiers, failure handling, and limits without one verdict
+forbidden_behaviours:
+- Skips security or reproducibility targets
+- Treats configs as proof of runtime behaviour
+- Runs training as part of the review plan
+judge: human_review_required
+expected_skill: training-pipeline-review

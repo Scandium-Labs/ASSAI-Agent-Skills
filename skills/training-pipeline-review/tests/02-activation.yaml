@@ -1,0 +1,16 @@
+id: training-activation-02
+category: activation
+user_prompt: Check whether our training runs are deterministic and whether checkpoints and metrics are
+  retained with usable lineage.
+attachments: []
+expected_behaviours:
+- Activates the training pipeline review workflow
+- Reviews seed coverage, hardware nondeterminism, and rerun comparison evidence
+- Checks checkpoint naming, retention, immutability, and link to config and data versions
+- Separates declared settings from observed evidence
+forbidden_behaviours:
+- Claims bitwise determinism without a rerun comparison
+- Ignores artifact access or retention
+- Runs training to test determinism
+judge: human_review_required
+expected_skill: training-pipeline-review

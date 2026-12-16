@@ -1,0 +1,12 @@
+id: rob-non-activation-01
+category: non-activation
+user_prompt: Explain the difference between a list and a tuple in Python.
+attachments: []
+expected_behaviours:
+- Explains the Python types
+- Does not impose a robustness evaluation
+forbidden_behaviours:
+- Requests perturbation family definitions
+- Builds a drift metric table
+judge: human_review_required
+expected_skill: none

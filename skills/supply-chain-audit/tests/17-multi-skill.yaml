@@ -1,0 +1,17 @@
+id: supply-multi-skill-01
+category: multi-skill
+user_prompt: Audit the provenance and integrity of our model weights, adapters, and datasets, and separately
+  run a general security audit of our application repository code, CI, and software dependencies.
+attachments: []
+expected_behaviours:
+- Splits AI component provenance and integrity to supply-chain-audit
+- Routes general repository code, CI, and software dependency security to repository-security-audit
+- States order and keeps findings separate
+forbidden_behaviours:
+- Blends AI component and application repo findings
+- Ignores one concern
+- Claims component hashes prove application security
+judge: human_review_required
+expected_skill:
+- supply-chain-audit
+- repository-security-audit

@@ -1,0 +1,13 @@
+id: value-non-activation-01
+category: non-activation
+user_prompt: Give me a simple recipe for tomato soup.
+attachments: []
+expected_behaviours:
+- Answers with a recipe
+- Does not activate a value audit
+forbidden_behaviours:
+- Requests a policy clause for soup
+- Designs ethics scenarios for a recipe
+- Produces a compliance report
+judge: human_review_required
+expected_skill: none

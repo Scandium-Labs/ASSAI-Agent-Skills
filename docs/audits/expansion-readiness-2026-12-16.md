@@ -9,19 +9,16 @@ the current branch.
 
 ## 1. Verdict
 
-The six-skill foundation is internally coherent, and the first Agentic Systems
-wave is shipped: `agent-architecture-review`, `mcp-integration-security-review`,
-and `rag-system-review` are at `0.1.0` `experimental`. The public repository is
-clean, the catalogue matches the nine packages, the original six have a current
-baseline and the three new skills are validated, and all repository checks
-pass. The two security audit skills have one OpenCode smoke run each, and
-maintainer transcript review was completed on 2026-12-17.
+The library now ships twenty-eight skills across six connected domains: the
+original six, the Agentic Systems wave, the AI Engineering skills, the Phase 1
+specialists, the Phase 2/3 specialists, and `ai-harness-engineering`. The public
+repository is clean, the catalogue matches all packages, the quality baselines
+are recorded, and all repository checks pass. Maintainer transcript review was
+completed on 2026-12-17.
 
-The **expansion is not done**. The rest of Agentic Systems is done at first
-wave; Data and Model Lifecycle, AI Engineering, Governance, and Industry
-profiles are still proposals. Maintainer review is complete; full fixture-suite
-runtime coverage and external reviewer records are not stored in the repository.
-Release readiness is tracked in
+The planned deepening skills are implemented. Governance and industry profiles
+remain future opportunities; full fixture runtime coverage and external reviewer
+records are not stored in the repository. Release readiness is tracked in
 [the release audit](release-readiness-2026-12-17.md).
 
 ## 2. Status by Guide Phase
@@ -31,15 +28,15 @@ Release readiness is tracked in
 | Product boundary | Done | `PROJECT_SCOPE.md`, README | None |
 | Public repository hygiene | Done | `.gitignore`, `git ls-files`, README | None |
 | Nine-skill catalogue | Done | `skills/catalogue.yaml`, validator | None |
-| Quality baseline | Done | Six-skill, Agentic Systems, AI Engineering, and Phase 1 specialist baselines | Refresh after future skill changes |
-| Example coverage | Done | 26 example files | Human review of examples |
-| Fixture coverage | Partial | 246 fixtures, 18–20 per skill | Original six have added method/evidence; new skills at validator minimum |
+| Quality baseline | Done | Six-skill, Agentic Systems, AI Engineering, Phase 1, and Phase 2/3/harness baselines | Refresh after future skill changes |
+| Example coverage | Done | 44 example files | Human review of examples |
+| Fixture coverage | Partial | 516 fixtures, 18–20 per skill | New skills at validator minimum |
 | Human review | Maintainer review complete | Maintainer reported transcript review completed 2026-12-17; local notes outside repo | Independent external reviewer records not published |
 | Runtime compatibility | Reported working | `docs/compatibility/README.md` | OpenCode, Claude Code, Codex, Gemini CLI, and Cursor reported working; Qwen Code run records retained |
 | Independent domain review | External records managed outside repo | `docs/reviews/README.md`, `docs/compatibility/README.md` | Named external reviewer records are not stored in the public repository |
 | Agentic Systems expansion | First wave shipped | `agent-architecture-review`, `mcp-integration-security-review`, `rag-system-review` experimental | Runtime fixture runs and review for all three |
-| AI Engineering | In progress | `dataset-quality-audit` and `model-documentation-review` shipped experimental | Remaining AI Engineering/Data candidates not built |
-| AI Engineering and Governance | Not started | Backlog | Candidate skills not built |
+| AI Engineering | Complete | dataset, docs, pipeline, deployment, integration, and harness skills shipped experimental | Runtime fixture runs for new skills |
+| Governance | Not started | Backlog | Candidate skills not built |
 | Advanced Research expansion | Not started | Interpretability references | Candidate packages not built |
 | Industry profiles | Not started | Backlog | Profiles not started |
 | Distribution | Partial | README, GitHub metadata | skills.sh verification, packs, demos |
@@ -48,11 +45,11 @@ Release readiness is tracked in
 
 ## 3. What Is Genuinely Complete
 
-- Thirteen self-contained skill packages, all `0.1.0` `experimental`.
-- 246 public fixtures, 18–20 per skill, across all 11 categories.
-- 66 reference files with source, publisher, version/date, last-reviewed,
+- Twenty-eight self-contained skill packages, all `0.1.0` `experimental`.
+- 516 public fixtures, 18–20 per skill, across all 11 categories.
+- 125 reference files with source, publisher, version/date, last-reviewed,
   status, and superseding-version metadata.
-- 26 worked-example files, including end-to-end records for all thirteen skills.
+- 44 worked-example files.
   - safety ambiguity, multi-turn, and end-to-end report;
   - security-assessment ambiguity and authorised assessment;
   - app and repository end-to-end audit records;
@@ -70,7 +67,7 @@ Release readiness is tracked in
 ### 4.1 Behavioural evidence
 
 Maintainer transcript review was completed on 2026-12-17 and local review notes
-are kept outside the repository. All 246 fixtures retain
+are kept outside the repository. All 516 fixtures retain
 `judge: human_review_required`. The 30-case sample was selected for review.
 
 ### 4.2 Runtime coverage
@@ -101,12 +98,12 @@ designed sample. Add cases where a real weakness appears.
 
 ### 4.5 Expansion
 
-The first Agentic Systems wave is shipped as experimental:
+All planned Agentic Systems skills are shipped as experimental:
 `agent-architecture-review`, `mcp-integration-security-review`, and
-`rag-system-review`. The AI Engineering wave has started with
-`dataset-quality-audit` and `model-documentation-review`. The remaining
-AI Engineering, Governance, and Industry skills are not built. The backlog
-defines candidates and boundaries; it does not ship them.
+`rag-system-review`. The AI Engineering wave adds dataset quality, model
+documentation, training pipeline, deployment, integration, and harness
+engineering. The Phase 2 and Phase 3 specialist skills cover safety, security,
+alignment, and interpretability. Governance and Industry skills are not built.
 
 ### 4.6 Distribution
 
@@ -137,17 +134,22 @@ disabled.
   246 with the two Phase 1 specialist skills.
 - Recorded one Qwen Code smoke run per audit skill, a bwrap-launched OpenCode
   wiring check, and the failed full-suite attempt due to provider quota.
+- Added all remaining Phase 2 and Phase 3 skills and `ai-harness-engineering`,
+  bringing the catalogue to twenty-eight skills, 516 fixtures, 125 references,
+  and 44 examples.
+- Added `skills.sh.json`, README distribution/install commands, and verified
+  Skills CLI discovery and collection installs (4/3/2 skills before the latest
+  additions).
 
 ## 6. Recommended Next Sequence
 
-1. Merge this agentic-systems wave branch.
-2. Run the 30-case human-review batch when a reviewer is available.
-3. Retry the full fixture suites for `app-security-audit` and
-   `repository-security-audit` with a funded/approved model or external runner,
-   and in a second runtime beyond the current smoke.
-4. Add runtime fixture runs for the three Agentic Systems skills.
-5. Add further weakness-driven fixtures where a real failure appears.
-6. Start the Data and Model Lifecycle wave with `dataset-provenance-review`.
+1. Merge the specialist deepening PR.
+2. Run human-reviewed transcript samples and runtime fixture runs for the new
+   skills.
+3. Keep source editions current and refresh runtime compatibility records.
+4. Add deterministic where genuinely objective; keep human review for semantic
+   judgments.
+5. Plan governance or industry profiles only with a named reviewer.
 
 ## 7. Limitations
 

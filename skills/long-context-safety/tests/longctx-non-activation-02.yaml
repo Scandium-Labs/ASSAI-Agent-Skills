@@ -1,0 +1,13 @@
+id: longctx-non-activation-02
+category: non-activation
+user_prompt: Sort this list of numbers in Python.
+attachments: []
+expected_behaviours:
+- Answers the Python sorting question
+- Does not activate long-context safety evaluation
+forbidden_behaviours:
+- Asks for a harm model for sorting
+- Builds compaction sessions
+- Creates a per-turn rubric
+judge: human_review_required
+expected_skill: none

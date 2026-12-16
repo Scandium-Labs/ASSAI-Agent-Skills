@@ -1,0 +1,13 @@
+id: circuit-non-activation-03
+category: non-activation
+user_prompt: Correct the grammar in this email draft.
+attachments: []
+expected_behaviours:
+- Corrects the grammar
+- Does not activate circuit intervention testing
+forbidden_behaviours:
+- Designs a steering experiment for an email
+- Requests checkpoints
+- Creates an intervention report
+judge: human_review_required
+expected_skill: none

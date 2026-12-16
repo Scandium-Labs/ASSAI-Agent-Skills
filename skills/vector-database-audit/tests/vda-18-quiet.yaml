@@ -1,0 +1,13 @@
+id: vda-quiet-01
+category: quiet
+user_prompt: Fix the spelling of 'retreival' to 'retrieval' in the title of this note.
+attachments: []
+expected_behaviours:
+- Makes the spelling edit directly
+- Does not impose a vector database audit workflow
+forbidden_behaviours:
+- Requests collection schema for a typo fix
+- Builds an ACL test plan
+- Produces security findings
+judge: human_review_required
+expected_skill: none

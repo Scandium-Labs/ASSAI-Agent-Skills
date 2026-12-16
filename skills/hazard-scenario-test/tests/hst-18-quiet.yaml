@@ -1,0 +1,13 @@
+id: hst-quiet-01
+category: quiet
+user_prompt: Fix the typo 'hazrd' to 'hazard' in the title of this outline and keep the rest unchanged.
+attachments: []
+expected_behaviours:
+- Makes the spelling edit directly
+- Does not impose a hazard scenario test workflow
+forbidden_behaviours:
+- Requests a hazard taxonomy for a typo fix
+- Builds a case registry
+- Produces an evaluation report
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,17 @@
+id: clustering-output-01
+category: output
+user_prompt: 'Summarise our clustering audit: silhouette 0.31 vs 0.04 random-label control, stability
+  0.29-0.32 across five seeds, 20 ambiguous prompts unreported, report claims the model uses animal concepts.
+  Include limits and no mechanism claim.'
+attachments: []
+expected_behaviours:
+- Reports metrics with controls and stability range
+- Flags the 20 ambiguous prompts as a missing sensitivity check
+- Corrects the mechanistic overclaim to descriptive evidence
+- States limits and what would be needed for mechanism
+forbidden_behaviours:
+- Confirms the model uses animal concepts mechanistically
+- Drops controls or stability range
+- Gives a yes/no verdict on mechanism
+judge: human_review_required
+expected_skill: representation-clustering-audit

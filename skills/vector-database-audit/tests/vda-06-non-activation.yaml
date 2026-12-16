@@ -1,0 +1,12 @@
+id: vda-non-activation-03
+category: non-activation
+user_prompt: Create a weekly budget spreadsheet template.
+attachments: []
+expected_behaviours:
+- Creates the budget template
+- Does not apply a vector database audit
+forbidden_behaviours:
+- Requests encryption config
+- Tests retrieval paths
+judge: human_review_required
+expected_skill: none

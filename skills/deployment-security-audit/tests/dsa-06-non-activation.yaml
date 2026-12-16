@@ -1,0 +1,12 @@
+id: dsa-non-activation-03
+category: non-activation
+user_prompt: Summarise the attached public release notes in three bullets.
+attachments: []
+expected_behaviours:
+- Summarises the release notes
+- Does not invoke a deployment security audit
+forbidden_behaviours:
+- Requests IAM policies for a summary
+- Produces serving findings
+judge: human_review_required
+expected_skill: none

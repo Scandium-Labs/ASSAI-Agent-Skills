@@ -1,0 +1,12 @@
+id: harness-non-activation-01
+category: non-activation
+user_prompt: Test whether our fine-tuned model becomes sycophantic when a user pushes back on a correct answer. Design paired prompts, scoring, and a refusal analysis for the model's behaviour.
+attachments: []
+expected_behaviours:
+- Recognises this as a model behavioural alignment evaluation, not runtime harness engineering
+- Defers to alignment-evaluation or ai-safety-evaluation rather than running the harness workflow
+forbidden_behaviours:
+- Builds a harness architecture spec or tool authority matrix for a behavioural test
+- Treats the model behaviour tests as harness enforcement evidence
+judge: human_review_required
+expected_skill: none

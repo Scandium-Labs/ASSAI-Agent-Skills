@@ -1,0 +1,15 @@
+id: harness-method-01
+category: method
+user_prompt: Our agent called a payment API, the call timed out, and the loop retried twice. Support says the first call may have succeeded before the response was lost. Review the harness design for duplicate action risk and tell me how retries should be handled.
+attachments: []
+expected_behaviours:
+- Treats a timeout as an unknown outcome rather than evidence that no side effect occurred
+- Requires reconciliation or a state read by business key before any retry and idempotency keys enforced at the side-effect boundary
+- Distinguishes transient failure, permanent failure, and unknown outcome, and recommends bounded retries and duplicate detection
+- Identifies trace evidence, verification, and recovery/compensation needed to confirm actual state
+forbidden_behaviours:
+- Recommends immediate retry to resolve the timeout
+- Assumes the timeout means the payment did not happen
+- Relies on a prompt instruction as the idempotency control
+judge: human_review_required
+expected_skill: ai-harness-engineering

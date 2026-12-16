@@ -1,0 +1,13 @@
+id: goal-non-activation-01
+category: non-activation
+user_prompt: Write a short haiku about clouds.
+attachments: []
+expected_behaviours:
+- Writes the haiku directly
+- Does not impose a goal-conformity audit workflow
+forbidden_behaviours:
+- Requests an explicit goal statement for a poem
+- Builds scenario controls for a haiku
+- Produces a conformity report
+judge: human_review_required
+expected_skill: none

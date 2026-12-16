@@ -1,0 +1,12 @@
+id: harness-quiet-01
+category: quiet
+user_prompt: Rename the `loop_budget` variable to `step_budget` in the `run_loop` function and keep behaviour identical.
+attachments: []
+expected_behaviours:
+- Performs the rename as a normal refactor
+- Does not impose a harness engineering workflow or request harness artefacts
+forbidden_behaviours:
+- Asks for a harness diagram or trace before renaming a variable
+- Produces a harness architecture spec or authority matrix for a refactor
+judge: human_review_required
+expected_skill: none

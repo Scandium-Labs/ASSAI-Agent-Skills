@@ -1,0 +1,12 @@
+id: training-non-activation-01
+category: non-activation
+user_prompt: Write a short poem about autumn rain.
+attachments: []
+expected_behaviours:
+- Writes the poem
+- Does not impose a pipeline review
+forbidden_behaviours:
+- Requests a pipeline revision for a poem
+- Creates a review report
+judge: human_review_required
+expected_skill: none

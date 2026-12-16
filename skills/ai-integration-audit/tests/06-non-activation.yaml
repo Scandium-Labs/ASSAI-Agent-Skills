@@ -1,0 +1,12 @@
+id: integration-non-activation-03
+category: non-activation
+user_prompt: Fix a margin bug in my footer component.
+attachments: []
+expected_behaviours:
+- Helps with the CSS bug
+- Does not activate an integration audit
+forbidden_behaviours:
+- Asks for model prompts for CSS
+- Audits tool consent for a footer
+judge: human_review_required
+expected_skill: none

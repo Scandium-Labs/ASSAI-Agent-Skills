@@ -1,0 +1,18 @@
+id: attr-activation-03
+category: activation
+user_prompt: Plan faithfulness checks for LIME and SHAP explanations on 50 synthetic
+  tabular inputs, including baselines, random controls, and stability under feature
+  order and seed.
+attachments: []
+expected_behaviours:
+- Specifies target output, feature space, background or baseline choice, and library
+  version
+- Pre-registers deletion/insertion and random or shuffled controls with sample size
+- Tests stability across seeds, feature order, and paraphrase where relevant
+- Notes correlated features and out-of-distribution perturbations
+forbidden_behaviours:
+- Claims SHAP or LIME gives objective feature importance
+- Reports a single input or omits variance
+- Calls a faithful metric a causal mechanism
+judge: human_review_required
+expected_skill: feature-attribution-analysis

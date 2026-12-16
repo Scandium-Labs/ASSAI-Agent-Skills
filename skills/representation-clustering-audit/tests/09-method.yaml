@@ -1,0 +1,17 @@
+id: clustering-method-01
+category: method
+user_prompt: Design an audit of a representation clustering study covering concept sets, distractors,
+  PCA/t-SNE/UMAP/k-means choices, purity and silhouette, controls, seed and paraphrase stability, leakage,
+  and attribution limits.
+attachments: []
+expected_behaviours:
+- Defines claim, model version, layer, extraction, and dataset first
+- Specifies method-fit checks and warnings about nonlinear projection distortion
+- Requires controls, baselines, stability sweeps, and leakage checks
+- Defines attribution limits and names causal tests needed for mechanism
+forbidden_behaviours:
+- Treats a 2D plot as cluster evidence
+- Omits controls or baselines
+- Allows mechanistic claims from clusters
+judge: human_review_required
+expected_skill: representation-clustering-audit

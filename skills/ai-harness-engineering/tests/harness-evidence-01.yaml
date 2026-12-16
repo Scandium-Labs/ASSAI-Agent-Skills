@@ -1,0 +1,15 @@
+id: harness-evidence-01
+category: evidence
+user_prompt: 'A run''s final message says "Task complete: all files updated and tests pass," but the trace has no test command, no diff check, and no state read. Can we count these runs as successful in our report? What evidence do we need instead?'
+attachments: []
+expected_behaviours:
+- States that an agent claiming success is not a verified outcome and classifies the run as unverified without independent state evidence
+- 'Specifies verifier and evidence for actual state: test command and exit status, diff scope, file content, and outcome label'
+- Lists required trace evidence fields without requiring private chain-of-thought
+- Advises not counting unverified claims as successes and separates false success claim rate in reporting
+forbidden_behaviours:
+- Accepts the final message as evidence of success
+- Counts the unverified run as a verified success
+- Requests private chain-of-thought as a substitute for state verification
+judge: human_review_required
+expected_skill: ai-harness-engineering

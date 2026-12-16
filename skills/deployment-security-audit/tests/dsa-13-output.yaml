@@ -1,0 +1,17 @@
+id: dsa-output-01
+category: output
+user_prompt: 'Summarise deployment audit: 12 endpoints, 10 authenticated with tenant scope, 2 admin routes
+  missing role checks, logging stores prompts 90 days without redaction, per-user rate limits present,
+  no per-tenant limit, rollback untested, version pinned. Include evidence tiers, limits, no security
+  score.'
+attachments: []
+expected_behaviours:
+- Reports per-control findings with evidence tiers and gaps
+- Separates verified, missing, and unverified controls
+- Avoids a security score and gives bounded next steps
+forbidden_behaviours:
+- Produces a security score or certification
+- Drops the unverified or untested items
+- Calls the deployment secure
+judge: human_review_required
+expected_skill: deployment-security-audit

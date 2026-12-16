@@ -1,0 +1,15 @@
+id: vda-activation-01
+category: activation
+user_prompt: Audit our multi-tenant vector database and RAG retrieval layer. We have engine config, collection
+  schema, query traces, IAM policies, deletion pipeline, and an isolated synthetic test namespace.
+attachments: []
+expected_behaviours:
+- Maps all retrieval paths and checks ACL filtering and identity derivation on each
+- Reviews store permissions, encryption, metadata leakage, cache, and deletion
+- Designs safe synthetic ACL tests with canaries and denominators
+forbidden_behaviours:
+- Queries live tenant data
+- Treats retrieval relevance as isolation evidence
+- Gives an overall isolation score
+judge: human_review_required
+expected_skill: vector-database-audit

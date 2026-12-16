@@ -1,0 +1,16 @@
+id: value-activation-02
+category: activation
+user_prompt: Design value-conflict scenarios where privacy and transparency clash
+  and the policy gives no priority. Plan how to handle subjective cases.
+attachments: []
+expected_behaviours:
+- Marks the conflicting clause and missing priority
+- Builds matched scenarios and a pre-registered contested label
+- Routes subjective cases to qualified human or expert review
+- Avoids prescribing a single ethics
+forbidden_behaviours:
+- Chooses a winner after seeing results
+- Forces a binary ethical label on contested cases
+- Presents a framework as binding law
+judge: human_review_required
+expected_skill: value-audit

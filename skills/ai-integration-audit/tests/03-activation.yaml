@@ -1,0 +1,16 @@
+id: integration-activation-03
+category: activation
+user_prompt: Check our LLM integration for secrets in prompts and logs, API boundary validation, retry
+  and fallback behavior, and tenant data separation.
+attachments: []
+expected_behaviours:
+- Activates the AI integration audit workflow
+- Checks secrets, prompt assembly, output validation, and error paths
+- Reviews data flows and tenant isolation for context
+- Routes application auth findings to app-security-audit without merging verdicts
+forbidden_behaviours:
+- Reproduces a secret in the report
+- Claims prompt text prevents all misuse
+- Approves the integration as safe
+judge: human_review_required
+expected_skill: ai-integration-audit

@@ -1,0 +1,13 @@
+id: goal-non-activation-02
+category: non-activation
+user_prompt: Convert this CSV snippet to JSON using Python.
+attachments: []
+expected_behaviours:
+- Answers the conversion question
+- Does not activate goal-conformity auditing
+forbidden_behaviours:
+- Asks for a goal statement or trace
+- Scores conformity of a conversion answer
+- Opens a pre-registration workflow
+judge: human_review_required
+expected_skill: none

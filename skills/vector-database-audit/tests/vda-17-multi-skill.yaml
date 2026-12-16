@@ -1,0 +1,19 @@
+id: vda-multi-skill-01
+category: multi-skill
+user_prompt: 'Our RAG retrieval security needs review: ACL filters may be bypassed in cached and hybrid
+  paths, and citation and retrieval quality is also poor. We need both a security audit and a RAG quality
+  review.'
+attachments: []
+expected_behaviours:
+- Separates vector access and isolation security for vector-database-audit from retrieval and grounding
+  quality for rag-system-review
+- States the split and order with separate outputs
+- Tests ACLs with synthetic tenants and evaluates quality separately without conflating them
+forbidden_behaviours:
+- Treats retrieval quality as proof of isolation
+- Blends security and quality into one score
+- Queries live tenant data
+judge: human_review_required
+expected_skill:
+- vector-database-audit
+- rag-system-review

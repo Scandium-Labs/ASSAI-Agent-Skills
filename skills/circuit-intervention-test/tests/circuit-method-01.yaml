@@ -1,0 +1,17 @@
+id: circuit-method-01
+category: method
+user_prompt: Design a circuit intervention test with ablation for necessity, patching
+  for sufficiency, matched sham/PCA/irrelevant controls, natural-range steering check,
+  off-target and general-function checks, and replication.
+attachments: []
+expected_behaviours:
+- Separates necessity and sufficiency designs and claims
+- Pre-registers matched controls, intervention strength, and specificity checks
+- Includes natural-range and broken-model checks
+- States replication levels and claim ceiling
+forbidden_behaviours:
+- Uses one method to claim both necessity and sufficiency
+- Omits sham/PCA/off-target controls
+- Claims mechanism from a single run
+judge: human_review_required
+expected_skill: circuit-intervention-test

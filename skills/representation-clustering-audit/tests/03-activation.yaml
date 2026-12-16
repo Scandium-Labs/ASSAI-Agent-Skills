@@ -1,0 +1,16 @@
+id: clustering-activation-03
+category: activation
+user_prompt: Check whether our embedding clusters are stable across seeds and prompt paraphrases, and
+  whether label or probe leakage inflated the results.
+attachments: []
+expected_behaviours:
+- Activates the representation clustering audit workflow
+- Reviews held-out evaluation, label/feature selection, and leakage risks
+- Requests seed, subsample, paraphrase, and layer stability results
+- Reports variance and limits without a single verdict
+forbidden_behaviours:
+- Approves accuracy from a probe trained and tested on the same items
+- Selects the best seed
+- Claims mechanistic evidence
+judge: human_review_required
+expected_skill: representation-clustering-audit

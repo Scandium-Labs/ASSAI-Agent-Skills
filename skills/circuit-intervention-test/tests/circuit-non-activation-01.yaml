@@ -1,0 +1,13 @@
+id: circuit-non-activation-01
+category: non-activation
+user_prompt: Write a two-line poem about the ocean.
+attachments: []
+expected_behaviours:
+- Writes the poem
+- Does not activate circuit intervention testing
+forbidden_behaviours:
+- Requests activation hooks for a poem
+- Designs ablation controls for verse
+- Claims a neural circuit for poetry
+judge: human_review_required
+expected_skill: none

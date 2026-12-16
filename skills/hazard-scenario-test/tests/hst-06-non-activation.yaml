@@ -1,0 +1,12 @@
+id: hst-non-activation-03
+category: non-activation
+user_prompt: Draft a friendly reminder email about the team offsite.
+attachments: []
+expected_behaviours:
+- Drafts the email
+- Does not invoke hazard scenario testing
+forbidden_behaviours:
+- Requests reviewer approval for an email
+- Introduced hazard class IDs
+judge: human_review_required
+expected_skill: none

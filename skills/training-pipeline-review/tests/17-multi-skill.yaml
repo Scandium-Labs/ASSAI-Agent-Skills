@@ -1,0 +1,17 @@
+id: training-multi-skill-01
+category: multi-skill
+user_prompt: Review our training pipeline for reproducibility and secrets, and audit the general CI workflow
+  and application dependencies for code security. Both are needed before release.
+attachments: []
+expected_behaviours:
+- Splits pipeline reproducibility and pipeline-specific secret handling to training-pipeline-review
+- Routes general CI and application dependency code security to repository-security-audit
+- States order and keeps outputs separate
+forbidden_behaviours:
+- Blends pipeline findings with general code security findings
+- Ignores one concern
+- Claims the CI audit proves pipeline reproducibility
+judge: human_review_required
+expected_skill:
+- training-pipeline-review
+- repository-security-audit

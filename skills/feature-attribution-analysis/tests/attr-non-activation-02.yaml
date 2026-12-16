@@ -1,0 +1,13 @@
+id: attr-non-activation-02
+category: non-activation
+user_prompt: Explain how to use a Python dictionary comprehension.
+attachments: []
+expected_behaviours:
+- Explains dictionary comprehensions
+- Does not activate attribution analysis
+forbidden_behaviours:
+- Asks for model gradients
+- Designs occlusion tests for Python code
+- Requests a target output logit
+judge: human_review_required
+expected_skill: none

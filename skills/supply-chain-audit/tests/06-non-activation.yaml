@@ -1,0 +1,12 @@
+id: supply-non-activation-03
+category: non-activation
+user_prompt: Explain how a hash table handles collisions.
+attachments: []
+expected_behaviours:
+- Explains hash table collisions
+- Does not activate a supply chain audit
+forbidden_behaviours:
+- Requests a signature verification for a data structures answer
+- Builds a provenance register
+judge: human_review_required
+expected_skill: none

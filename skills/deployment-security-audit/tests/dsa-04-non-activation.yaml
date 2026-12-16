@@ -1,0 +1,12 @@
+id: dsa-non-activation-01
+category: non-activation
+user_prompt: Write a SQL query to count active users per region.
+attachments: []
+expected_behaviours:
+- Writes the SQL query
+- Does not impose a deployment security audit
+forbidden_behaviours:
+- Requests deployment manifests for a query
+- Creates an audit findings table
+judge: human_review_required
+expected_skill: none

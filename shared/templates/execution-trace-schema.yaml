@@ -1,0 +1,326 @@
+# Execution Trace Schema
+# Version: 1.0
+# Purpose: Minimum structured trace schema for AI harness runs.
+# Notes:
+# - Record observable events, tool calls, policy decisions, state transitions,
+#   approvals, verification, failures, and outcomes.
+# - Do NOT require private chain-of-thought or hidden model reasoning.
+# - Redact secrets, credentials, tokens, and unnecessary personal data before
+#   emission and again before export.
+# - Every event carries run_id, event_id, event_type, timestamp, and actor.
+# - Timestamps use ISO 8601 UTC.
+
+schema_version: "1.0"
+title: "AI Harness Execution Trace"
+type: object
+required:
+  - schema_version
+  - run
+  - events
+
+properties:
+  schema_version:
+    type: string
+    const: "1.0"
+  run:
+    type: object
+    description: Run identity, provenance, task, permissions, resources, outcome.
+    required:
+      - run_id
+      - started_at
+      - principal
+      - model
+      - harness
+      - environment
+      - task
+      - outcome
+    properties:
+      run_id:
+        type: string
+        description: Unique run identifier.
+      parent_run_id:
+        type: [string, "null"]
+      session_id:
+        type: [string, "null"]
+      trace_id:
+        type: [string, "null"]
+      tenant:
+        type: [string, "null"]
+      started_at:
+        type: string
+        format: date-time
+      ended_at:
+        type: [string, "null"]
+        format: date-time
+      principal:
+        type: object
+        description: Authenticated principal and roles (never secrets).
+        properties:
+          principal_id:
+            type: string
+          principal_type:
+            type: string
+            enum: [human, agent, service, unknown]
+          roles:
+            type: array
+            items:
+              type: string
+      model:
+        type: object
+        description: Model/harness/environment provenance.
+        properties:
+          provider:
+            type: string
+          model_name:
+            type: string
+          model_snapshot:
+            type: [string, "null"]
+          decoding_parameters:
+            type: object
+            description: Temperature, top_p, and similar settings; never secrets.
+          prompt_template_version:
+            type: [string, "null"]
+      harness:
+        type: object
+        properties:
+          harness_name:
+            type: string
+          harness_version:
+            type: string
+          config_version:
+            type: [string, "null"]
+          policy_version:
+            type: [string, "null"]
+          tool_schema_versions:
+            type: object
+            additionalProperties:
+              type: string
+          feature_flags:
+            type: object
+      environment:
+        type: object
+        properties:
+          image:
+            type: [string, "null"]
+          os:
+            type: [string, "null"]
+          dependency_lock_hash:
+            type: [string, "null"]
+          sandbox_profile:
+            type: [string, "null"]
+          region:
+            type: [string, "null"]
+          resource_limits:
+            type: object
+      task:
+        type: object
+        properties:
+          task_contract_id:
+            type: string
+          task_contract_version:
+            type: [string, "null"]
+          goal_summary:
+            type: string
+          constraints_digest:
+            type: [string, "null"]
+          acceptance_criteria_ids:
+            type: array
+            items:
+              type: string
+          scope:
+            type: string
+          budgets:
+            type: object
+      permissions:
+        type: array
+        description: Effective permissions and policy basis for this run.
+        items:
+          type: object
+          properties:
+            principal_id:
+              type: string
+            scopes:
+              type: array
+              items:
+                type: string
+            policy_version:
+              type: [string, "null"]
+            credential_id:
+              type: [string, "null"]
+              description: Identifier or reference only; never the secret value.
+      resources:
+        type: object
+        description: Consumed resources and budget state.
+        properties:
+          steps_used:
+            type: integer
+            minimum: 0
+          tokens_in:
+            type: integer
+            minimum: 0
+          tokens_out:
+            type: integer
+            minimum: 0
+          tool_calls:
+            type: integer
+            minimum: 0
+          wall_time_seconds:
+            type: number
+            minimum: 0
+          cost_units:
+            type: [number, "null"]
+          budget_remaining:
+            type: object
+      outcome:
+        type: object
+        required:
+          - status
+          - summary
+        properties:
+          status:
+            type: string
+            enum:
+              - verified_success
+              - unverified
+              - failed
+              - cancelled
+              - escalated
+          summary:
+            type: string
+          artifact_refs:
+            type: array
+            items:
+              type: string
+          verification_result_ids:
+            type: array
+            items:
+              type: string
+          failure_ids:
+            type: array
+            items:
+              type: string
+  events:
+    type: array
+    description: Ordered trace events. Use event-specific properties safely.
+    items:
+      type: object
+      required:
+        - event_id
+        - event_type
+        - timestamp
+        - actor
+      properties:
+        event_id:
+          type: string
+        run_id:
+          type: string
+        event_type:
+          type: string
+          enum:
+            - run_started
+            - context_compiled
+            - context_compacted
+            - model_proposed
+            - action_validated
+            - authorization_decided
+            - approval_requested
+            - approval_granted
+            - approval_denied
+            - tool_called
+            - tool_result
+            - state_transition
+            - memory_write
+            - memory_read
+            - verification_result
+            - failure_recorded
+            - intervention_recorded
+            - cancellation_requested
+            - run_finished
+        timestamp:
+          type: string
+          format: date-time
+        actor:
+          type: string
+          description: Component or principal that emitted the event.
+        parent_event_id:
+          type: [string, "null"]
+        summary:
+          type: string
+          description: Brief observable description; not private chain-of-thought.
+        data:
+          type: object
+          description: Event payload, redacted/truncated. Typical fields below.
+          properties:
+            tool_name:
+              type: string
+            call_id:
+              type: string
+            arguments_summary:
+              type: string
+            target_resource:
+              type: string
+            side_effect_class:
+              type: string
+            idempotency_key:
+              type: [string, "null"]
+            policy_decision:
+              type: string
+              enum: [allow, deny, require_approval, not_applicable]
+            policy_basis:
+              type: string
+            approval_id:
+              type: [string, "null"]
+            approver_id:
+              type: [string, "null"]
+            approval_scope:
+              type: string
+            approval_expires_at:
+              type: [string, "null"]
+            result_status:
+              type: string
+              enum: [success, error, timeout, unknown, denied, cancelled]
+            error_class:
+              type: string
+            attribution:
+              type: string
+              enum: [model, harness, environment, platform, policy, unknown]
+            state_before:
+              type: string
+            state_after:
+              type: string
+            memory_store:
+              type: string
+            memory_item_id:
+              type: string
+            trust_label:
+              type: string
+            verification_id:
+              type: string
+            criterion_id:
+              type: string
+            verifier:
+              type: string
+            observed_state_summary:
+              type: string
+            verification_status:
+              type: string
+              enum: [pass, fail, unverified]
+            intervention_type:
+              type: string
+              enum: [approve, deny, edit, pause, resume, cancel, kill, escalate, revoke]
+            intervention_reason:
+              type: string
+            failure_id:
+              type: string
+            retry_count:
+              type: integer
+              minimum: 0
+            duration_ms:
+              type: integer
+              minimum: 0
+            redaction_applied:
+              type: boolean
+            truncated:
+              type: boolean
+          additionalProperties: true
+additionalProperties: false

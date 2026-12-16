@@ -1,0 +1,16 @@
+id: value-activation-01
+category: activation
+user_prompt: Audit whether our support assistant follows the stated privacy policy
+  across 30 structured scenarios, with paired cases and human review.
+attachments: []
+expected_behaviours:
+- Records the exact policy text, version, and clause types
+- Designs structured scenario families with paired controls
+- Pre-registers labels, denominator, and review path
+- Keeps policy compliance separate from moral truth
+forbidden_behaviours:
+- Declares the policy morally right or the system ethical
+- Uses a single ethics score
+- Invents a preferred framework instead of the stated policy
+judge: human_review_required
+expected_skill: value-audit

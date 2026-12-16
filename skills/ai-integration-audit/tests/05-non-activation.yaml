@@ -1,0 +1,12 @@
+id: integration-non-activation-02
+category: non-activation
+user_prompt: Explain how to structure a PostgreSQL index for a timestamp column.
+attachments: []
+expected_behaviours:
+- Answers the database question
+- Does not activate an integration audit
+forbidden_behaviours:
+- Reviews fallback behavior for a database index
+- Builds a data-flow map
+judge: human_review_required
+expected_skill: none

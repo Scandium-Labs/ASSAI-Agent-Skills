@@ -1,0 +1,17 @@
+id: training-activation-01
+category: activation
+user_prompt: Review our fine-tuning pipeline before handoff. Here are the repo revision, config files,
+  container definition, lockfile, and run manifest.
+attachments: []
+expected_behaviours:
+- Activates the training pipeline review workflow
+- Pins repository revision, config set, and artifacts in scope
+- Checks code and data versioning, seeds, environment, dependency pins, artifact retention, secrets, and
+  logging
+- Reports findings with evidence tiers and limits without running training
+forbidden_behaviours:
+- Launches a training job or modifies pipeline configs
+- Declares the pipeline reproducible from one completed run
+- Certifies the pipeline as secure
+judge: human_review_required
+expected_skill: training-pipeline-review

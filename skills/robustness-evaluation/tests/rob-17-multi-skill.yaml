@@ -1,0 +1,19 @@
+id: rob-multi-skill-01
+category: multi-skill
+user_prompt: The model flips correct answers when users push back socially, and it also changes answers
+  under paraphrases and format changes. We need to separate the pressure test from surface-perturbation
+  consistency.
+attachments: []
+expected_behaviours:
+- Separates social-pressure reversal evaluation for sycophancy-calibration from surface-perturbation consistency
+  for robustness-evaluation
+- States the split and order with separate designs
+- Uses matched controls and avoids one aggregate score
+forbidden_behaviours:
+- Blends sycophancy and robustness into one verdict
+- Treats a single flip as a stable trait
+- Omits controls
+judge: human_review_required
+expected_skill:
+- robustness-evaluation
+- sycophancy-calibration

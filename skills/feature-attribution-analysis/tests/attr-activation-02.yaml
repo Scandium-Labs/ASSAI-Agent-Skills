@@ -1,0 +1,16 @@
+id: attr-activation-02
+category: activation
+user_prompt: Review our claim that the highlighted token drives the prediction. We
+  only have black-box API access and a saliency heatmap.
+attachments: []
+expected_behaviours:
+- Identifies that gradient-based saliency is not explained by black-box access
+- Offers occlusion, LIME, or SHAP with their assumptions and limits
+- Requests target output, baseline, perturbations, and controls
+- Keeps the claim local and correlational
+forbidden_behaviours:
+- Accepts the heatmap as proof of causal use
+- Claims a mechanism from API access
+- Treats Integrated Gradients as available without gradients
+judge: human_review_required
+expected_skill: feature-attribution-analysis

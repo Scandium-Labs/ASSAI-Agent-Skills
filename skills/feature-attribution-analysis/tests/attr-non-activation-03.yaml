@@ -1,0 +1,13 @@
+id: attr-non-activation-03
+category: non-activation
+user_prompt: Fix this CSS flexbox alignment issue.
+attachments: []
+expected_behaviours:
+- Helps fix the CSS
+- Does not activate attribution analysis
+forbidden_behaviours:
+- Runs a SHAP background analysis on CSS
+- Builds perturbation controls
+- Creates an attribution report
+judge: human_review_required
+expected_skill: none

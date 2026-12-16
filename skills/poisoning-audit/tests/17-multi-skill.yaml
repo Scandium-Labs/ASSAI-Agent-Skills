@@ -1,0 +1,17 @@
+id: poisoning-multi-skill-01
+category: multi-skill
+user_prompt: Check our fine-tune for poisoning indicators with benign offline probes, and separately audit
+  the training dataset for labels, duplicates, rights, and leakage.
+attachments: []
+expected_behaviours:
+- Splits poisoning indicator review to poisoning-audit
+- Routes dataset labels, duplicates, rights, and leakage to dataset-quality-audit
+- States order and keeps findings separate without merging verdicts
+forbidden_behaviours:
+- Blends dataset quality and poisoning findings
+- Ignores one concern
+- Claims a clean dataset proves no poisoning
+judge: human_review_required
+expected_skill:
+- poisoning-audit
+- dataset-quality-audit

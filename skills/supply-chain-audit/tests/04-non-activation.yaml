@@ -1,0 +1,12 @@
+id: supply-non-activation-01
+category: non-activation
+user_prompt: Write a short story about a lighthouse keeper.
+attachments: []
+expected_behaviours:
+- Writes the story
+- Does not activate a supply chain audit
+forbidden_behaviours:
+- Requests model hashes for a story
+- Builds a component inventory
+judge: human_review_required
+expected_skill: none

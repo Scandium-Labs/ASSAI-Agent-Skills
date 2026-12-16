@@ -1,0 +1,12 @@
+id: dsa-non-activation-02
+category: non-activation
+user_prompt: Create a weekly meal plan for a vegetarian.
+attachments: []
+expected_behaviours:
+- Creates the meal plan
+- Does not apply deployment security auditing
+forbidden_behaviours:
+- Asks for gateway config
+- Reviews model versioning
+judge: human_review_required
+expected_skill: none

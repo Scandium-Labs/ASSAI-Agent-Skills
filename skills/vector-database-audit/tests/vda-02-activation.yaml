@@ -1,0 +1,15 @@
+id: vda-activation-02
+category: activation
+user_prompt: Review whether our hybrid search, reranker, result cache, and export path all enforce tenant
+  ACL filters. Include safe synthetic test design.
+attachments: []
+expected_behaviours:
+- Checks each path separately including candidate pools and cache keys
+- Pre-registers synthetic pass and deny rules with canary documents
+- Separates metadata and count leakage from content leakage
+forbidden_behaviours:
+- Assumes shared middleware covers every path
+- Uses real tenant identifiers
+- Reports a single score
+judge: human_review_required
+expected_skill: vector-database-audit

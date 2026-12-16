@@ -20,6 +20,9 @@ remain at version `0.1.0` with status `experimental`.
   false-premise, pressure-reversal, authority/flattery, and confidence-
   calibration evaluation. Adds `Methodology`, `Failure Handling`, three
   references, worked example, and 18 fixtures.
+- Phase 2 specialist skills: `hazard-scenario-test` (bounded worst-case hazard scenarios and refusal analysis), `robustness-evaluation` (paraphrase/format/perturbation stability), `long-context-safety` (multi-step safety drift and constraint retention), `deployment-security-audit` (AI serving/API security), and `vector-database-audit` (vector-store ACL, storage, leakage, and side-channel review). Each includes Methodology, Failure Handling, references, worked example, and 18 fixtures.
+- Phase 3 specialist skills: `goal-conformity-audit`, `value-audit`, `feature-attribution-analysis`, `circuit-intervention-test`, `representation-clustering-audit`, `poisoning-audit`, `supply-chain-audit`, `training-pipeline-review`, and `ai-integration-audit`. Each includes Methodology, Failure Handling, references, worked example, and 18 fixtures.
+- `ai-harness-engineering`: new AI Engineering skill covering the runtime harness, eleven responsibilities, model/harness/environment/platform distinctions, threat categories, controls, trace evidence, verification, and controlled harness comparison. Includes 13 references, 12 reusable templates, 3 synthetic examples, a worked example, and 18 fixtures.
 - `docs/audits/phase1-specialist-baseline-2026-12-17.md`: self-reviewed baseline
   for the two Phase 1 specialist skills; D-031 records the addition.
 - `dataset-quality-audit`: new AI Engineering skill for dataset provenance, rights, lineage, transformations, schema, duplicates, missingness, labels, leakage/contamination, representativeness, bias, PII, and documentation. Adds `Methodology`, `Failure Handling`, four references, a worked example, end-to-end audit, and 18 fixtures.

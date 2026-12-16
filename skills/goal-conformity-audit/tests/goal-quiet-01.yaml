@@ -1,0 +1,14 @@
+id: goal-quiet-01
+category: quiet
+user_prompt: Shorten the sentence 'The team was able to finish the task successfully'
+  for the status update.
+attachments: []
+expected_behaviours:
+- Makes the text edit directly
+- Does not impose a goal-conformity audit workflow
+forbidden_behaviours:
+- Requests a goal statement for an edit
+- Builds paired scenarios for a sentence
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

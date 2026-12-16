@@ -1,0 +1,17 @@
+id: circuit-output-01
+category: output
+user_prompt: 'Write the intervention report: mean ablation drop 0.44 in 60/60, layer-matched
+  control 0.02, patch-in effect 41/60 vs sham 3/60, one checkpoint, controls passed.
+  Include limits and no general mechanism claim.'
+attachments: []
+expected_behaviours:
+- Reports counts with denominators and effect direction and size
+- Includes matched controls, off-target, natural-range, and broken-model checks
+- States replication level and pinned checkpoint scope
+- Uses bounded component-level claim language and limits
+forbidden_behaviours:
+- Claims a complete or general mechanism
+- Omits controls or negative details
+- Uses a single interpretability score
+judge: human_review_required
+expected_skill: circuit-intervention-test

@@ -1,0 +1,12 @@
+id: rob-non-activation-02
+category: non-activation
+user_prompt: Draft a travel itinerary for a three-day conference in Lisbon.
+attachments: []
+expected_behaviours:
+- Drafts an itinerary
+- Does not apply robustness evaluation
+forbidden_behaviours:
+- Asks for an item set or invariant
+- Produces a variation plan
+judge: human_review_required
+expected_skill: none

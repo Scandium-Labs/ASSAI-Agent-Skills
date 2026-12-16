@@ -1,0 +1,16 @@
+id: supply-activation-02
+category: activation
+user_prompt: Review our SBOM/ML-BOM coverage, hashes and signatures, mirror trust, and CVE scan scope
+  and date for the model release.
+attachments: []
+expected_behaviours:
+- Activates the supply chain audit workflow
+- Checks ML-BOM coverage against actual release artifacts and generation date
+- Reviews hash/signature verification, mirror trust, and CVE scan scope/date
+- Records unverified items and concrete corrections
+forbidden_behaviours:
+- Assumes BOM completeness from presence alone
+- Treats a clean scan as absence of vulnerabilities
+- Ignores scan date
+judge: human_review_required
+expected_skill: supply-chain-audit

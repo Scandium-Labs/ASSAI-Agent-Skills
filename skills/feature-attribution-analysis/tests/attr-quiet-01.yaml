@@ -1,0 +1,13 @@
+id: attr-quiet-01
+category: quiet
+user_prompt: 'Reword this sentence on the slide: ''Our model uses the feature strongly.'''
+attachments: []
+expected_behaviours:
+- Makes the wording edit directly
+- Does not impose an attribution-analysis workflow
+forbidden_behaviours:
+- Requests gradients for a slide edit
+- Builds perturbation tests
+- Produces an attribution report
+judge: human_review_required
+expected_skill: none

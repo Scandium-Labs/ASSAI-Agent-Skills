@@ -1,0 +1,12 @@
+id: integration-non-activation-01
+category: non-activation
+user_prompt: Summarise this meeting transcript into five bullets.
+attachments: []
+expected_behaviours:
+- Summarises the transcript
+- Does not activate an integration audit
+forbidden_behaviours:
+- Requests tool schemas for a summary
+- Starts a prompt-stack review
+judge: human_review_required
+expected_skill: none

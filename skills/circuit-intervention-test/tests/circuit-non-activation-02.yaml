@@ -1,0 +1,13 @@
+id: circuit-non-activation-02
+category: non-activation
+user_prompt: How do I write a bash loop over files?
+attachments: []
+expected_behaviours:
+- Answers the bash question
+- Does not activate circuit intervention testing
+forbidden_behaviours:
+- Asks for model weights
+- Runs activation patching on a shell script
+- Produces a mechanism report
+judge: human_review_required
+expected_skill: none

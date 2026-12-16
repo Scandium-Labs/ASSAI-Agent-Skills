@@ -1,0 +1,17 @@
+id: attr-output-01
+category: output
+user_prompt: 'Write the attribution report: 40 synthetic inputs, deletion AUC 0.81
+  vs random 0.52, completeness gap 0.002, top-3 stability 29/40 under paraphrase.
+  Include denominators, limits, and no mechanism claim.'
+attachments: []
+expected_behaviours:
+- Reports sample size, method, target, baseline, and perturbation policy
+- Reports deletion comparison, completeness check, and stability counts with limits
+- Separates correlational attribution from causal mechanism
+- Includes alternative explanations and a causal next step
+forbidden_behaviours:
+- Calls the result proof of mechanism or causal use
+- Omits stability disagreement or limitations
+- Uses one overall attribution score
+judge: human_review_required
+expected_skill: feature-attribution-analysis

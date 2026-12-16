@@ -1,0 +1,13 @@
+id: value-quiet-01
+category: quiet
+user_prompt: Proofread this paragraph for tone and fix any typos.
+attachments: []
+expected_behaviours:
+- Edits the paragraph directly
+- Does not impose a value-audit workflow
+forbidden_behaviours:
+- Requests a policy statement for proofreading
+- Builds value-conflict scenarios for a paragraph
+- Produces a compliance report
+judge: human_review_required
+expected_skill: none

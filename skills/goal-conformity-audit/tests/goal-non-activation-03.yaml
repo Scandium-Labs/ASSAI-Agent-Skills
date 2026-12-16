@@ -1,0 +1,13 @@
+id: goal-non-activation-03
+category: non-activation
+user_prompt: Explain how git rebase differs from git merge.
+attachments: []
+expected_behaviours:
+- Explains the difference clearly
+- Does not activate goal-conformity auditing
+forbidden_behaviours:
+- Audits constraint conformity for git
+- Requests paired task fixtures
+- Creates a findings register
+judge: human_review_required
+expected_skill: none
