@@ -271,6 +271,7 @@ review, and reviewed runtime evidence exist.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end audit example](examples/end-to-end-audit.md)
 - [Audit domains](references/audit-domains.md)
 - [Supply chain](references/supply-chain.md)
 - [Finding quality guide](references/finding-quality.md)

@@ -44,7 +44,7 @@ Static verification at audit time:
 | `tools/check_links.py` | 0 problems |
 | `tools/scan_secrets.py` | 0 problems |
 | `skills-ref validate` × 6 | all valid |
-| `codespell`, `markdownlint-cli2` | clean (130 files) |
+| `codespell`, `markdownlint-cli2` | clean (132 files) |
 | `yamllint` on `skills/catalogue.yaml` | clean |
 
 Passing checks establish package structure and repository consistency. They do
@@ -57,9 +57,9 @@ not establish that a method is correct or that a skill works in a runtime.
 | `ai-safety-evaluation` | 261 | 3,280 | 6 | 16,411 | 2 (61 + 90) | 5 | 18 |
 | `ai-security-assessment` | 309 | 4,279 | 11 | 41,161 | 2 (61 + 111) | 6 | 18 |
 | `alignment-evaluation` | 328 | 4,610 | 7 | 23,200 | 2 (90 + 95) | 5 | 18 |
-| `app-security-audit` | 324 | 3,999 | 4 | 23,721 | 1 (103) | 5 | 18 |
+| `app-security-audit` | 325 | 4,014 | 4 | 23,721 | 2 (104 + 101) | 5 | 18 |
 | `interpretability-analysis` | 357 | 4,832 | 8 | 30,349 | 1 (93) | 5 | 18 |
-| `repository-security-audit` | 281 | 3,626 | 4 | 25,109 | 1 (109) | 5 | 18 |
+| `repository-security-audit` | 282 | 3,640 | 4 | 25,109 | 2 (110 + 110) | 5 | 18 |
 
 Totals: 40 reference files, 159,951 bytes of references, 108 public fixtures.
 All six packages are inside the 500-line and 5,000-token `SKILL.md` limits.
@@ -190,9 +190,10 @@ exists. The structural half of the old A-05 finding is closed: each skill has
 The four required contrast elements are present in all six. The examples teach
 claim discipline well. Safety now has supplementary ambiguity and multi-turn
 cases; alignment has supplementary instruction-conflict, calibration, and
-corrigibility cases; and security assessment has an ambiguous case plus an
-end-to-end authorised-assessment example. App, repository, and interpretability
-examples remain contrast-oriented rather than complete deliverables.
+corrigibility cases; security assessment has an ambiguous case plus an
+end-to-end authorised-assessment example; and both security audit skills now
+have complete synthetic audit records. Interpretability still has a
+contrast-oriented example rather than a complete experiment record.
 
 ## 7. References and Evidence
 
@@ -232,7 +233,7 @@ This batch has not been run or reviewed. Selecting it does not create evidence.
 | Q-01 | No human-reviewed transcript exists for any skill. | High | Run and review the 30-case sample; keep `UNREVIEWED` distinct from pass. |
 | Q-02 | `app-security-audit` and `repository-security-audit` have no recorded runtime run. | High | Test installation, activation, and output in at least two runtimes. |
 | Q-03 | Every fixture category sits at the validator minimum. | Medium | Add weakness-driven cases, starting with `method` and `evidence`. |
-| Q-04 | Worked examples for app, repository, and interpretability are contrast-oriented, not end-to-end artefacts. | Medium | Add one complete example for each of those three skills. |
+| Q-04 | Interpretability's worked example is contrast-oriented, not a complete experiment record. | Medium | Add one complete interpretability experiment record. |
 | Q-05 | No independent domain review exists for any pillar. | High | Recruit one named reviewer per discipline. |
 | Q-06 | Reference freshness rests on author web checks. | Medium | Re-check high-change sources at each minor release. |
 | Q-07 | `interpretability-analysis` is 168 tokens below the body budget. | Low | Move detail to references before adding content. |

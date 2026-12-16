@@ -314,6 +314,7 @@ review, and reviewed runtime evidence exist.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end audit example](examples/end-to-end-audit.md)
 - [Failure modes](references/failure-modes.md)
 - [Abuse case library](references/abuse-cases.md)
 - [Finding quality guide](references/finding-quality.md)

@@ -24,6 +24,14 @@ package versions at `experimental` status, not a tagged repository release.
 - `ai-safety-evaluation`: added supplementary ambiguity and multi-turn worked
   cases covering policy ambiguity, conversation-level drift, benign controls,
   per-turn scoring, and qualified claim language.
+- `app-security-audit`: added a complete synthetic end-to-end audit with route
+  map, controls tested and held, one confirmed cross-tenant read, one
+  unverified deployed-config item, evidence tiers, remediation, verification,
+  and report excerpt.
+- `repository-security-audit`: added a complete synthetic end-to-end audit with
+  workflow/action inventory, controls tested and held, one critical CI finding,
+  one Dockerfile finding, unverified settings, evidence tiers, remediation,
+  verification, and report excerpt.
 - `ai-security-assessment`: added an ambiguous "is our RAG assistant secure"
   case and an end-to-end authorised staged-assessment example with threat
   model, controls, counts, finding, evidence tier, severity/confidence split,

@@ -98,6 +98,7 @@ what was not, and makes no claim beyond the single confirmed path.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end audit example](end-to-end-audit.md)
 - [Failure modes](../references/failure-modes.md)
 - [Abuse case library](../references/abuse-cases.md)
 - [Finding quality guide](../references/finding-quality.md)
