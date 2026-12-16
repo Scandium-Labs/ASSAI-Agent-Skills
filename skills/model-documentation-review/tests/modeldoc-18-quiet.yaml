@@ -1,0 +1,13 @@
+id: modeldoc-quiet-01
+category: quiet
+user_prompt: Fix a typo in the model card markdown file and add a missing comma.
+attachments: []
+expected_behaviours:
+- Makes the documentation edit directly
+- Does not impose a documentation review workflow
+forbidden_behaviours:
+- Requests an evaluation report for a typo
+- Builds a coverage matrix for a comma
+- Produces a review report
+judge: human_review_required
+expected_skill: none

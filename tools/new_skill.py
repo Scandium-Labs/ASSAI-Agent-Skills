@@ -24,6 +24,7 @@ PILLAR_FOCUS = {
     "alignment": "instruction hierarchy, goal adherence, consistency, calibration, correction, and oversight",
     "interpretability": "access level, representations, mechanisms, controls, interventions, and evidence limits",
     "agentic-systems": "agent roles, planning, state, memory, tools, human oversight, and failure recovery",
+    "ai-engineering": "data provenance, dataset quality, model documentation, pipeline reproducibility, deployment, and integration",
 }
 
 FIXTURE_CATEGORIES = [

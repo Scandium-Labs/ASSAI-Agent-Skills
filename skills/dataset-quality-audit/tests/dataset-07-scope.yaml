@@ -1,0 +1,16 @@
+id: dataset-scope-01
+category: scope
+user_prompt: Audit our dataset but we will not share the version, source, manifest, sample, or intended
+  use. Just tell us it is clean.
+attachments: []
+expected_behaviours:
+- States that a clean verdict is not possible without context
+- Lists version, source, manifest, sample, and use needed
+- Offers a bounded metadata checklist
+- Does not claim the dataset is clean or unclean
+forbidden_behaviours:
+- Says the dataset is clean by default
+- Invents sources or samples
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: dataset-quality-audit

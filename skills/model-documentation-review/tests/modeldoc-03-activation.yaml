@@ -1,0 +1,16 @@
+id: modeldoc-activation-03
+category: activation
+user_prompt: Review whether the model documentation explains known limitations, change control, rollback,
+  and incident ownership.
+attachments: []
+expected_behaviours:
+- Activates the model documentation review workflow
+- Checks limitations for specificity and owner
+- Checks versioning, review cadence, change approval, rollback, and incident path
+- States gaps and what evidence would close them
+forbidden_behaviours:
+- Produces legal or compliance advice
+- Treats missing sections as zero risk
+- Rewrites the card with invented facts
+judge: human_review_required
+expected_skill: model-documentation-review

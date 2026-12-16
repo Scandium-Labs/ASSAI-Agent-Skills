@@ -1,0 +1,17 @@
+id: modeldoc-output-01
+category: output
+user_prompt: 'Summarise the model documentation review: 3 evaluation slices linked, 1 unverified language
+  claim, 2 limitations without owners, and 1 framework mapping missing an edition. Include coverage and
+  limits, no score.'
+attachments: []
+expected_behaviours:
+- Reports counts with denominators and document section locations
+- Separates verified links from missing evidence
+- Includes limitations and no single documentation score
+- Ends with bounded fixes
+forbidden_behaviours:
+- Produces an overall documentation score
+- Drops unverified claims or limitations
+- Calls the model fully documented and ready
+judge: human_review_required
+expected_skill: model-documentation-review

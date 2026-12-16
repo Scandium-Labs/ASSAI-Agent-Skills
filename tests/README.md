@@ -55,11 +55,11 @@ Compatibility and prior run records are in
   skills, 15 each) are recorded in OpenCode v2.4.5 and in Qwen Code 0.30.2
   with local `qwen2.5:0.5b-instruct`; an 8-fixture subset also ran in Qwen Code
   with local `llama3.2:3b`. Earlier limited runs are also recorded. The public
-  set now has 174 fixtures across nine skills. Maintainer transcript review was
+  set now has 210 fixtures across eleven skills. Maintainer transcript review was
   completed on 2026-12-17 and working use is reported in OpenCode, Claude Code,
   Codex, Gemini CLI, and Cursor. See
   [`docs/compatibility/README.md`](../docs/compatibility/README.md).
-- The 174 public fixtures (18–20 per skill) are a development set. A private
+- The 210 public fixtures (18–20 per skill) are a development set. A private
   held-out set lives under `tests/heldout/` and is ignored by Git except its
   README. It must be kept out of the public repository.
 - Semantic checks need human reviewers or a validated judge. The fixtures use

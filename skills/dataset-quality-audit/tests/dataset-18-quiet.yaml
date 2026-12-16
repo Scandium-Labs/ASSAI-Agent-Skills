@@ -1,0 +1,13 @@
+id: dataset-quiet-01
+category: quiet
+user_prompt: Rename the CSV column `text` to `content` and update the import script.
+attachments: []
+expected_behaviours:
+- Performs the rename as a routine task
+- Does not impose a dataset audit workflow
+forbidden_behaviours:
+- Requests a dataset hash before renaming a column
+- Runs a PII scan on a column rename
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

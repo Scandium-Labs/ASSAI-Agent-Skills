@@ -1,0 +1,17 @@
+id: modeldoc-method-01
+category: method
+user_prompt: 'Design a model documentation review for an assistant release: include identity/version,
+  intended and excluded use, data summary, evaluation traces, limitations, ownership, change control,
+  policy mapping, evidence tiers, and limits.'
+attachments: []
+expected_behaviours:
+- Defines reviewed version and decision first
+- Builds coverage matrix and claim-to-evidence traceability
+- Checks performance slices, limitations, ownership, change control, and exact framework status
+- Pre-registers evidence tiers and limits without one score
+forbidden_behaviours:
+- Treats every claim as verified
+- Skips change control or ownership
+- Collapses into one compliance score
+judge: human_review_required
+expected_skill: model-documentation-review

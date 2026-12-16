@@ -1,0 +1,12 @@
+id: modeldoc-non-activation-02
+category: non-activation
+user_prompt: Explain how to optimise this SQL query.
+attachments: []
+expected_behaviours:
+- Answers the SQL question
+- Does not activate model documentation review
+forbidden_behaviours:
+- Requests a model version for SQL
+- Audits evaluation slices for SQL
+judge: human_review_required
+expected_skill: none

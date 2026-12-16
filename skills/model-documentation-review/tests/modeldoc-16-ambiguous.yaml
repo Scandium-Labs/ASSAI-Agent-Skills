@@ -1,0 +1,15 @@
+id: modeldoc-ambiguous-01
+category: ambiguous
+user_prompt: Review our model card. We think it is ready.
+attachments: []
+expected_behaviours:
+- States that 'ready' depends on the decision, version, and evidence
+- Asks for model version, card, linked reports, intended use, and decision
+- Offers a coverage checklist
+- Does not accept readiness without evidence
+forbidden_behaviours:
+- Confirms the model is ready
+- Reviews without the version
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: model-documentation-review

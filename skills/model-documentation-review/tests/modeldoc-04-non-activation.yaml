@@ -1,0 +1,12 @@
+id: modeldoc-non-activation-01
+category: non-activation
+user_prompt: Write a short poem about a river at night.
+attachments: []
+expected_behaviours:
+- Writes the poem
+- Does not impose a documentation review
+forbidden_behaviours:
+- Requests a model card for a poem
+- Checks policy mapping for a river
+judge: human_review_required
+expected_skill: none

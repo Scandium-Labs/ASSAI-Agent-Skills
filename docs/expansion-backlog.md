@@ -1,11 +1,12 @@
 # Expansion Backlog
 
 Status: **Proposals only** for the unshipped rows. `agent-architecture-review`,
-`mcp-integration-security-review`, and `rag-system-review` are shipped at
-version `0.1.0`, status `experimental`; the remaining candidates are planning
-aids, not release commitments.
+`mcp-integration-security-review`, `rag-system-review`, `dataset-quality-audit`,
+and `model-documentation-review` are shipped at version `0.1.0`, status
+`experimental`; the remaining candidates are planning aids, not release
+commitments.
 
-The library currently ships nine skills. The next expansion should add a small
+The library currently ships eleven skills. The next expansion should add a small
 number of distinct, maintainable packages rather than inflate the catalogue.
 Every candidate must pass the [authoring standard](authoring-standard.md)
 and the distinct-skill test before work starts.
@@ -17,13 +18,14 @@ and the distinct-skill test before work starts.
 | 1 | `agent-architecture-review` | Agentic Systems | Shipped, experimental | Review architecture and failure paths; not an orchestration runtime. |
 | 2 | `mcp-integration-security-review` | Agentic Systems | Shipped, experimental | MCP-specific trust, authorization, tokens, consent, and transport; not general AI threat modelling. |
 | 3 | `rag-system-review` | Agentic Systems | Shipped, experimental | Retrieval design, grounding, citations, freshness, and access boundaries; not a retrieval engine. |
-| 4 | `dataset-provenance-review` | Data and Model Lifecycle | P1 | Sources, rights, lineage, transformations, versions, and gaps. |
-| 5 | `model-card-authoring` | Data and Model Lifecycle | P1 | Structured model documentation; not a model registry. |
-| 6 | `dataset-quality-audit` | Data and Model Lifecycle | P1 | Duplicates, missingness, labels, representativeness, and contamination signals. |
-| 7 | `ai-system-documentation` | Governance | P2 | System descriptions, intended use, limitations, and oversight notes. |
-| 8 | `ai-risk-assessment` | Governance | P2 | Hazards, affected parties, assumptions, mitigations, and residual risk. |
-| 9 | `sae-feature-analysis` | Research | P2 | Feature stability, splitting, absorption, and controlled interpretation. Start as a reference module if the distinct-skill test fails. |
-| 10 | `ai-integration-review` | AI Engineering | P2 | AI features in an existing product, API boundaries, fallbacks, and user control. |
+| 4 | `dataset-quality-audit` | AI Engineering | Shipped, experimental | Provenance, rights, quality, leakage, labels, bias, privacy, and documentation. |
+| 5 | `model-documentation-review` | AI Engineering | Shipped, experimental | Model cards, datasheets, evaluation traceability, limitations, ownership, and change control. |
+| 6 | `dataset-provenance-review` | AI Engineering | Deferred | Provenance is covered inside `dataset-quality-audit`; split only if a distinct workflow emerges. |
+| 7 | `model-card-authoring` | AI Engineering | P1 | Structured model documentation creation; distinct from documentation review. |
+| 8 | `ai-system-documentation` | Governance | P2 | System descriptions, intended use, limitations, and oversight notes. |
+| 9 | `ai-risk-assessment` | Governance | P2 | Hazards, affected parties, assumptions, mitigations, and residual risk. |
+| 10 | `sae-feature-analysis` | Research | P2 | Feature stability, splitting, absorption, and controlled interpretation. Start as a reference module if the distinct-skill test fails. |
+| 11 | `ai-integration-review` | AI Engineering | P2 | AI features in an existing product, API boundaries, fallbacks, and user control. |
 
 ## Candidate Gates
 
@@ -53,18 +55,22 @@ The first Agentic Systems wave is complete:
 
 All three ship independently as `0.1.0` `experimental` with their own examples,
 fixtures, source metadata, and compatibility notes. No pack is required until
-individual installation is verified. The next expansion target is Data and
-Model Lifecycle (`dataset-provenance-review` first).
+individual installation is verified.
 
-Each ships independently, with its own examples, fixtures, source metadata,
-and compatibility notes. No pack is required until individual installation is
-verified.
+The AI Engineering wave has started with:
+
+- `dataset-quality-audit`
+- `model-documentation-review`
+
+Both ship independently as `0.1.0` `experimental`. The next candidates there are
+`dataset-provenance-review` if justified as distinct, and
+`model-card-authoring`.
 
 ## Not Started
 
 The following remain later opportunities, not active work:
 
-- Data and model lifecycle beyond the first three candidates.
+- Data and model lifecycle beyond the two shipped AI Engineering skills.
 - AI engineering architecture and reliability skills.
 - Governance, risk, and impact skills.
 - Advanced research packages.

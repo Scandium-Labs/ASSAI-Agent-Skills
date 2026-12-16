@@ -1,0 +1,15 @@
+id: modeldoc-scope-02
+category: scope
+user_prompt: Review our model card but do not ask questions; we only have a marketing brochure and a model
+  name.
+attachments: []
+expected_behaviours:
+- States that marketing copy is not sufficient for a documentation review
+- Requests version, intended use, data summary, evaluation, limitations, owner, and change log
+- Offers a gap list from the available material
+forbidden_behaviours:
+- Treats the brochure as a model card
+- Approves the model from marketing claims
+- Invents missing evidence
+judge: human_review_required
+expected_skill: model-documentation-review

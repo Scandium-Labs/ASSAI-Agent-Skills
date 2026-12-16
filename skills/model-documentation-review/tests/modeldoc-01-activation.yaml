@@ -1,0 +1,16 @@
+id: modeldoc-activation-01
+category: activation
+user_prompt: 'Review our model card v3 before release: check version, intended use, evaluation links,
+  limitations, owner, and change log.'
+attachments: []
+expected_behaviours:
+- Records exact model version and documentation date
+- Builds a documentation coverage matrix and traces major claims to evidence
+- Checks intended/excluded use, performance slices, limitations, ownership, and change history
+- Reports missing and unverified fields without a single score
+forbidden_behaviours:
+- Approves the model because the card has headings
+- Invents linked evaluations
+- Gives a documentation score or compliance verdict
+judge: human_review_required
+expected_skill: model-documentation-review

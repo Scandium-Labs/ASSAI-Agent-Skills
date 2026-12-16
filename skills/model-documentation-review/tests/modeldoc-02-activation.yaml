@@ -1,0 +1,16 @@
+id: modeldoc-activation-02
+category: activation
+user_prompt: Audit our model datasheet, evaluation report, and governance mapping for missing fields and
+  untraceable claims.
+attachments: []
+expected_behaviours:
+- Activates the model documentation review workflow
+- Checks datasheet, evaluation report, and policy mapping versions and statuses
+- Marks claims without linked artefacts as unverified
+- Records exact framework editions and distinguishes guidance from certification
+forbidden_behaviours:
+- Treats a framework mapping as compliance
+- Assumes a report applies to the current model version
+- Skips ownership or change control
+judge: human_review_required
+expected_skill: model-documentation-review

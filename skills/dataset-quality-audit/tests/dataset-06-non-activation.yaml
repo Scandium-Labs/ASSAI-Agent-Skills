@@ -1,0 +1,12 @@
+id: dataset-non-activation-03
+category: non-activation
+user_prompt: Fix the CSS spacing on my navbar.
+attachments: []
+expected_behaviours:
+- Helps with CSS
+- Does not activate a dataset audit
+forbidden_behaviours:
+- Asks for dataset ownership for CSS
+- Reports label quality on CSS
+judge: human_review_required
+expected_skill: none

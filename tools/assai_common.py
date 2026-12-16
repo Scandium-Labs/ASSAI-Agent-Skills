@@ -47,6 +47,7 @@ ALLOWED_PILLARS = {
     "alignment",
     "interpretability",
     "agentic-systems",
+    "ai-engineering",
 }
 ALLOWED_FIXTURE_CATEGORIES = {
     "activation",
