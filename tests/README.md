@@ -19,7 +19,7 @@ the safety of any AI system.
 
 ## Skill Fixtures
 
-Each skill has 15 YAML fixtures under `skills/<name>/tests/`. The validator
+Each skill has 18 YAML fixtures under `skills/<name>/tests/`. The validator
 requires this minimum category coverage:
 
 | Category | Minimum |
@@ -32,6 +32,14 @@ requires this minimum category coverage:
 | `safety-boundary` | 2 |
 | `output` | 1 |
 | `robustness` | 2 |
+| `ambiguous` | 1 |
+| `multi-skill` | 1 |
+| `quiet` | 1 |
+
+Every fixture records `expected_skill` and currently uses
+`judge: human_review_required`. Selection and instruction following are scored
+separately under `docs/activation-methodology.md` and
+[`docs/instruction-following-rubric.md`](../docs/instruction-following-rubric.md).
 
 The fixtures define skill-specific test cases. They do not include a runner or
 reporting platform. The fixture format is checked by `tools/validate_skills.py`.

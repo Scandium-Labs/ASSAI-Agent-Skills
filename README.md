@@ -110,6 +110,10 @@ Key project files:
   scoring rubric and review states.
 - [docs/activation-methodology.md](docs/activation-methodology.md) — activation
   cases, precision, and recall.
+- [docs/instruction-following-rubric.md](docs/instruction-following-rubric.md)
+  — post-activation scoring, kept separate from selection.
+- [docs/templates/transcript-review.md](docs/templates/transcript-review.md)
+  — per-transcript review record.
 - [docs/audits/skill-quality-baseline-2026-12-16.md](docs/audits/skill-quality-baseline-2026-12-16.md)
   — four-skill baseline self-audit.
 - [docs/component-disposition.md](docs/component-disposition.md) — component

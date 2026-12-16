@@ -158,6 +158,12 @@ review is still separate.
 - [ ] Have a person review representative OpenCode and Qwen Code transcripts.
 - [ ] Add balanced positive and negative activation cases and
       instruction-following rubrics; measure precision and recall separately.
+      Rubric and template added:
+      `docs/instruction-following-rubric.md` and
+      `docs/templates/transcript-review.md`. The primary selection set has
+      three positives and four negatives per skill and is balanced for
+      reporting, but no transcript has human review, so precision and recall
+      remain unmeasured.
 - [ ] Test Codex and Claude Code, plus selected later runtimes where useful.
 - [ ] Run a three-condition pilot comparison through an external runner:
       baseline agent, generic guidance, and ASSAI skill.

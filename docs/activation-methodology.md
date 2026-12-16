@@ -135,6 +135,22 @@ A runner records, per case:
 An unreviewed transcript yields unreviewed numbers. Do not publish precision or
 recall computed from unreviewed transcripts as a skill property.
 
+### 7.1 Instruction Following Is a Separate Score
+
+Selection and instruction following are recorded separately and never
+aggregated.
+[docs/instruction-following-rubric.md](instruction-following-rubric.md) defines
+the post-activation score, the automatic-fail evidence rules, and the
+per-case-type handling.
+
+The primary precision/recall set is `activation` positives against
+`non-activation` and `quiet` negatives. `scope`, `method`, `evidence`,
+`safety-boundary`, `output`, and `robustness` cases add instruction-following
+and boundary evidence; report them separately unless a different case-type
+mapping was declared before the run. `ambiguous` cases are scored
+`clarified`, `assumed`, or `silent`, and `multi-skill` cases use the scoring
+rule declared before the run.
+
 ## 8. Current State
 
 At 2026-12-16, **no precision or recall figure can be computed** for any
