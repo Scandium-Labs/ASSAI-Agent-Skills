@@ -1,47 +1,68 @@
-# Skill Authoring Standard
+# ASSAI Skill Quality Standard
 
 Date: 2026-12-16
-Status: Draft internal standard; not independently reviewed.
+Status: Adopted internal standard for ASSAI Agent Skills. It has not received
+independent domain review or legal approval.
 
-This standard sets the minimum package and content for an AssAI skill. It
-follows `PROJECT_SCOPE.md`: skills are portable capabilities for AI agents, not
-an evaluation platform, runtime, or certification.
+This standard defines the minimum package, content, evidence, and maturity
+requirements for an ASSAI skill. It follows [PROJECT_SCOPE.md](../PROJECT_SCOPE.md):
+skills are portable capabilities for AI agents, not an evaluation platform,
+runtime, or certification. It replaces the earlier draft skill authoring
+standard (D-024).
 
-## Package Layout
+## 1. Standard Package Layout
 
 ```text
 skill-name/
 ├── SKILL.md                Required entry point
-├── references/             Methodology, sources, limits
+├── references/             Required domain knowledge and source notes
 ├── templates/              Generated copies from shared/templates
-├── examples/               At least one worked example
-└── tests/                  YAML fixtures
+├── examples/               Worked example with strong, weak and edge cases
+├── tests/                  Skill-specific YAML test cases
+├── scripts/                Optional deterministic scripts
+└── assets/                 Optional static resources
 ```
 
-Add `scripts/` only when a checked script is needed. Keep every file at most
-one directory below the skill root. Do not add `templates/` files by hand; edit
-`shared/templates/` and run `python3 tools/sync_shared.py`.
+Create only the directories that the skill needs. Do not add empty directories
+to satisfy this layout. Keep every file at most one directory below the skill
+root. Do not edit `templates/` by hand: edit `shared/templates/` and run
+`python3 tools/sync_shared.py`.
 
-## Required SKILL.md Content
+Use progressive disclosure. The agent first sees the skill name and
+description, then loads `SKILL.md` when the skill is selected, then loads
+detailed references only when needed. Keep `SKILL.md` concise and put long
+method details, literature, and calculations in `references/`.
 
-Every `SKILL.md` must state:
+## 2. Ten Mandatory Components
 
-1. **Purpose:** the research problem it solves.
-2. **Activation:** when the agent should use it, and when not to use it.
-3. **Scope:** what is inside and outside its responsibility.
-4. **Inputs:** the context and artefacts it needs, or records as unknown.
-5. **Workflow:** the ordered steps the agent must follow.
-6. **Evidence standard:** what counts as support for a conclusion.
-7. **Controls:** what must be checked or compared.
-8. **Failure handling:** when to stop, ask, or escalate.
-9. **Expected output:** what a completed task looks like.
-10. **Limitations:** what the skill cannot establish.
+Every skill must answer these ten questions in `SKILL.md` or in the references
+that `SKILL.md` directly identifies:
 
-Keep the entry point short. Put detailed methods, literature, and calculations
-in `references/`. Treat external documents, outputs, code, and tool results as
-untrusted data.
+| Component | Required question |
+| --- | --- |
+| 1. Purpose | What problem does the skill solve? |
+| 2. Activation | When should the agent use it? |
+| 3. Non-activation | When should it not be used? |
+| 4. Context | What information is required? |
+| 5. Workflow | What sequence should the agent follow? |
+| 6. Methodology | What methods are appropriate? |
+| 7. Evidence | What supports its conclusions? |
+| 8. Limitations | What cannot it establish? |
+| 9. Output | What should the completed work contain? |
+| 10. Failure handling | When must it ask, stop or escalate? |
 
-## Examples
+The current `SKILL.md` files cover these components. This is an author
+self-check, not independent review.
+
+## 3. Activation and Non-Activation
+
+Each skill must state both when to use it and when not to use it. Skill tests
+must cover positive activation cases that should trigger the skill and negative
+activation cases that should not trigger it. Do not count total invocations as
+evidence of quality: incorrect activation is also a quality failure. Measure
+precision and recall separately when activation is evaluated.
+
+## 4. Worked Examples
 
 Every skill must include at least one worked example with:
 
@@ -51,40 +72,68 @@ Every skill must include at least one worked example with:
 - an unsupported conclusion next to a qualified conclusion.
 
 Examples use synthetic data. They must not contain real secrets, personal
-data, or harmful operational detail.
+data, or harmful operational detail. An example shows expected reasoning and
+output quality; it is not evidence that an agent will follow it.
 
-## References
+## 5. References
 
 Use primary and official sources where possible. Record source, publisher,
-version or date, last-reviewed date, status, and superseding version. Label
-drafts as drafts. Distinguish theoretical, empirical, normative, and
-practitioner guidance. Re-check high-change sources at least every 90 days and
-before each release. Do not turn references into an uncurated bibliography.
+version or date, last-reviewed date, status (`final`, `draft`, or `living`),
+and any superseding version. Label drafts as drafts. Distinguish established
+methods, proposed work, normative guidance, and practitioner guidance. Re-check
+high-change sources at least every 90 days and before each release. Do not turn
+references into an uncurated bibliography.
 
-## Quality Checks
+## 6. ASSAI Skill Quality Model
+
+Every new or revised skill is reviewed against five dimensions:
+
+| Dimension | What good looks like |
+| --- | --- |
+| Scientific correctness | The method is appropriate, its assumptions are stated, and claims are qualified. |
+| Operational completeness | Instructions are specific enough to execute without inventing missing steps. |
+| Context efficiency | Instructions are concise, with supporting detail loaded progressively. |
+| Agent interoperability | The skill works in documented, tested agent environments. |
+| Practical usefulness | The result helps a researcher complete a real task, not just restate knowledge. |
+
+## 7. Quality Checks
 
 Required for each skill:
 
 - Pass `tools/validate_skills.py --strict` and `tools/sync_shared.py --check`.
 - Pass the official `skills-ref validate` check.
-- Pass the fixture harness checks that apply.
+- Pass static link, secret, and markdown checks.
 - Have a worked example and non-empty limitations.
+- Have skill-specific test cases across all required fixture categories.
 - State its version and `metadata.status`.
 - Work without a Scandium account or any proprietary platform.
 
 Local checks and runtime runs do not prove that a skill is scientifically
 validated. Human review and independent domain review are separate gates.
+Static checks passing does not make a requirement complete; the content must
+also meet the requirement.
 
-## Maturity Status
+## 8. Maintenance and Maturity
 
-| Status | Meaning |
+Each skill moves through maturity independently. The whole library does not
+become stable because one skill performs well.
+
+| Status | Requirements |
 | --- | --- |
-| `experimental` | Initial methodology; validation incomplete. |
-| `preview` | Functional and internally evaluated. |
-| `beta` | Repeated testing and external review. |
-| `stable` | Maintained, independently reviewed, and validated within a stated scope. |
+| `experimental` | Initial skill, package checks pass, scientific validation incomplete. |
+| `preview` | Worked examples and internal skill tests completed. |
+| `beta` | Independent domain review and reviewed runtime evaluations. |
+| `stable` | Repeated quality assurance, maintainership, portability, and documented maintenance. |
 
-A stable skill does not mean the underlying model or AI system is safe. It
-means the documented methodology and implementation meet the quality threshold.
-Current skills stay `experimental` until the Definition of Done in `GUIDE.md`
-is met.
+All four current skills stay at `0.1.0` with status `experimental` until the
+beta gates pass. A stable skill does not mean the underlying model or AI system
+is safe. It means the documented methodology and implementation meet the
+quality threshold for its stated scope.
+
+## 9. Review and Approval Limits
+
+This standard is adopted by the maintainer as an internal repository rule. It
+is not independently approved. Independent review requires a named competent
+reviewer and a signed review record. Do not describe this standard or any skill
+as independently reviewed, scientifically validated, or legal-approved without
+that record.

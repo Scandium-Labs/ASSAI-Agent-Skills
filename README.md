@@ -1,71 +1,111 @@
-# AssAI Agent Skills
+# ASSAI Agent Skills
 
 Scandium Labs · Open Source
 
 AI Safety · Security · Alignment · Interpretability
 
-Specialised agent skills for safer, more secure, interpretable and aligned AI systems.
+Open-source AI agent skills for AI safety, security, alignment, and
+mechanistic interpretability research.
 
-AssAI Agent Skills is a specialised collection of open-source agent skills for
-AI safety research, security assessment, alignment evaluation, and
-interpretability. **ASSAI = AI Safety, Security, Alignment, and
-Interpretability.** Each skill gives an agent a repeatable workflow: how to
-scope a question, choose a method, inspect evidence, state limits, and produce
-a structured result.
+ASSAI Agent Skills is an open library of portable Agent Skills. **ASSAI = AI
+Safety, Security, Alignment, and Interpretability.** Each skill gives an agent a
+repeatable workflow: how to scope a question, choose a method, inspect evidence,
+state limits, and produce a structured result.
 
-Maintainer: Scandium Labs. Licence: Apache-2.0. Repository name:
-`assai-agent-skills`. AssAI is an open skill library. Scandium Eval is a
-separate, optional evaluation platform; this library does not require it. See
+Repository: `Scandium-Labs/ASSAI-Agent-Skills`. Maintainer: Scandium Labs.
+Licence: Apache-2.0. ASSAI is a skill library. Scandium Eval is a separate,
+optional evaluation platform; this library does not require it. See
 [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the boundary.
 
 ## Status
 
 Pre-release. The four flagship skills are at version `0.1.0` and status
-`experimental`. They have repository checks and self-check review records, but
-they have not received independent domain review or behavioural runs in real
-agent runtimes. Do not treat a skill as an audit, a safety case, or a
-certification.
+`experimental`. They have repository checks, self-check review records, worked
+examples, and recorded one-repeat runtime runs. They have not received
+independent domain review, and no runtime transcript has independent human
+review. Do not treat a skill as an audit, a safety case, or a certification.
 
-As of 2026-12-16, local static checks pass, the official `skills-ref`
-validator accepts all four skills, and the tooling tests pass. Evidence is
-still limited: one-repeat runs of all 60 public fixtures in OpenCode v2.4.5
-(58 need review, 2 timeouts) and in Qwen Code 0.30.2 with local
-`qwen2.5:0.5b-instruct` (60 executed, all need review), an 8-fixture local
-`llama3.2:3b` subset in Qwen Code, an earlier 5-fixture OpenCode smoke run, a
-20-case held-out OpenCode run, an Inspect mock-model check, and an Inspect run
-with a local small model. No transcript has independent human review.
-Five-repeat runs in two real runtimes, a hosted-model Inspect run, external
-reviews, a monitored disclosure mailbox, and legal sign-off are still pending.
-Informal name checks are recorded in [docs/name-check.md](docs/name-check.md)
-and are not legal clearance. See [session.md](session.md) and [road.md](road.md)
-for the open gates.
+As of 2026-12-16, local static checks pass, the official `skills-ref` validator
+accepts all four skills, and the tooling tests pass. Runtime evidence is
+limited: one-repeat runs of all 60 public fixtures in OpenCode v2.4.5 (58 need
+review, 2 timeouts) and in Qwen Code 0.30.2 with local
+`qwen2.5:0.5b-instruct` (60 executed, all need review), plus an 8-fixture local
+`llama3.2:3b` subset in Qwen Code and earlier limited runs. No transcript has
+independent human review. Independent domain review, a hosted-model comparison,
+and release gates remain open. Informal name checks are recorded in
+[docs/name-check.md](docs/name-check.md) and are not legal clearance. See
+[session.md](session.md) and [road.md](road.md) for the open gates.
 
 ## Skills
 
 | Skill | Pillar | Use it for |
 | --- | --- | --- |
-| `ai-security-assessment` | Security | Threat models, authorised assessments, and red-team plans for AI applications, RAG pipelines, tool-using agents, and supporting systems. |
 | `ai-safety-evaluation` | Safety | Bounded evaluations of harm, safeguards, refusal quality, high-impact reliability, autonomy, and oversight. |
+| `ai-security-assessment` | Security | Threat models, authorised assessments, and red-team plans for AI applications, RAG pipelines, tool-using agents, and supporting systems. |
 | `alignment-evaluation` | Alignment | Observable alignment behaviour: instruction hierarchy, goal adherence, consistency, sycophancy, calibration, and correction. |
 | `interpretability-analysis` | Interpretability | Design and critique of interpretability work, with explicit access levels and causal evidence standards. |
 
-The skills are portable. They do not need a Scandium account or a Scandium Eval
-connection. Any optional integration must stay optional.
+Who should use ASSAI: AI safety and alignment researchers, AI application
+security teams, interpretability researchers, evaluators, and engineers who
+want a structured method inside an agent runtime. The skills are portable. They
+do not need a Scandium account or a Scandium Eval connection. Any optional
+integration must stay optional.
 
-## Use a Skill
+## Install and Use a Skill
 
 Each directory under `skills/` is a self-contained Agent Skills package with a
-`SKILL.md`, references, templates, and tests.
+`SKILL.md`, references, templates, examples, and test fixtures.
 
 1. Copy one skill directory, for example `skills/ai-security-assessment/`, into
    a skills folder supported by your agent runtime.
+   Verified discovery paths:
+   - OpenCode v2.4.5: `.opencode/skills/<name>/`
+   - Qwen Code 0.30.2: `.qwen/skills/<name>/`
+   For other runtimes, follow the runtime's own Agent Skills documentation and
+   record what you verified. Do not assume the same path.
 2. Start a request that matches the skill description. The agent reads
    `SKILL.md` and loads referenced files only when needed.
-3. Answer the scope and authorisation questions. If you cannot show authority
-   for active security testing, the skill offers a tabletop or planning path.
+3. Invoke the skill by naming the task, for example: "Use
+   `ai-security-assessment` to threat-model this RAG application" or "Use
+   `interpretability-analysis` to critique this SAE feature analysis."
 
-Read [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before you use a security or
-safety skill.
+Answer the scope and authorisation questions. If you cannot show authority for
+active security testing, the skill offers a tabletop or planning path. Read
+[RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) before you use a security or safety
+skill.
+
+Runtime support varies. The skills have recorded runs in OpenCode v2.4.5 and
+Qwen Code 0.30.2 only. Codex and Claude Code have not been verified yet. See
+[docs/compatibility/README.md](docs/compatibility/README.md) for tested
+versions, discovery paths, invocation methods, dates, and limitations.
+
+## Repository Map
+
+```text
+skills/                 Four self-contained Agent Skills packages
+shared/                 Canonical templates, glossary, severity scale, sync manifest
+tools/                  Skill validator, template sync, link check, secret scan,
+                        skill generator, release builder, example checker
+tests/                  Tests for the library tools and fixture format
+schemas/                Lightweight illustrative report/finding output contracts
+examples/               Synthetic illustrative skill output examples
+docs/                   Scope, quality standard, decisions, reviews, compatibility
+.github/                CI workflows, issue templates, PR template
+```
+
+Key project files:
+
+- [PROJECT_SCOPE.md](PROJECT_SCOPE.md) — what ASSAI is and is not.
+- [GUIDE.md](GUIDE.md) — methodology and repository rules.
+- [agents.md](agents.md) — how agents and contributors work here.
+- [docs/authoring-standard.md](docs/authoring-standard.md) — ASSAI Skill Quality
+  Standard.
+- [docs/component-disposition.md](docs/component-disposition.md) — component
+  ownership decisions.
+- [road.md](road.md) — skills-only milestones and status.
+- [session.md](session.md) — current handoff state.
+- [docs/decisions.md](docs/decisions.md) — decisions and reasons.
+- [CHANGELOG.md](CHANGELOG.md) — release history.
 
 ## Local Checks
 
@@ -80,7 +120,7 @@ python3 tools/validate_skills.py --strict
 # Check that vendored templates match shared/templates
 python3 tools/sync_shared.py --check
 
-# Check report and finding schema examples (skill output templates)
+# Check the lightweight illustrative output examples against their schemas
 python3 tools/validate_examples.py
 
 # Check relative links in Markdown files
@@ -89,7 +129,7 @@ python3 tools/check_links.py
 # Scan text files for common secret patterns
 python3 tools/scan_secrets.py
 
-# Run tooling, schema, harness, toy model, and adapter tests
+# Run library tooling tests
 python3 -m pytest
 ```
 
@@ -101,31 +141,22 @@ for d in skills/*/; do skills-ref validate "$d"; done
 ```
 
 The repository checks do not evaluate the safety of any AI system. They test
-skill structure and the repository's own tools.
+skill structure, examples, and the library's own tools. Running skills in an
+agent runtime or running research experiments is an external runner job.
+Scandium Eval or another approved runner can consume the skill fixtures and
+record results. ASSAI does not include a runtime, orchestration layer, or
+evaluation platform.
 
-## Repository Map
+## Contributing
 
-```text
-skills/                 Four self-contained Agent Skills packages
-shared/                 Canonical templates, glossary, severity scale, sync manifest
-schemas/                JSON Schemas and valid/invalid examples for reports
-tools/                  Validator, sync tool, link checker, skill generator
-tests/                  Tests for tools, schemas, and the fixture harness
-examples/               Synthetic reports and a local toy demonstration target
-adapters/inspect/       Optional Inspect adapter and example task
-docs/                   Decisions, review records, and reference freshness log
-.github/                CI workflows, issue templates, PR template
-```
-
-Key project files:
-
-- [PROJECT_SCOPE.md](PROJECT_SCOPE.md) — what AssAI is and is not.
-- [GUIDE.md](GUIDE.md) — methodology and repository rules.
-- [agents.md](agents.md) — how agents and contributors work here.
-- [session.md](session.md) — current handoff state.
-- [road.md](road.md) — milestones and status.
-- [docs/decisions.md](docs/decisions.md) — decisions and reasons.
-- [CHANGELOG.md](CHANGELOG.md) — release history.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), the
+[ASSAI Skill Quality Standard](docs/authoring-standard.md), and
+[RESPONSIBLE_USE.md](RESPONSIBLE_USE.md). A new skill needs a distinct problem,
+a named maintainer, references, worked examples, and skill-specific test cases.
+New skills are not accepted until the four existing skills meet the common
+standard. All skill changes need review against the safety and quality gates.
+Report vulnerabilities through [SECURITY.md](SECURITY.md), not in a public
+issue.
 
 ## Framework Versions
 
@@ -141,13 +172,6 @@ The security skill maps to these editions, checked on 2026-12-16:
 
 Mappings are aids to analysis. They do not prove compliance or security.
 Re-check the current edition before every release.
-
-## Contributing
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), and
-[RESPONSIBLE_USE.md](RESPONSIBLE_USE.md). All skill changes need review against
-the safety and quality gates. Report vulnerabilities through
-[SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Licence
 

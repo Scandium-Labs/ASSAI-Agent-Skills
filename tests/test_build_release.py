@@ -34,7 +34,7 @@ def test_build_release_allow_experimental(repo):
     out = repo / "dist"
     artefacts = build_release(repo, version="0.1.0", output_dir=out, allow_experimental=True)
     names = {path.name for path in artefacts}
-    assert names == {"sample-skill-0.1.0.zip", "scandium-assai-agent-skills-0.1.0.tar.gz"}
+    assert names == {"sample-skill-0.1.0.zip", "assai-agent-skills-0.1.0.tar.gz"}
     with zipfile.ZipFile(out / "sample-skill-0.1.0.zip") as zf:
         entries = set(zf.namelist())
         assert "sample-skill/SKILL.md" in entries
@@ -42,10 +42,10 @@ def test_build_release_allow_experimental(repo):
         assert "sample-skill/references/scope-and-sources.md" in entries
         assert "sample-skill/templates/evaluation-plan.md" in entries
         assert not any("__pycache__" in entry for entry in entries)
-    with tarfile.open(out / "scandium-assai-agent-skills-0.1.0.tar.gz") as tf:
+    with tarfile.open(out / "assai-agent-skills-0.1.0.tar.gz") as tf:
         tar_entries = set(tf.getnames())
-        assert "scandium-assai-agent-skills-0.1.0/README.md" in tar_entries
-        assert "scandium-assai-agent-skills-0.1.0/skills/sample-skill/SKILL.md" in tar_entries
+        assert "assai-agent-skills-0.1.0/README.md" in tar_entries
+        assert "assai-agent-skills-0.1.0/skills/sample-skill/SKILL.md" in tar_entries
 
 
 def test_non_experimental_status_can_build_without_flag(repo):
@@ -59,7 +59,7 @@ def test_non_experimental_status_can_build_without_flag(repo):
     )
     artefacts = build_release(repo, version="1.2.3", output_dir=repo / "out")
     assert any(path.name == "sample-skill-0.1.0.zip" for path in artefacts)
-    assert any(path.name == "scandium-assai-agent-skills-1.2.3.tar.gz" for path in artefacts)
+    assert any(path.name == "assai-agent-skills-1.2.3.tar.gz" for path in artefacts)
 
 
 def test_bad_version_rejected(repo):

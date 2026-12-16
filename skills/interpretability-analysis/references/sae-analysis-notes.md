@@ -1,6 +1,6 @@
 # SAE Analysis Notes
 
-> **Source:** AssAI Agent Skills repository guide, section 3.4 and section 9.4; general sparse autoencoder practice
+> **Source:** ASSAI Agent Skills repository guide, section 3.4 and section 9.4; general sparse autoencoder practice
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

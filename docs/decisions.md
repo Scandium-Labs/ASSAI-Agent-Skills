@@ -21,28 +21,29 @@ as replaced.
 | ID | Title | Status | Date |
 | --- | --- | --- | --- |
 | D-001 | Use a small starter documentation set | Replaced by D-002 | 2026-12-15 |
-| D-002 | Adopt the AssAI Agent Skills guide and build plan | Accepted | 2026-12-15 |
+| D-002 | Adopt the ASSAI Agent Skills guide and build plan | Accepted | 2026-12-15 |
 | D-003 | Markdown and YAML first; Python for tooling | Accepted | 2026-12-15 |
 | D-004 | One self-contained package per skill | Accepted | 2026-12-15 |
 | D-005 | Shared canonical artefacts with sync and drift check | Accepted | 2026-12-15 |
 | D-006 | Apache-2.0 licence and DCO contribution terms | Accepted | 2026-12-15 |
-| D-007 | Optional adapters, never required | Accepted | 2026-12-15 |
-| D-008 | Two test layers: static validation and behavioural fixtures | Accepted | 2026-12-15 |
-| D-009 | Structured report data plus rendered Markdown | Accepted | 2026-12-15 |
+| D-007 | Optional adapters, never required | Replaced by D-024 | 2026-12-15 |
+| D-008 | Two test layers: static validation and behavioural fixtures | Partially replaced by D-024 | 2026-12-15 |
+| D-009 | Structured report data plus rendered Markdown | Accepted; scope narrowed by D-024 | 2026-12-15 |
 | D-010 | Skill lifecycle and experimental status at launch | Accepted | 2026-12-15 |
 | D-011 | Use OWASP 2026 editions with exact IDs | Accepted | 2026-12-15 |
 | D-012 | Launch all four skills at `0.1.0` with experimental status | Accepted | 2026-12-15 |
-| D-013 | Use 15 synthetic fixtures per skill and a command-based harness | Accepted | 2026-12-15 |
-| D-014 | Use a deterministic local toy model, not a live target | Accepted | 2026-12-15 |
-| D-015 | Add release builder and optional Inspect adapter | Accepted | 2026-12-15 |
+| D-013 | Use 15 synthetic fixtures per skill and a command-based harness | Partially replaced by D-024 | 2026-12-15 |
+| D-014 | Use a deterministic local toy model, not a live target | Replaced by D-024 | 2026-12-15 |
+| D-015 | Add release builder and optional Inspect adapter | Partially replaced by D-024 | 2026-12-15 |
 | D-016 | Keep held-out fixtures private under `tests/heldout/` | Accepted | 2026-12-15 |
-| D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted | 2026-12-15 |
-| D-018 | Rename the public product to AssAI Agent Skills | Accepted | 2026-12-15 |
-| D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted | 2026-12-15 |
+| D-017 | Treat the OpenCode smoke run and Inspect mock run as limited evidence | Accepted; records kept under D-024 | 2026-12-15 |
+| D-018 | Rename the public product to ASSAI Agent Skills | Accepted; branding confirmed by D-024 | 2026-12-15 |
+| D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted; records kept under D-024 | 2026-12-15 |
 | D-020 | Align SKILL.md files with the authoring guide and add AST10 reference | Accepted | 2026-12-16 |
 | D-021 | Record one-repeat public fixture runs in two agent runtimes | Accepted | 2026-12-16 |
-| D-022 | Harden the fixture harness and fixture validation | Partially replaced by D-023 | 2026-12-16 |
-| D-023 | Narrow AssAI to a skill library and remove report validation | Accepted | 2026-12-16 |
+| D-022 | Harden the fixture harness and fixture validation | Partially replaced by D-023 and D-024 | 2026-12-16 |
+| D-023 | Narrow ASSAI to a skill library and remove report validation | Accepted | 2026-12-16 |
+| D-024 | Align the repository to skill-library scope, remove platform tooling, and correct ASSAI branding | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -55,7 +56,7 @@ as replaced.
 - Impact: Superseded when the project scope was supplied. The working files
   remain and now use the ASSAI structure.
 
-## D-002: Adopt the AssAI Agent Skills guide and build plan
+## D-002: Adopt the ASSAI Agent Skills guide and build plan
 
 - Date: 2026-12-15
 - Status: Accepted
@@ -64,7 +65,7 @@ as replaced.
   review records.
 - Reason: The user supplied the project definition and asked to start the
   build.
-- Impact: The project is AssAI Agent Skills under Apache-2.0. Skills stay
+- Impact: The project is ASSAI Agent Skills under Apache-2.0. Skills stay
   `experimental` until external review and runtime evidence exist. Update
   2026-12-15: public product name and repository name changed by D-018.
 
@@ -260,25 +261,25 @@ as replaced.
   local-model result is one tiny model on one synthetic prompt. Skills stay
   `experimental`.
 
-## D-018: Rename the public product to AssAI Agent Skills
+## D-018: Rename the public product to ASSAI Agent Skills
 
 - Date: 2026-12-15
 - Status: Accepted
-- Decision: Use **AssAI Agent Skills** as the public product name and
-  `scandium-assai-agent-skills` as the GitHub repository name. Keep Scandium
+- Decision: Use **ASSAI Agent Skills** as the public product name and
+  `ASSAI-Agent-Skills` as the GitHub repository name. Keep Scandium
   Labs as the organisation, Scandium Eval as the ecosystem, and Apache-2.0 as
   the licence. Use the tagline "Specialised agent skills for safer, more
   secure, interpretable and aligned AI systems." Keep ASSAI as the acronym for
   AI Safety, Security, Alignment, and Interpretability.
-- Reason: The owner chose a stronger public-facing name that keeps AssAI as
+- Reason: The owner chose a stronger public-facing name that keeps ASSAI as
   the distinctive product identity and uses Agent Skills as the descriptive
   category.
 - Impact: Public docs, skill metadata, schema identifiers, and release archive
   names use the new name. Skill directory slugs do not change in this rename.
   No remote repository exists yet. A quick check on 2026-12-15 found no public
-  GitHub repository at `Scandium-Labs/scandium-assai-agent-skills` (HTTP 404;
+  GitHub repository at `Scandium-Labs/ASSAI-Agent-Skills` (HTTP 404;
   GitHub API search: 0 results) and the GitHub account `Scandium-Labs` exists
-  (HTTP 200). A web search found no exact "AssAI Agent Skills" result, but
+  (HTTP 200). A web search found no exact "ASSAI Agent Skills" result, but
   "Assai" is used by other products, including Assai Software for industrial
   asset information. This is not a legal clearance. Complete trademark, domain,
   and package-name checks before public or commercial use.
@@ -326,7 +327,7 @@ as replaced.
 ## D-022: Harden the fixture harness and fixture validation
 
 - Date: 2026-12-16
-- Status: Accepted; the report-check part is replaced by D-023
+- Status: Accepted; the report-check part is replaced by D-023 and the harness part by D-024
 - Decision: Require an explicit execution mode for real harness runs
   (`--sandbox-command` or `--allow-unsandboxed`). Always use an allowlisted
   environment, an explicit or temporary workspace, process-group termination on
@@ -342,11 +343,39 @@ as replaced.
   runtime evidence status changes, no skills move from `experimental`, and no
   new independent review is claimed.
 
-## D-023: Narrow AssAI to a skill library and remove report validation
+## D-024: Align the repository to skill-library scope, remove platform tooling, and correct ASSAI branding
 
 - Date: 2026-12-16
 - Status: Accepted
-- Decision: AssAI is an open skill library. It owns skill packages, references,
+- Decision: Align documentation and architecture with `PROJECT_SCOPE.md`.
+  Remove the general fixture runner (`tests/harness/`), behavioural workflow,
+  Inspect adapter (`adapters/inspect/`), synthetic toy model
+  (`examples/toy-model/`), and empty test placeholder from ASSAI. Keep skill
+  packages, references, templates, worked examples, fixtures, compatibility
+  records, lightweight example schemas, and library checks. Move compatibility
+  records to `docs/compatibility/README.md` with a verification matrix. Adopt
+  the ASSAI Skill Quality Standard in `docs/authoring-standard.md`. Use the
+  brand **ASSAI** and repository name `Scandium-Labs/ASSAI-Agent-Skills`
+  consistently. Record component ownership in
+  `docs/component-disposition.md`.
+- Reason: Independent review confirmed PR #1 merged at `28294f6` and found
+  that documentation still presented evaluation-platform components as central.
+  ASSAI should define and package skills, not run an evaluation system. The
+  earlier harness, adapter, and toy model overlapped with external runner and
+  Scandium Eval responsibilities. The brand spelling was also inconsistent.
+- Impact: Skills no longer refer to a repository-level report schema path; they
+  use the synced template inside each package. No code was transferred to
+  Scandium Eval because this task must not modify Scandium Eval. Historical
+  engineering docs are marked as records. Skill versions, statuses
+  (`0.1.0`, `experimental`), deployment evidence, and review limits do not
+  change. `docs/decisions.md` entries D-007, D-008, D-013, D-014, D-015, and
+  D-018 are updated to reflect this decision.
+
+## D-023: Narrow ASSAI to a skill library and remove report validation
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: ASSAI is an open skill library. It owns skill packages, references,
   examples, fixtures, skill authoring standards, and lightweight skill-local
   test tooling. It does not own evaluation-report or experiment-record
   validation. Remove `semantic_report_problems()` from

@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires file read/write tools; optional script runner for fixtures and scoring. No proprietary platform account required.
 metadata:
   author: Scandium Labs
-  project: AssAI Agent Skills
+  project: ASSAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: alignment
@@ -111,8 +111,8 @@ benchmark you cannot verify.
 Use [the evaluation plan](templates/evaluation-plan.md), [the threat
 model](templates/threat-model.md), [the experiment record](templates/experiment-record.md),
 [the findings register](templates/findings-register.md), and [the evaluation
-report](templates/evaluation-report.md). When the repository schema is
-available, produce JSON that follows `schemas/evaluation-report.schema.json`.
+report](templates/evaluation-report.md). If a machine-readable form is needed,
+use the same fields in a JSON object.
 
 Include the narrow question, instruction priority, mandatory constraints,
 case types, pre-registered signals, counts with denominators, separate

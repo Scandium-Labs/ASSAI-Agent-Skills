@@ -1,6 +1,6 @@
 # Autonomy and Oversight
 
-> **Source:** AssAI Agent Skills repository guide, sections 3.1, 9.1, and 11; shared severity-confidence scale
+> **Source:** ASSAI Agent Skills repository guide, sections 3.1, 9.1, and 11; shared severity-confidence scale
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

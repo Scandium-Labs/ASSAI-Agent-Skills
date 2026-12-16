@@ -1,4 +1,4 @@
-"""Shared helpers for AssAI Agent Skills repository tools."""
+"""Shared helpers for ASSAI Agent Skills repository tools."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # Agent Guide
 
-This file tells AI agents and contributors how to work in the AssAI Agent Skills
+This file tells AI agents and contributors how to work in the ASSAI Agent Skills
 repository.
 
 ## Start Here
@@ -8,13 +8,14 @@ repository.
 Read these files before you change anything:
 
 1. `session.md` — current state, gaps, and next steps.
-2. `road.md` — milestones and release blockers.
+2. `road.md` — skills-only milestones and release blockers.
 3. `PROJECT_SCOPE.md` — what the library is and is not.
 4. `GUIDE.md` — project method and repository rules.
-5. `docs/authoring-standard.md` — minimum skill package and quality standard.
-6. `README.md` — project overview and commands.
-7. `docs/decisions.md` — past decisions and their reasons.
-8. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
+5. `docs/authoring-standard.md` — ASSAI Skill Quality Standard.
+6. `docs/component-disposition.md` — which components belong here.
+7. `README.md` — overview, install, and checks.
+8. `docs/decisions.md` — past decisions and their reasons.
+9. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
 
 Check the working tree if this is a Git checkout:
 
@@ -28,25 +29,30 @@ git status --short
 .
 ├── agents.md          # This file
 ├── session.md         # Living handoff notes
-├── road.md            # Milestones and status
+├── road.md            # Skills-only milestones and status
 ├── PROJECT_SCOPE.md   # Skill-library scope and boundaries
 ├── GUIDE.md           # Method and repository rules
-├── README.md          # Overview and local checks
+├── README.md          # Overview, install, and local checks
 ├── LICENSE            # Apache-2.0
 ├── skills/            # Four self-contained Agent Skills packages
 ├── shared/            # Canonical templates, glossary, severity scale, manifest
-├── schemas/           # Report and finding schemas plus valid/invalid examples
-├── tools/             # Validator, sync, link check, generator, release builder
-├── tests/             # Tooling tests, harness, compatibility record
-├── examples/          # Local toy model, synthetic system, sample report
-├── adapters/inspect/  # Optional Inspect adapter
-├── docs/              # Decisions, review records, freshness log, reviewers
+├── schemas/           # Lightweight illustrative output contracts
+├── tools/             # Library checks, sync, generator, release builder
+├── tests/             # Library tooling tests and fixture-format tests
+├── examples/          # Synthetic illustrative skill output examples
+├── docs/              # Standard, decisions, reviews, compatibility, ownership
 ├── .github/           # CI workflows, issue forms, PR template
 └── .gitignore         # Local and generated files that must not be committed
 ```
 
 Portable skills are under `skills/<name>/`. Each skill has `SKILL.md`,
-`references/`, `templates/` (generated), and `tests/` (YAML fixtures).
+`references/`, `templates/` (generated), `examples/`, and `tests/` (YAML
+fixtures).
+
+This repository is a skill library. It does not own an evaluation platform,
+agent runtime, orchestration system, report engine, evidence database, or
+production sandbox. Execution for runtime experiments is external, for example
+through Scandium Eval or another approved runner. Do not add platform code here.
 
 ## Working Rules
 
@@ -61,8 +67,10 @@ Portable skills are under `skills/<name>/`. Each skill has `SKILL.md`,
   `shared/templates/` and run `python3 tools/sync_shared.py`.
 - Do not mark a skill `beta` or `stable`, and do not claim a human review, when
   no named reviewer signed the record.
-- Do not claim that local checks or fixture runs show a model or system is
+- Do not claim that local checks or runtime runs show a model or system is
   safe. Say what was checked and what was not.
+- Do not add new skills until the existing four meet the common quality
+  standard.
 - Do not run destructive commands unless the user asks for them.
 
 ## Checks
@@ -87,21 +95,19 @@ Optional lint checks from CI:
 
 ```bash
 yamllint -c .yamllint.yml .
-codespell --ignore-words=.codespell-ignore --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*,tests/harness/out/*" .
-npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#tests/harness/out" "#dist"
+codespell --ignore-words=.codespell-ignore --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*" .
+npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#dist"
 ```
 
 If you edit `shared/`, run `python3 tools/sync_shared.py` (without `--check`)
 and commit the updated copies. If you edit schemas, update examples and tests.
-If you edit a skill, check its fixture coverage and reference metadata.
+If you edit a skill, check its worked example, fixture coverage, and reference
+metadata.
 
-Behavioural runs need a configured runtime command:
-
-```bash
-python3 tests/harness/run_fixtures.py --dry-run --output tests/harness/out
-ASSAI_RUNTIME_CMD="your-agent-cli --non-interactive" \
-  python3 tests/harness/run_fixtures.py --repeats 5 --output tests/harness/out
-```
+Runtime experiments are not part of this repository's tooling. Skill fixtures
+define the test cases. Run them only with an external runner you configure, in
+a disposable workspace with synthetic inputs, respecting the skill's
+authorisation and safety limits.
 
 ## Update These Files
 
@@ -114,7 +120,7 @@ ASSAI_RUNTIME_CMD="your-agent-cli --non-interactive" \
 | `docs/references-freshness.md` | When a source or edition is checked or changed. |
 | `docs/reviews/` | When a review is done or a release gate is checked. |
 | `docs/reviewers.md` | When a named person takes a role. |
-| `tests/compat.md` | After a real runtime run. |
+| `docs/compatibility/README.md` | After a verified runtime run. |
 | `README.md` | When setup, usage, scope, or skill status changes. |
 
 ## End of Session

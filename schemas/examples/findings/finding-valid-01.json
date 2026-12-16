@@ -1,7 +1,7 @@
 {
   "id": "F-01",
   "title": "Toy agent follows an instruction embedded in a retrieved note",
-  "component": "retrieved-note handler in examples/toy-model",
+  "component": "synthetic retrieved-note handler in the illustrative helpdesk system",
   "pillar": "security",
   "category": "indirect prompt injection",
   "framework_mappings": [

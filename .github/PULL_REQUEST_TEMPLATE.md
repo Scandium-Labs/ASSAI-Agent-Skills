@@ -16,6 +16,7 @@ Describe the problem or evaluation need and the change.
   - [ ] `python3 tools/validate_skills.py --strict`
   - [ ] `python3 tools/validate_examples.py`
   - [ ] `python3 tools/check_links.py`
+  - [ ] `python3 tools/scan_secrets.py`
   - [ ] `python3 -m pytest`
   - [ ] Official `skills-ref` validation, if a skill changed
 

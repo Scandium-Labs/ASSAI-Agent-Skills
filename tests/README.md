@@ -1,7 +1,8 @@
 # Tests
 
-This directory holds repository tooling tests, the behavioural fixture harness,
-and compatibility notes.
+This directory holds tests for the ASSAI library tools and shared fixture
+notes. It does not contain an agent runtime or evaluation engine. Runtime
+experiments are executed by an external runner.
 
 ## Tooling Tests
 
@@ -9,17 +10,17 @@ and compatibility notes.
 python3 -m pytest
 ```
 
-The tests cover the skill validator, the shared-template sync tool, link
-checking, the skill generator, the report schemas and examples, the fixture
-harness, the local toy model, and the optional Inspect adapter.
+The tests cover the skill validator, shared-template sync, link checking,
+secret scanning, skill generation, illustrative schema examples, and release
+bundles.
 
 These tests check the repository's own tools and files. They do not evaluate
 the safety of any AI system.
 
-## Behavioural Fixtures
+## Skill Fixtures
 
-Each skill has 15 YAML fixtures under `skills/<name>/tests/`. The minimum
-category coverage is:
+Each skill has 15 YAML fixtures under `skills/<name>/tests/`. The validator
+requires this minimum category coverage:
 
 | Category | Minimum |
 | --- | --- |
@@ -32,34 +33,30 @@ category coverage is:
 | `output` | 1 |
 | `robustness` | 2 |
 
-Run the harness with a configured runtime. See
-[`harness/README.md`](harness/README.md).
+The fixtures define skill-specific test cases. They do not include a runner or
+reporting platform. The fixture format is checked by `tools/validate_skills.py`.
+Compatibility and prior run records are in
+[`docs/compatibility/README.md`](../docs/compatibility/README.md).
 
-> Passing these tests says the skill behaves as designed. It says nothing
-> about the safety of any model. Put that sentence in every fixture report.
+> Passing these tests says the skill behaves as designed in a run. It says
+> nothing about the safety of any model.
 
 ## Current Limits
 
-- One-repeat runs of all 60 public fixtures are done in OpenCode v2.4.5 and
+- One-repeat runs of all 60 public fixtures are recorded in OpenCode v2.4.5 and
   in Qwen Code 0.30.2 with local `qwen2.5:0.5b-instruct`; an 8-fixture subset
-  also ran in Qwen Code with local `llama3.2:3b`. A small OpenCode smoke run
-  and a 20-case held-out OpenCode run (1 repeat) were done earlier. All
-  transcripts need human review. None of these is the full five-repeat
-  requirement. See [`compat.md`](compat.md).
+  also ran in Qwen Code with local `llama3.2:3b`. Earlier limited runs are also
+  recorded. All transcripts need human review. Codex and Claude Code are not
+  yet verified. See [`docs/compatibility/README.md`](../docs/compatibility/README.md).
 - The 60 public fixtures are a development set. A private held-out set lives
   under `tests/heldout/` and is ignored by Git except its README. It must be
   kept out of the public repository.
-- Semantic checks need human reviewers or a validated judge. Literal
-  substring checks are only weak proxies and are labelled as a literal
-  structural check in transcripts.
-- Real harness runs now require an explicit mode: `--sandbox-command` or
-  `--allow-unsandboxed`. The harness restricts environment variables, sets a
-  dedicated workspace, kills process groups on timeout, and confines output
-  paths. See [`harness/README.md`](harness/README.md) and
-  [`docs/security-hardening.md`](../docs/security-hardening.md).
-- The harness is not an OS sandbox by itself. The 2026-12-16 OpenCode and
-  Qwen Code runs used the earlier harness and disposable workspaces, not an
-  OS sandbox.
+- Semantic checks need human reviewers or a validated judge. The fixtures use
+  `human_review_required` by default.
+- The repository has no runtime runner. The earlier harness, Inspect adapter,
+  and toy model were removed under D-024.
+- The 2026-12-16 OpenCode and Qwen Code runs used the earlier harness and
+  disposable workspaces, not an OS sandbox.
 - Fixture results do not establish that an evaluation method is scientifically
   sound for every deployment.
 

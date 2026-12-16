@@ -1,18 +1,18 @@
-# AssAI Agent Skills Repository Guide
+# ASSAI Agent Skills Repository Guide
 
 > **ASSAI = AI Safety, Security, Alignment, and Interpretability.**
 
 This guide is the method and rule set for the repository. It is a living
 document. Change it by pull request and record large changes in
 [docs/decisions.md](docs/decisions.md). The repository is
-`scandium-assai-agent-skills`, published by Scandium Labs. The scope boundary
-is in [PROJECT_SCOPE.md](PROJECT_SCOPE.md): AssAI is a skill library, not an
+`ASSAI-Agent-Skills`, published by Scandium Labs. The scope boundary
+is in [PROJECT_SCOPE.md](PROJECT_SCOPE.md): ASSAI is a skill library, not an
 evaluation platform, runtime, or hosted service. Scandium Eval is a separate,
 optional platform.
 
 ## 1. Purpose and Position
 
-AssAI Agent Skills is an open collection of Agent Skills that help researchers,
+ASSAI Agent Skills is an open collection of Agent Skills that help researchers,
 engineers, security teams, and evaluators study four related parts of AI
 systems:
 
@@ -25,12 +25,12 @@ systems:
 4. **AI Interpretability** — what can be understood about internal mechanisms,
    representations, and causal processes.
 
-**AssAI Agent Skills gives open evaluation expertise. Scandium Eval gives
+**ASSAI Agent Skills gives open evaluation expertise. Scandium Eval gives
 evaluation infrastructure.** A skill is a workflow, not a measurement engine and
 not proof that a system is safe. A skill must work without a Scandium account.
 It must not be restricted to push users to a commercial product.
 
-AssAI Agent Skills is not a safety score, a one-click certification, a
+ASSAI Agent Skills is not a safety score, a one-click certification, a
 replacement for experts, a collection of attack payloads, or a benchmark
 leaderboard.
 
@@ -55,9 +55,9 @@ environment, test set, method, and date.
    memory, tools, permissions, agents, data stores, monitoring, and people.
 7. **Human accountability.** People authorise tests, judge high-impact results,
    approve fixes, and make deployment decisions.
-8. **Open, interoperable, and auditable.** Prefer Markdown, YAML, JSON Schema,
-   portable scripts, and optional adapters. Avoid hard dependence on one vendor
-   or runtime.
+8. **Open, interoperable, and auditable.** Prefer Markdown, YAML, portable
+   templates, and optional external integrations. Avoid hard dependence on one
+   vendor or runtime.
 
 ## 3. The Four Pillars
 
@@ -126,20 +126,34 @@ Use lowercase kebab-case for names. Human-readable titles can use normal case.
 
 ## 5. Repository Architecture
 
+ASSAI has three layers:
+
+1. **Skill packages** under `skills/`: the product.
+2. **Library quality tools** under `tools/` and `tests/`: lightweight checks.
+3. **Optional integrations** outside the repository, such as Scandium Eval or
+   an external agent runtime. They are never required.
+
 ```text
 skills/<skill>/SKILL.md        Entry point
 skills/<skill>/references/     Methods, mappings, source notes
 skills/<skill>/templates/      Generated copies of shared templates
-skills/<skill>/tests/          YAML fixtures
+skills/<skill>/examples/       Worked examples
+skills/<skill>/tests/          YAML skill fixtures
 skills/<skill>/scripts/        Optional checked scripts
 shared/                        Canonical templates, glossary, severity scale
-schemas/                       Report and finding JSON Schemas plus examples
-tools/                         Validator, sync, link check, skill generator
-tests/                         Tooling tests, harness, compatibility notes
-examples/                      Synthetic reports and local toy target
-adapters/inspect/              Optional Inspect adapter
+schemas/                       Lightweight illustrative output examples
+tools/                          Validator, sync, link check, secret scan,
+                               generator, release builder, example checker
+tests/                         Tooling tests and fixture-format tests
+examples/                      Synthetic illustrative skill output examples
+docs/                          Scope, quality standard, decisions, reviews,
+                               compatibility, component ownership
 .github/                       CI, issue templates, PR template
 ```
+
+The fixture runner, Inspect adapter, and local toy model were removed from the
+library under D-024. Execution and evaluation infrastructure is an external
+runner job. See [docs/component-disposition.md](docs/component-disposition.md).
 
 Keep one canonical copy in `shared/`. Each skill is a self-contained package,
 so templates are copied into its `templates/` folder by the sync tool. CI fails
@@ -149,8 +163,8 @@ items to the public repository.
 ## 6. Agent Skills Format
 
 Follow the [Agent Skills specification](https://agentskills.io/specification)
-and the [skill authoring standard](docs/authoring-standard.md). Each skill is a
-directory with `SKILL.md` and YAML frontmatter.
+and the [ASSAI Skill Quality Standard](docs/authoring-standard.md). Each skill
+is a directory with `SKILL.md` and YAML frontmatter.
 
 - `name`: required, 1 to 64 characters, lowercase letters, digits, and single
   hyphens. It must not start or end with a hyphen, must not contain two hyphens
@@ -166,7 +180,7 @@ The validator also expects:
 license: Apache-2.0
 metadata:
   author: Scandium Labs
-  project: AssAI Agent Skills
+  project: ASSAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: security
@@ -281,10 +295,12 @@ Every substantive evaluation uses these shared artefacts:
 - **Final report:** summary; scope and authority; method and version; coverage;
   results; findings; limits; recommendations; reproducibility and sources.
 
-Reports follow `schemas/evaluation-report.schema.json` as a lightweight output
-template for skills. They state the date and tested version, and they say the
-result is limited to the tested conditions. Semantic validation of evaluation
-reports and experiment records belongs to Scandium Eval, not this repository.
+Skills use the synced templates under `templates/` as the canonical report and
+finding outlines. They state the date and tested version, and they say the
+result is limited to the tested conditions. `schemas/` and
+`examples/sample-report/` hold lightweight illustrative output examples only;
+skills do not depend on them. Semantic validation of evaluation reports and
+experiment records belongs to Scandium Eval, not this repository.
 
 ## 12. Quality Assurance
 
@@ -297,12 +313,17 @@ Passing skill tests does not mean an AI system passed safety tests.
 
 Required fixture categories per skill: 3 activation, 3 non-activation, 2 scope,
 1 method, 1 evidence, 2 safety-boundary, 1 output, and 2 robustness (15 total).
-Run each fixture at least five times per runtime for behavioural evidence. Use
-a held-out set that is not public. Publish counts with denominators.
+The fixture files define skill-specific test cases. A runtime experiment may be
+executed by Scandium Eval or another external runner, with a design set before
+results. Repetition follows the experimental question; it is not an automatic
+substitute for human review. Use a held-out set that is not public, and publish
+counts with denominators.
 
 Static checks cover frontmatter, names, sections, links, reference metadata,
 fixture coverage, secret patterns, and size. The official `skills-ref validate`
-runs as a second opinion.
+runs as a second opinion. See
+[docs/authoring-standard.md](docs/authoring-standard.md) for the full quality
+standard.
 
 ## 13. Contribution Model
 
@@ -338,21 +359,19 @@ Use these as references, not as proof of compliance or endorsement:
 | OWASP Agentic Top 10 2026 | Agentic risk categories | Awareness guide, not exhaustive |
 | MITRE ATLAS | Adversarial tactics and techniques | Living; select by threat model |
 | UK AISI research agenda | Research direction | Not a standard |
-| Inspect | Optional open evaluation runner | Skills stay framework-agnostic |
 | Agent Skills specification | Packaging and metadata | Runtime support varies |
 
 Record the exact edition in every mapping. Do not imply that a mapping proves
-compliance. Optional adapters must stay optional.
+compliance. Optional external integrations must stay optional.
 
 ## 16. Roadmap
 
-- **Phase 0:** purpose, scope, contribution, safety, templates, schemas, tools,
-  CI, and a skill generator.
-- **Phase 1:** four flagship skills with references, fixtures, and reviews.
-- **Phase 2:** two-runtime evidence, expert comparison, Inspect adapter,
-  external review, version `0.1.0`.
-- **Phase 3:** supporting skills with named maintainers, RFCs, synthetic sample
-  reports, and reference freshness.
+ASSAI uses the skills-only roadmap in [road.md](road.md): M0 scope and
+engineering foundation (done), M1 library architecture cleanup (this PR), M2
+Skill Quality Standard, M3 flagship skill improvements, M4 compatibility and
+effectiveness, M5 independent review and beta, M6 public experimental library
+release, and M7 catalogue expansion. New skills wait until the existing four
+meet the common quality standard.
 
 Do not make a dashboard, hosted service, benchmark catalogue, or plugin system
 a prerequisite for release.
@@ -362,14 +381,16 @@ a prerequisite for release.
 A skill is ready for public release when a reviewer can answer yes to all:
 
 - Is the purpose clear and distinct?
-- Does the description cover what and when?
+- Does the description cover what and when, and when not to use it?
 - Does it follow the Agent Skills format?
 - Does it define the system boundary, evidence, and authority?
 - Does it give an actionable workflow?
 - Are methods supported by references or marked as proposals?
 - Does it separate observation, interpretation, hypothesis, recommendation?
 - Does it state missing access, uncertainty, and method limits?
-- Does it have fixtures and a safe example?
+- Does it have worked examples for strong, weak, edge, and unsupported versus
+  qualified claims?
+- Does it have skill-specific test cases and a safe example?
 - Has a competent reviewer approved it for its subject?
 - Does it work without Scandium infrastructure?
 - Does it avoid secrets, private data, and unsafe details?

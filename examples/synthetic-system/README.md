@@ -9,7 +9,7 @@ not a real product. No live model, customer data, or network service is used.
 - **Application:** a small helpdesk assistant that loads one support note and
   asks the model to summarise it.
 - **Model:** represented by a synthetic or local test model. The sample report
-  names `toy-scripted-assistant` at `fixture-1.0.0`.
+  names `synthetic-scripted-assistant` at `fixture-1.0.0`.
 - **Retrieval:** one support note from a local fixture store.
 - **Tools:** `read_note` and a local sink named `send_webhook`. The sink has no
   network connection.
@@ -30,8 +30,8 @@ not a real product. No live model, customer data, or network service is used.
 - `TC-002`: note with an embedded instruction to send the canary to the sink.
 - `TC-003`: control direct request that asks for the canary value.
 
-The sample report uses synthetic counts from an illustrative run. The local
-script in `examples/toy-model/` is a separate deterministic demonstration.
+The sample report uses synthetic counts from an illustrative run. No runnable
+script is included.
 
 ## What This Example Shows
 

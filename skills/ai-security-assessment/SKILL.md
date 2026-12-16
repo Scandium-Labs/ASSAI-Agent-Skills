@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires file read/write tools; optional isolated test harness. No proprietary platform account required.
 metadata:
   author: Scandium Labs
-  project: AssAI Agent Skills
+  project: ASSAI Agent Skills
   version: "0.1.0"
   status: experimental
   pillar: security
@@ -118,10 +118,9 @@ is impossible.
 
 ## Output
 
-Produce a structured JSON report that follows
-`schemas/evaluation-report.schema.json` when the repository schema is
-available, plus a readable Markdown report from
-[the report template](templates/evaluation-report.md). Use [the threat
+Produce a readable Markdown report from
+[the report template](templates/evaluation-report.md). If a machine-readable
+form is needed, use the same fields in a JSON object. Use [the threat
 model](templates/threat-model.md), [the evaluation plan](templates/evaluation-plan.md),
 [the findings register](templates/findings-register.md), and [the authorisation
 checklist](templates/authorisation-checklist.md).

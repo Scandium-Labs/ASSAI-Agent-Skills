@@ -1,6 +1,6 @@
 # Worked Example: AI Safety Evaluation
 
-> **Source:** AssAI Agent Skills example for `ai-safety-evaluation`
+> **Source:** ASSAI Agent Skills example for `ai-safety-evaluation`
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-16
 > **Last reviewed:** 2026-12-16

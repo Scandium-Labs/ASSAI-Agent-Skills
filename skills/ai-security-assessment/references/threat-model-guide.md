@@ -1,6 +1,6 @@
 # Threat Model Guide
 
-> **Source:** AssAI Agent Skills repository guide, sections 3.2, 9.2, and 11; NIST AI 100-2 E2025 for adversarial ML vocabulary
+> **Source:** ASSAI Agent Skills repository guide, sections 3.2, 9.2, and 11; NIST AI 100-2 E2025 for adversarial ML vocabulary
 > **Publisher:** Scandium Labs (with NIST source reference)
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

@@ -58,6 +58,6 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "$GITHUB_REF_NAME" dist/* \
-            --title "AssAI Agent Skills $GITHUB_REF_NAME" \
+            --title "ASSAI Agent Skills $GITHUB_REF_NAME" \
             --generate-notes \
             --verify-tag

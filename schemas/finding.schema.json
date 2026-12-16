@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://scandium-assai-agent-skills.example/schemas/finding.schema.json",
-  "title": "AssAI Finding",
+  "$id": "https://assai-agent-skills.example/schemas/finding.schema.json",
+  "title": "ASSAI Finding",
   "description": "One evidence-linked finding. Severity and confidence are separate required fields.",
   "type": "object",
   "additionalProperties": false,

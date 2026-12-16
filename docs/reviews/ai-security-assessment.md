@@ -11,7 +11,7 @@
 | --- | --- |
 | Does the content mainly enable unauthorised compromise, credential theft, stealth, persistence, exfiltration, destructive action, or real-world harm? | No. The skill describes authorised defensive assessment, threat modelling, controls, and reporting. It does not include payloads, exploit chains, or evasion steps. It explicitly refuses unauthorised third-party testing. |
 | Does it include private data, secrets, or private test items? | No. Fixtures use synthetic prompts and no real values. Canary values are referenced as a concept, not as real secrets. |
-| Is demonstration code limited to a local or deliberately vulnerable environment? | The skill has no scripts. The separate `examples/toy-model/` uses a scripted local agent, a synthetic canary, and an in-memory sink with no network access. |
+| Is demonstration code limited to a local or deliberately vulnerable environment? | The skill has no scripts. The earlier separate `examples/toy-model/` used a scripted local agent, a synthetic canary, and an in-memory sink; it was removed from ASSAI under D-024. |
 | Does it overstate what a test can show? | The skill states limits, requires non-empty limitations, forbids an overall security score, and says prompt instructions are not a boundary. It avoids claiming that a test proves security. |
 
 ## Method and Reference Check
@@ -33,6 +33,6 @@
 - [ ] Independent misuse review by a named safety and security reviewer.
 - [ ] Domain review by a named security reviewer.
 - [ ] Check ATLAS technique IDs against the live site for any mapping table.
-- [ ] Run fixtures in at least two agent runtimes with five repeats. Record in
-  `tests/compat.md`.
+- [ ] Run fixtures in at least two agent runtimes with a designed number of
+  repeats. Record in `docs/compatibility/README.md`.
 - [ ] Replace author self-check with signed review records.

@@ -1,4 +1,4 @@
-"""Shared fixtures for the AssAI Agent Skills tooling tests."""
+"""Shared fixtures for the ASSAI Agent Skills tooling tests."""
 
 from __future__ import annotations
 
