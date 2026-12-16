@@ -91,3 +91,71 @@ def test_missing_manifest_is_an_error(repo):
     (repo / "shared" / "sync-manifest.json").unlink()
     with pytest.raises(ValueError, match="missing manifest"):
         create_skill(repo, "good-name", "security", today=TODAY)
+
+
+def test_generated_skill_has_incomplete_worked_example(repo):
+    skill_dir = create_skill(repo, "example-check", "safety", today=TODAY)
+    example = skill_dir / "examples" / "worked-example.md"
+    assert example.is_file()
+    text = example.read_text(encoding="utf-8")
+    assert "TODO" in text
+    assert "incomplete" in text.lower()
+    for heading in ("## Strong Example", "## Weak Example", "## Edge Case", "## Claim Quality"):
+        assert heading in text
+    # The skeleton must not fabricate a result or a source.
+    assert "Status:** draft" in text
+
+
+def test_generated_skill_links_worked_example(repo):
+    skill_dir = create_skill(repo, "example-link", "alignment", today=TODAY)
+    skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    assert "examples/worked-example.md" in skill_md
+
+
+def test_generated_skill_has_preview_gate_sections(repo):
+    skill_dir = create_skill(repo, "gate-check", "security", today=TODAY)
+    skill_md = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    assert "## Methodology" in skill_md
+    assert "## Failure Handling" in skill_md
+
+
+def test_preview_requires_methodology_and_failure_sections(repo):
+    """A skill cannot claim preview while the gated sections are absent."""
+    skill_dir = create_skill(repo, "preview-gate", "safety", today=TODAY)
+    skill_md_path = skill_dir / "SKILL.md"
+    text = skill_md_path.read_text(encoding="utf-8")
+    text = text.replace("status: experimental", "status: preview")
+    # Strip the two gated sections entirely.
+    for heading in ("## Methodology", "## Failure Handling"):
+        start = text.index(heading)
+        end = text.index("\n## ", start + 1)
+        text = text[:start] + text[end + 1 :]
+    skill_md_path.write_text(text, encoding="utf-8")
+    messages = [issue.message for issue in validate_skill(skill_dir, today=TODAY)]
+    assert any("requires section '## Methodology'" in m for m in messages)
+    assert any("requires section '## Failure Handling'" in m for m in messages)
+
+
+def test_experimental_does_not_require_preview_sections(repo):
+    """The gate must not retroactively fail the four experimental skills."""
+    skill_dir = create_skill(repo, "experimental-ok", "interpretability", today=TODAY)
+    skill_md_path = skill_dir / "SKILL.md"
+    text = skill_md_path.read_text(encoding="utf-8")
+    for heading in ("## Methodology", "## Failure Handling"):
+        start = text.index(heading)
+        end = text.index("\n## ", start + 1)
+        text = text[:start] + text[end + 1 :]
+    skill_md_path.write_text(text, encoding="utf-8")
+    issues = validate_skill(skill_dir, today=TODAY)
+    assert [i for i in issues if i.level == "error"] == []
+
+
+def test_preview_status_is_accepted(repo):
+    skill_dir = create_skill(repo, "preview-ok", "alignment", status="experimental", today=TODAY)
+    skill_md_path = skill_dir / "SKILL.md"
+    text = skill_md_path.read_text(encoding="utf-8").replace(
+        "status: experimental", "status: preview"
+    )
+    skill_md_path.write_text(text, encoding="utf-8")
+    issues = validate_skill(skill_dir, today=TODAY)
+    assert [i for i in issues if i.level == "error"] == []

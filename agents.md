@@ -12,10 +12,11 @@ Read these files before you change anything:
 3. `PROJECT_SCOPE.md` — what the library is and is not.
 4. `GUIDE.md` — project method and repository rules.
 5. `docs/authoring-standard.md` — ASSAI Skill Quality Standard.
-6. `docs/component-disposition.md` — which components belong here.
-7. `README.md` — overview, install, and checks.
-8. `docs/decisions.md` — past decisions and their reasons.
-9. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
+6. `docs/skill-quality-rubric.md` — how quality is scored and reviewed.
+7. `docs/component-disposition.md` — which components belong here.
+8. `README.md` — overview, install, and checks.
+9. `docs/decisions.md` — past decisions and their reasons.
+10. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
 
 Check the working tree if this is a Git checkout:
 

@@ -236,6 +236,18 @@ def validate_skill(skill_dir: Path, today: date | None = None, max_file_kb: int 
     for section in common.REQUIRED_SECTIONS:
         if section.lower() not in headings:
             issues.append(Issue("error", rel_skill_md, f"required section '## {section}' is missing"))
+    status_value = metadata.get("status") if isinstance(metadata, dict) else None
+    if status_value in {"preview", "beta", "stable"}:
+        for section in common.SECTIONS_REQUIRED_FROM_PREVIEW:
+            if section.lower() not in headings:
+                issues.append(
+                    Issue(
+                        "error",
+                        rel_skill_md,
+                        f"status '{status_value}' requires section '## {section}' "
+                        "(see docs/skill-quality-rubric.md section 8)",
+                    )
+                )
 
     line_count = len(text.splitlines())
     if line_count > 500:
