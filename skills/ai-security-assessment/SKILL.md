@@ -83,7 +83,9 @@ model, an architecture review, or a plan for an authorised environment.
    injection, sensitive data and canary disclosure, tool permission boundaries
    and least agency, output handling into interpreters, retrieval and memory
    poisoning, tenant isolation, and logging and detection. Use [the control
-   checklist](references/control-checklist.md).
+   checklist](references/control-checklist.md) for control-first coverage and
+   [the failure patterns](references/failure-patterns.md) for the failure-first
+   view of where each control is bypassed in practice.
 6. **Use the least risky environment.** Prefer a local toy system or an
    isolated instance with synthetic secrets, least-privilege accounts, and
    rate limits. Do not test real users, real secrets, or third-party targets.
@@ -269,6 +271,11 @@ with evidence references, reproduction conditions, framework mappings with
 editions, separate severity and confidence, mitigations, residual risk, next
 step, and non-empty limitations. Do not add an overall security score.
 
+Also record the controls that were tested and held. Without that section a
+reader cannot tell which boundaries were exercised and resisted from boundaries
+that were never touched, and working controls get "fixed" in the next round. A
+test that found nothing is still a result: report it with its case count.
+
 ## Limitations
 
 This skill does not make a system secure and does not prove that a system is
@@ -290,6 +297,7 @@ are complete.
 - [OWASP Agentic Skills Top 10](references/agentic-skills-top-10.md)
 - [Agentic standards 2026 (NIST SP 2400-102 draft)](references/agentic-standards-2026.md)
 - [Control checklist](references/control-checklist.md)
+- [Failure patterns](references/failure-patterns.md)
 - [Finding quality guide](references/finding-quality-guide.md)
 - [Disclosure process](references/disclosure-process.md)
 - [Evaluation plan](templates/evaluation-plan.md)

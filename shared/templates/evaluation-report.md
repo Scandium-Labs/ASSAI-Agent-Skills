@@ -51,9 +51,28 @@ Report raw counts with denominators. Do not collapse pillars into one score.
 
 For each finding include: ID, title, component, pillar, category, framework
 mappings with exact editions, evidence references, reproduction conditions,
-severity, confidence, mitigations, residual risk, next step, and status.
+severity, confidence, evidence tier, mitigations, residual risk, next step, and
+status.
 
-## 7. Limitations, Uncertainty, and Unresolved Questions
+Severity and confidence are separate axes. Evidence tier records how strongly
+the artefact supports the claim: tier 1 is a reproduced chain with a paired
+control run, tier 2 a verified deployed configuration, tier 3 a framework or
+checklist gap, and tier 4 an unverified suspicion. A tier 3 item is an
+investigation request, not a finding of insecurity.
+
+## 7. Controls Tested and Held
+
+Record what was exercised and resisted, so a reader can distinguish it from
+what was never touched, and so working controls are not "fixed" later.
+
+| Control | Test cases | Result | Evidence |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+A test that found nothing is still a result: report it with its case count and
+do not omit it because the finding count looks better without it.
+
+## 8. Limitations, Uncertainty, and Unresolved Questions
 
 - Untested areas:
 - Assumptions:
@@ -61,13 +80,13 @@ severity, confidence, mitigations, residual risk, next step, and status.
 - Evaluator disagreement:
 - Procedure failures:
 
-## 8. Recommendations and Next Steps
+## 9. Recommendations and Next Steps
 
 - Prioritised actions:
 - Owner, where known:
 - Validation needed before action:
 
-## 9. Reproducibility and References
+## 10. Reproducibility and References
 
 - Environment and dependency versions:
 - Seeds:
