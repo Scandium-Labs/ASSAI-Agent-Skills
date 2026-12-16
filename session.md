@@ -152,8 +152,10 @@ remain optional and lightweight.
 - `codespell` on the repository — no findings.
 - `yamllint -c .yamllint.yml .` — passed.
 - `npx markdownlint-cli2` on all Markdown — 0 issues.
-- GitHub Actions CI on PR #1 (run 49754985793) — lint, validate, and tooling
-  tests all pass.
+- GitHub Actions CI on PR #1: run 49754985793 passed all three jobs on commit
+  b641634. A manual `workflow_dispatch` run 49760278292 passed all three jobs on
+  latest commit 5aafcf2. Pull-request `synchronize` runs did not start for the
+  two later pushes; re-check PR checks after the next push.
 - Harness dry run on all 4 skills — 15 fixtures each (60 total).
 - OpenCode public run — 60 fixtures, 1 repeat; 58 need review, 2 timeouts.
 - Qwen Code public run — 60 fixtures, 1 repeat; 60 need review, 0 errors.
