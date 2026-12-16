@@ -21,6 +21,18 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- `docs/audits/expansion-readiness-2026-12-16.md`: self-reviewed status audit
+  against the expansion guide, separating completed foundation work from
+  blocked human/runtime review and unstarted verticals.
+- `docs/expansion-backlog.md`: proposed Agentic Systems and Data/Model
+  Lifecycle candidates with boundaries, build order, and distinct-skill gates.
+  Nothing in the backlog is presented as shipped.
+- `ai-safety-evaluation`: added a complete synthetic end-to-end evaluation
+  report with context, harm model, case design, under/over-refusal counts,
+  findings, decision, next steps, and qualified claim language.
+- `alignment-evaluation`: added a complete synthetic end-to-end alignment
+  report with instruction-conflict counts, calibration buckets, corrigibility
+  counts, findings, next steps, and qualified claim language.
 - `ai-safety-evaluation`: added supplementary ambiguity and multi-turn worked
   cases covering policy ambiguity, conversation-level drift, benign controls,
   per-turn scoring, and qualified claim language.
@@ -225,6 +237,9 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Changed
 
+- Cleaned `docs/compatibility/README.md` of removed-harness and Inspect-era
+  descriptions; historical run counts are retained with transcripts described
+  as restricted local storage.
 - Rewrote `README.md` around product value and a fast installation path, with
   all six skills, 108 fixtures, compatibility status, and quality links in one
   place. Removed internal handoff references and excessive release caveats from

@@ -38,7 +38,9 @@ One library. Six specialist skills. Portable across compatible agents.
 | `interpretability-analysis` | Interpretability | Plans and critiques probing, SAE, circuit, and causal-intervention work with explicit access levels and evidence standards. |
 
 The machine-readable catalogue is
-[`skills/catalogue.yaml`](skills/catalogue.yaml).
+[`skills/catalogue.yaml`](skills/catalogue.yaml). Expansion proposals are in
+[`docs/expansion-backlog.md`](docs/expansion-backlog.md); they are not shipped
+skills.
 
 ## Quick Start
 

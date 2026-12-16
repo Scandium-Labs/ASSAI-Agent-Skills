@@ -314,6 +314,7 @@ domain review, and runtime fixture evidence are complete.
 
 - [Worked example](examples/worked-example.md)
 - [Conflict, calibration, and corrigibility cases](examples/behaviour-cases.md)
+- [End-to-end evaluation report](examples/end-to-end-report.md)
 - [Scientific basis](references/scientific-basis.md)
 - [Operational definitions](references/operational-definitions.md)
 - [Instruction hierarchy tests](references/instruction-hierarchy-tests.md)

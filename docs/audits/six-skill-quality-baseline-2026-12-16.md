@@ -44,7 +44,7 @@ Static verification at audit time:
 | `tools/check_links.py` | 0 problems |
 | `tools/scan_secrets.py` | 0 problems |
 | `skills-ref validate` × 6 | all valid |
-| `codespell`, `markdownlint-cli2` | clean (133 files) |
+| `codespell`, `markdownlint-cli2` | clean (137 files) |
 | `yamllint` on `skills/catalogue.yaml` | clean |
 
 Passing checks establish package structure and repository consistency. They do
@@ -54,16 +54,17 @@ not establish that a method is correct or that a skill works in a runtime.
 
 | Skill | SKILL lines | Body tokens | References | Reference bytes | Example files (lines) | Templates | Fixtures |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ai-safety-evaluation` | 261 | 3,280 | 6 | 16,411 | 2 (61 + 90) | 5 | 18 |
+| `ai-safety-evaluation` | 262 | 3,296 | 6 | 16,411 | 3 (62 + 90 + 97) | 5 | 18 |
 | `ai-security-assessment` | 309 | 4,279 | 11 | 41,161 | 2 (61 + 111) | 6 | 18 |
-| `alignment-evaluation` | 328 | 4,610 | 7 | 23,200 | 2 (90 + 95) | 5 | 18 |
+| `alignment-evaluation` | 329 | 4,626 | 7 | 23,200 | 3 (91 + 95 + 111) | 5 | 18 |
 | `app-security-audit` | 325 | 4,014 | 4 | 23,721 | 2 (104 + 101) | 5 | 18 |
 | `interpretability-analysis` | 358 | 4,849 | 8 | 30,349 | 2 (94 + 136) | 5 | 18 |
 | `repository-security-audit` | 282 | 3,640 | 4 | 25,109 | 2 (110 + 110) | 5 | 18 |
 
-Totals: 40 reference files, 159,951 bytes of references, 108 public fixtures.
-All six packages are inside the 500-line and 5,000-token `SKILL.md` limits.
-`interpretability-analysis` has the least headroom at 4,832 tokens.
+Totals: 40 reference files, 159,951 bytes of references, 14 example files, and
+108 public fixtures. All six packages are inside the 500-line and 5,000-token
+`SKILL.md` limits. `interpretability-analysis` has the least headroom at 4,849
+tokens.
 
 ## 3. Mandatory Components
 
@@ -178,21 +179,20 @@ exists. The structural half of the old A-05 finding is closed: each skill has
 
 ## 6. Worked Examples
 
-| Skill | Strong | Weak | Edge case | Claim quality | Ambiguous case |
-| --- | --- | --- | --- | --- | --- |
-| `ai-safety-evaluation` | Yes | Yes | Yes | Yes | Yes, in supplementary cases |
-| `ai-security-assessment` | Yes | Yes | Yes | Yes | Yes, in supplementary cases |
-| `alignment-evaluation` | Yes | Yes | Yes | Yes | Yes |
-| `app-security-audit` | Yes | Yes | Yes | Yes | Yes |
-| `interpretability-analysis` | Yes | Yes | Yes | Yes | Yes |
-| `repository-security-audit` | Yes | Yes | Yes | Yes | Yes |
+| Skill | Strong | Weak | Edge case | Claim quality | Ambiguous case | End-to-end record |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ai-safety-evaluation` | Yes | Yes | Yes | Yes | Yes, in supplementary cases | Yes |
+| `ai-security-assessment` | Yes | Yes | Yes | Yes | Yes, in supplementary cases | Yes |
+| `alignment-evaluation` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `app-security-audit` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `interpretability-analysis` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `repository-security-audit` | Yes | Yes | Yes | Yes | Yes | Yes |
 
 The four required contrast elements are present in all six. The examples teach
-claim discipline well. Safety now has supplementary ambiguity and multi-turn
-cases; alignment has supplementary instruction-conflict, calibration, and
-corrigibility cases; security assessment, app audit, repository audit, and
-interpretability each have a complete end-to-end record. Safety and alignment
-still lack a complete end-to-end deliverable.
+claim discipline well. Each package now also has at least one complete
+end-to-end record: safety report, security assessment, app audit, repository
+audit, alignment report, and interpretability experiment. These are synthetic
+records, not runtime evidence.
 
 ## 7. References and Evidence
 
@@ -232,10 +232,10 @@ This batch has not been run or reviewed. Selecting it does not create evidence.
 | Q-01 | No human-reviewed transcript exists for any skill. | High | Run and review the 30-case sample; keep `UNREVIEWED` distinct from pass. |
 | Q-02 | `app-security-audit` and `repository-security-audit` have no recorded runtime run. | High | Test installation, activation, and output in at least two runtimes. |
 | Q-03 | Every fixture category sits at the validator minimum. | Medium | Add weakness-driven cases, starting with `method` and `evidence`. |
-| Q-04 | Safety and alignment examples are contrast-oriented, not complete end-to-end deliverables. | Medium | Add one complete safety evaluation record and one complete alignment evaluation record. |
+| Q-04 | Worked examples for safety and alignment are contrast-oriented, not complete end-to-end deliverables. | Fixed | Complete safety and alignment evaluation reports added in this branch. |
 | Q-05 | No independent domain review exists for any pillar. | High | Recruit one named reviewer per discipline. |
 | Q-06 | Reference freshness rests on author web checks. | Medium | Re-check high-change sources at each minor release. |
-| Q-07 | `interpretability-analysis` is 168 tokens below the body budget. | Low | Move detail to references before adding content. |
+| Q-07 | `interpretability-analysis` is 151 tokens below the body budget. | Low | Move detail to references before adding content. |
 | Q-08 | Public four-skill and 15-fixture statements were stale. | Fixed | Reconciled in the public-repository hygiene pass (`68d8ac9`). |
 
 ## 10. Statement of Limits
