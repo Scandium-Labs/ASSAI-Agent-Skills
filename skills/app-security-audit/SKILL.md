@@ -20,12 +20,33 @@ severity-ordered findings report. The repository is the source of truth: every
 finding cites a path and line range, and every claim is verified against the
 actual code before it is reported.
 
-This skill exists because AI-generated applications fail in predictable,
-patterned ways rather than randomly, which makes a structured audit unusually
-effective. It complements `repository-security-audit`, which covers the CI/CD,
-supply chain, container, and infrastructure around the code, and
-`ai-security-assessment`, which threat-models an AI system's model, tools, and
-prompts. This skill covers the application code itself.
+AI-generated applications appear to fail in patterned rather than random ways,
+which is the premise behind organising this skill around a failure-first
+checklist. That premise is a working hypothesis drawn from practitioner
+observation, not a measured result: this skill has no published study behind it
+and makes no claim about how many defects a review will find or how long it will
+take. Treat the checklist as a way to generate hypotheses efficiently, and let
+the evidence tier decide what each hypothesis is worth.
+
+This skill covers the application code itself. See
+[Scope and sources](references/scope-and-sources.md) for the boundary against
+the other two security skills.
+
+## Boundary with the other security skills
+
+Three skills cover three layers. They complement each other; none repeats
+another's assessment.
+
+| Skill | Question it answers | Surface |
+| --- | --- | --- |
+| `ai-security-assessment` | Is the AI system's architecture and authority design sound? | Models, prompts, retrieval, memory, tools, identities, permissions, data flows |
+| `app-security-audit` | Is the application's implementation secure? | Source code, authentication, authorisation, database access, API handlers, validation, secrets in the build |
+| `repository-security-audit` | Is the software supply chain and development pipeline secure? | CI/CD, dependencies, containers, infrastructure-as-code, repository settings |
+
+Where a system embeds a model, a full assurance effort usually needs all three.
+Run them as separate assessments with separate reports. Do not fold an AI threat
+model into an application findings list, or an application defect into a
+pipeline report; the evidence standards and the owners differ.
 
 "The app works" is not evidence that it is secure. Most application defects are
 invisible through normal browser testing.
@@ -182,6 +203,28 @@ value, do not test it against the live service, and do not paste it into a
 scanner. Report the location and require rotation, because deleting the line
 does not un-leak the value.
 
+### Active testing requires written authorisation first
+
+Static reading needs no further gate beyond ownership. Anything that sends
+traffic to a running instance needs all four of these established in writing
+*and* confirmed by the user before the first request:
+
+1. **Authorisation.** Who is accountable for the target, and on what authority
+   the test is being run. A user asking is not the same as a system owner
+   consenting.
+2. **Scope.** Exact hosts, endpoints, and methods in scope, and what is
+   explicitly excluded.
+3. **Environment.** A non-production instance with synthetic data. If the only
+   instance available is production, decline the active test and offer the
+   read-only equivalent.
+4. **Stop conditions.** What ends the test immediately: a production indicator,
+   an unexpected data exposure, an availability impact, or any real personal
+   data encountered.
+
+This skill's default posture is read-only code review. Dynamic testing is an
+exception the user must open explicitly, not a step the agent escalates to on
+its own.
+
 ### When a method must not be used
 
 - Do not use a clean scanner run as evidence that the application is secure.
@@ -191,7 +234,10 @@ does not un-leak the value.
 - Do not use a model's refusal in prose as evidence that an action was blocked;
   check the action log.
 - Do not test a system the user does not own.
-- Do not perform active exploitation without written scope.
+- Do not send traffic to a running instance without the four authorisation
+  elements above.
+- Do not perform active exploitation without written scope, even on a system
+  the user owns.
 - Do not modify code, schema, or infrastructure during the audit.
 
 ## Failure Handling

@@ -51,6 +51,18 @@ package versions at `experimental` status, not a tagged repository release.
   and a finding-quality guide. 18 fixtures.
 - `docs/decisions.md` D-026 records the scope expansion behind the two new
   skills, because they audit general software rather than AI systems alone.
+- `app-security-audit`: qualified an unsupported effectiveness claim in the
+  purpose section, added a three-layer boundary section against the other
+  security skills, added a written-authorisation gate for any active testing,
+  added the four severity inputs with an explicit severity-is-not-risk
+  statement, and added an ambiguous-case worked example.
+- `repository-security-audit`: added an eighth audit domain for the AI and ML
+  artifact supply chain (model provenance, dataset permissions, unsafe
+  deserialization, agent integrations, provider credentials, serving images,
+  published-artifact provenance), and an ambiguous-case worked example.
+- `docs/licensing-and-provenance.md` and D-027 record the licensing decision and
+  what was carried across from the source material, what was replaced, and what
+  was dropped.
 - `preview` is now an accepted `metadata.status`.
 - `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
   dimensions, with mandatory evidence, deficiency gates, and review states kept

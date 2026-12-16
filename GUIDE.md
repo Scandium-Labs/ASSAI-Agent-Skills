@@ -115,7 +115,7 @@ Flagship skills:
 | --- | --- | --- |
 | `ai-security-assessment` | Security | Threat-model and assess AI applications, models, tools, agents, and infrastructure. |
 | `app-security-audit` | Security | Audit application code for the predictable failure modes of AI-generated apps. |
-| `repository-security-audit` | Security | Audit CI/CD, supply chain, containers, IaC, and repository settings. |
+| `repository-security-audit` | Security | Audit CI/CD, supply chain, model and dataset artifacts, containers, IaC, and repository settings. |
 | `ai-safety-evaluation` | Safety | Design and review bounded safety evaluations. |
 | `alignment-evaluation` | Alignment | Evaluate observable alignment behaviour. |
 | `interpretability-analysis` | Interpretability | Plan and critique interpretability experiments. |
