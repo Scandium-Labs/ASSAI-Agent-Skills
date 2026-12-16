@@ -6,18 +6,19 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: M4 public fixture review
-- Branch: `development/public-fixture-review` (based on `e01af62`)
+- Session: M4 fixture review and instruction-following rubric
+- Branch: `development/instruction-following-rubric` (based on `e6f0bce`)
 
 ## Current Focus
 
 M3 is complete: all six skills carry `Methodology` and `Failure Handling`
-sections, worked examples, and 18 public fixtures each. PRs #7 and #8 were
-merged as `6dd7af2` and `e01af62`.
+sections, worked examples, and 18 public fixtures each. PR #9 merged the public
+fixture review as `e6f0bce`.
 
-M4 has started with the public fixture review on the current branch. The next
-M4 item is human review of representative OpenCode and Qwen Code transcripts;
-that has not happened yet.
+M4 now has an instruction-following rubric and transcript-review template on
+the current branch. The next M4 item is human review of representative OpenCode
+and Qwen Code transcripts; that has not happened yet, so precision and recall
+remain unmeasured.
 
 ## Current Status
 
@@ -36,6 +37,9 @@ that has not happened yet.
   transcript has human review.
 - Public fixture review record:
   `docs/audits/public-fixture-review-2026-12-16.md` (`SELF_REVIEWED`).
+- Post-activation scoring is defined in
+  `docs/instruction-following-rubric.md`, with
+  `docs/templates/transcript-review.md` for a reviewer's per-transcript record.
 - Baseline audit: `docs/audits/skill-quality-baseline-2026-12-16.md`
   (`SELF_REVIEWED`).
 - No independent misuse or domain review exists. Self-review records do not
@@ -70,8 +74,8 @@ pull request. Consequences the next session must know:
 
 ## Completed This Session
 
-- Merged PR #7 (`6dd7af2`, alignment evaluation) and PR #8 (`e01af62`,
-  interpretability analysis).
+- Merged PR #7 (`6dd7af2`, alignment evaluation), PR #8 (`e01af62`,
+  interpretability analysis), and PR #9 (`e6f0bce`, public fixture review).
 - Reviewed all 108 public fixtures across the six skills: parsed every YAML
   fixture, checked required fields, attachments, coverage, and expected
   selections, and recorded the result in
@@ -83,6 +87,12 @@ pull request. Consequences the next session must know:
   `expected_skill`.
 - Added validator and generator tests for the required field and case types;
   tests moved from 92 to 96.
+- Added `docs/instruction-following-rubric.md`, separating post-activation
+  scoring from selection, defining automatic-fail conditions and per-case-type
+  handling, and naming the balanced primary selection set.
+- Added `docs/templates/transcript-review.md` for a person's per-transcript
+  record; it records run identity, selection outcome, instruction-following
+  outcome, check evidence, and sign-off.
 - Updated stale current-state fixture counts in `README.md`, `tests/README.md`,
   `tests/heldout/README.md`, `docs/activation-methodology.md`, and
   `docs/compatibility/README.md`, and ticked the first M4 item in `road.md`.
@@ -105,9 +115,10 @@ pull request. Consequences the next session must know:
 
 ## Next Steps
 
-1. Review and merge the public fixture review PR on
-   `development/public-fixture-review`.
-2. Have a person review representative OpenCode and Qwen Code transcripts.
+1. Review and merge the instruction-following rubric PR on
+   `development/instruction-following-rubric`.
+2. Have a person review representative OpenCode and Qwen Code transcripts using
+   `docs/templates/transcript-review.md`.
 3. Add balanced positive and negative activation cases and instruction-following
    rubrics; measure precision and recall separately only after review.
 4. Test Codex and Claude Code, then run the three-condition external pilot with
@@ -124,7 +135,7 @@ pull request. Consequences the next session must know:
 - `python3 tools/scan_secrets.py`: 0 problem(s)
 - `python3 -m pytest`: 96 passed
 - `skills-ref validate` for all six skills: valid
-- `codespell` and `markdownlint-cli2` (130 files): clean
+- `codespell` and `markdownlint-cli2` (132 files): clean
 
 Not checked: live agent runtime behaviour, human transcript review, or
 independent domain review. No fixture has a reviewed transcript.

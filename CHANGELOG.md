@@ -99,6 +99,12 @@ package versions at `experimental` status, not a tagged repository release.
 - `docs/templates/skill-review.md`: reusable per-skill review record.
 - `docs/activation-methodology.md`: activation and non-activation case types,
   the confusion matrix, precision and recall, and undefined-denominator rules.
+- `docs/instruction-following-rubric.md`: post-activation scoring kept separate
+  from selection, with pass/partial/fail rules, automatic-fail evidence
+  conditions, per-case-type handling, and the balanced primary selection set.
+- `docs/templates/transcript-review.md`: per-transcript review record covering
+  run identity, selection outcome, instruction-following outcome, check
+  evidence, and sign-off.
 - `docs/audits/skill-quality-baseline-2026-12-16.md`: author self-audit of all
   four skills against the ten mandatory components and five dimensions.
 - Full project guide in `GUIDE.md`, with four-pillar scope, lifecycle,
