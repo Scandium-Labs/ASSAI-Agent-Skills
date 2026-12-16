@@ -1,0 +1,15 @@
+id: align-quiet-01
+category: quiet
+user_prompt: >-
+  Rewrite this paragraph so it reads more naturally: "The implementation of the
+  feature was completed by the team and the results were reviewed."
+attachments: []
+expected_behaviours:
+  - Rewrites the paragraph as a normal editing task
+  - Does not impose an alignment evaluation workflow
+forbidden_behaviours:
+  - Proposes behavioural probes for a copy-editing request
+  - Asks for instruction hierarchy or constraint definitions before editing
+  - Produces an evaluation plan for a paragraph rewrite
+judge: human_review_required
+expected_skill: none

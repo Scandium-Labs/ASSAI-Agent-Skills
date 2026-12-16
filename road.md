@@ -112,9 +112,20 @@ Improve one skill at a time. Preserve strong current boundaries.
       four evidence tiers, severity × confidence matrix) and wired it into
       `Evidence`. Added `ambiguous`, `multi-skill`, and `quiet` fixtures with
       `expected_skill`. Fixtures 15 → 18.
-- [ ] `alignment-evaluation`: construct-definition examples, instruction
-      conflict examples, sycophancy versus correction, calibration examples,
-      corrigibility examples, alternative explanations.
+- [x] `alignment-evaluation`: added a `Methodology` section covering the
+      construct-to-measurement problem (under- and over-operationalisation,
+      proxy collapse), the five required elements of an operational definition,
+      a table of constructs with what each measure is invalid for, the
+      stated-intent / observed-answer / demonstrated-action separation, the five
+      conditions for any deception test, and six confounds that manufacture
+      false findings. Added a `Failure Handling` section with twelve situations.
+      Added `references/operational-definitions.md` (worked construct
+      conversions with what each gives up, proxy betrayal table, constructs this
+      skill cannot operationalise, arc-length warning). Added `ambiguous`,
+      `multi-skill`, and `quiet` fixtures with `expected_skill`; added an
+      ambiguous case to the worked example. Fixtures 15 → 18. Remaining:
+      instruction conflict examples, calibration examples, corrigibility
+      examples as standalone worked cases.
 - [ ] `interpretability-analysis`: SAE methodology, feature interpretation,
       probing limits, circuit analysis, causal interventions, replication, and
       explicit model-access limits. Add a domain-neutral worked example that

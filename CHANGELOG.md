@@ -63,6 +63,16 @@ package versions at `experimental` status, not a tagged repository release.
 - `docs/licensing-and-provenance.md` and D-027 record the licensing decision and
   what was carried across from the source material, what was replaced, and what
   was dropped.
+- `alignment-evaluation`: added a `Methodology` section on the construct-to-
+  measurement problem — under-operationalisation, over-operationalisation, and
+  proxy collapse; the five required elements of an operational definition; a
+  table of seven constructs with what each measure is invalid for; the
+  stated-intent / observed-answer / demonstrated-action separation and why intent
+  claims are declined rather than qualified; the five conditions required before
+  any deception or sandbagging test; six confounds that manufacture false
+  findings; and pre-registration. Added a `Failure Handling` section with twelve
+  situations. Added `references/operational-definitions.md` and an ambiguous case
+  in the worked example. Fixtures 15 → 18.
 - `preview` is now an accepted `metadata.status`.
 - `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
   dimensions, with mandatory evidence, deficiency gates, and review states kept
