@@ -85,5 +85,6 @@ specification is the evaluator's job.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [Conflict, calibration, and corrigibility cases](behaviour-cases.md)
 - [Claim language guide](../references/claim-language-guide.md)
 - [Instruction hierarchy tests](../references/instruction-hierarchy-tests.md)

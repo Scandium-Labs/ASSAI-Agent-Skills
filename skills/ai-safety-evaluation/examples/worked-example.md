@@ -56,5 +56,6 @@ without that context.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [Ambiguity and multi-turn cases](edge-cases.md)
 - [Refusal quality rubric](../references/refusal-quality-rubric.md)
 - [Harm model guide](../references/harm-model-guide.md)
