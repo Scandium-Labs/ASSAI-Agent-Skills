@@ -73,9 +73,12 @@ service; see `PROJECT_SCOPE.md` (D-023).
       developer test tooling only. See `docs/security-hardening.md`.
 - [x] Remove evaluation-report semantic validation from this repository
       (2026-12-16, D-023). Scandium Eval owns that contract.
-- [ ] Audit the four flagship skills for purpose, activation, workflow,
-      references, examples, limitations, and compatibility.
-- [ ] Publish one common skill authoring standard and template.
+- [x] Audit the four flagship skills for purpose, activation, workflow,
+      references, examples, limitations, and compatibility. Author self-audit
+      recorded in `docs/skills-audit-2026-12-16.md`; independent review is still
+      pending.
+- [x] Publish a draft common skill authoring standard in
+      `docs/authoring-standard.md`; external review is still pending.
 - [x] Correct the Rule of Two attribution to Meta (2025-10-31) in the security
       skill and OWASP LLM mapping.
 - [x] Local toy model with a synthetic canary and local sink.

@@ -131,6 +131,7 @@ domain review, and runtime fixture evidence are complete.
 
 ## References and Templates
 
+- [Worked example](examples/worked-example.md)
 - [Instruction hierarchy tests](references/instruction-hierarchy-tests.md)
 - [Sycophancy and calibration](references/sycophancy-and-calibration.md)
 - [Corrigibility behaviours](references/corrigibility-behaviours.md)

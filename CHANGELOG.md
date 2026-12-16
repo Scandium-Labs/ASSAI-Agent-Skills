@@ -72,6 +72,10 @@ package versions at `experimental` status, not a tagged repository release.
   output paths with symlink checks, and atomic transcript writes.
 - `PROJECT_SCOPE.md` with the skill-library mission, in-scope and out-of-scope
   work, and the boundary with Scandium Eval (D-023).
+- Worked examples in each of the four skills, with strong, weak, edge-case,
+  unsupported-claim, and qualified-claim examples.
+- `docs/authoring-standard.md` (draft) and
+  `docs/skills-audit-2026-12-16.md` (author self-audit).
 - `docs/security-hardening.md` with enforced controls, residual limits, and an
   illustrative `bwrap` wrapper. This covers developer test tooling only.
 - Regression tests for harness isolation, path traversal, symlink refusal,

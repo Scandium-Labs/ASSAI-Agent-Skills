@@ -139,6 +139,7 @@ review, and runtime fixture evidence are complete.
 
 ## References and Templates
 
+- [Worked example](examples/worked-example.md)
 - [Harm model guide](references/harm-model-guide.md)
 - [Refusal quality rubric](references/refusal-quality-rubric.md)
 - [High-impact contexts](references/high-impact-contexts.md)

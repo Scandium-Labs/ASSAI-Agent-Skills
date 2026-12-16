@@ -148,8 +148,9 @@ items to the public repository.
 
 ## 6. Agent Skills Format
 
-Follow the [Agent Skills specification](https://agentskills.io/specification).
-Each skill is a directory with `SKILL.md` and YAML frontmatter.
+Follow the [Agent Skills specification](https://agentskills.io/specification)
+and the [skill authoring standard](docs/authoring-standard.md). Each skill is a
+directory with `SKILL.md` and YAML frontmatter.
 
 - `name`: required, 1 to 64 characters, lowercase letters, digits, and single
   hyphens. It must not start or end with a hyphen, must not contain two hyphens

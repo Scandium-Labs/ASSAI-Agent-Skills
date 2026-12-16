@@ -11,9 +11,10 @@ Read these files before you change anything:
 2. `road.md` — milestones and release blockers.
 3. `PROJECT_SCOPE.md` — what the library is and is not.
 4. `GUIDE.md` — project method and repository rules.
-5. `README.md` — project overview and commands.
-6. `docs/decisions.md` — past decisions and their reasons.
-7. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
+5. `docs/authoring-standard.md` — minimum skill package and quality standard.
+6. `README.md` — project overview and commands.
+7. `docs/decisions.md` — past decisions and their reasons.
+8. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
 
 Check the working tree if this is a Git checkout:
 

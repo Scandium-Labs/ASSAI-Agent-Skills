@@ -30,7 +30,9 @@ flagship skills, before adding skills.
   `ai-security-assessment`, `ai-safety-evaluation`, `alignment-evaluation`,
   and `interpretability-analysis`.
 - Each skill has a workflow, references with source metadata, synced templates,
-  and 15 YAML fixtures (60 total).
+  a worked example, and 15 YAML fixtures (60 total).
+- `docs/authoring-standard.md` (draft) and
+  `docs/skills-audit-2026-12-16.md` (author self-audit) are added.
 - Local checks pass on 2026-12-16: sync, validator, schema examples, links,
   secret scan, pytest, codespell, yamllint, and markdownlint-cli2.
 - A private held-out set has 20 fixtures, 5 per skill, under `tests/heldout/`.
@@ -80,6 +82,12 @@ flagship skills, before adding skills.
   report semantic validation, the two added report schema fields, and the
   semantic-invalid examples because Scandium Eval owns that contract. Kept the
   harness as developer test tooling only.
+- Skill quality pass (2026-12-16): audited the four flagship skills against the
+  new authoring standard. Added synthetic worked examples (strong, weak, edge
+  case, unsupported and qualified claims) to each skill and linked them from
+  `SKILL.md`. Added `docs/authoring-standard.md` and
+  `docs/skills-audit-2026-12-16.md`. This is an author self-audit, not
+  independent review.
 - Fixed PR #1 CI: added `cache-dependency-path: requirements-dev.txt` to all
   pip cache steps, fixed two markdownlint issues, and confirmed all three
   GitHub Actions jobs pass.
@@ -115,11 +123,10 @@ flagship skills, before adding skills.
 ## Next Steps
 
 1. Review and merge PR #1 after the checks pass. Do not merge without review.
-2. Audit the four flagship skills for purpose, activation, inputs, workflow,
-   references, examples, limitations, and compatibility. Record findings and
-   improve the skills. Do not add new skills yet.
-3. Publish one common skill authoring standard and template for current and
-   future skills.
+2. Use the draft `docs/authoring-standard.md` for all skill edits. Get review
+   of the drafted standard and examples before treating them as settled.
+3. Complete independent domain review for each of the four skills. Do not add
+   new skills yet.
 4. Have a person review the OpenCode and Qwen Code public transcripts, the 5
    smoke transcripts, and the 20 held-out transcripts. Record decisions in
    `docs/reviews/` or a review log. Do not mark them passes yet.
@@ -148,7 +155,7 @@ remain optional and lightweight.
 - `python3 tools/validate_examples.py` — 0 problems.
 - `python3 tools/check_links.py` — 0 problems.
 - `python3 tools/scan_secrets.py` — 0 problems.
-- `python3 -m pytest -o addopts="" -q` — 118 passed (7.33s).
+- `python3 -m pytest -o addopts="" -q` — 118 passed (7.76s).
 - `codespell` on the repository — no findings.
 - `yamllint -c .yamllint.yml .` — passed.
 - `npx markdownlint-cli2` on all Markdown — 0 issues.
