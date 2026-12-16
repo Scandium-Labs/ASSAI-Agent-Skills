@@ -23,7 +23,7 @@ New skills wait until the four existing skills meet the common quality standard.
 | M0 | Scope and engineering foundation | DONE | 2026-12-16 | Project boundaries, core validation tooling, four experimental skills, and merged PR #1 (`28294f6`). |
 | M1 | Library architecture cleanup | DONE | 2026-12-16 | Scope-alignment work merged as `e714b9c`. Removed the fixture runner, behavioural workflow, Inspect adapter, toy model, and placeholder; recorded component ownership and the compatibility matrix. The original PR #2 record was destroyed when the repository was recreated to purge an unwanted co-author trailer. No independent reviewer is recorded. |
 | M2 | Skill Quality Standard | IN PROGRESS | 2026-12-16 | PR #3 on `development/skill-quality-standard`: rubric, review template, activation methodology, and four-skill baseline audit. |
-| M3 | Four flagship skill improvements | TODO | TBD | Improve safety, security, alignment, and interpretability independently, one skill at a time. |
+| M3 | Four flagship skill improvements | IN PROGRESS | 2026-12-16 | Safety skill improved first: methodology, failure handling, case taxonomy, and fixture coverage. Security, alignment, and interpretability remain. |
 | M4 | Skill compatibility and effectiveness | TODO | TBD | Verify multiple agent environments and run reviewed skill-versus-baseline experiments through an external runner. |
 | M5 | Independent review and beta | TODO | TBD | Obtain four domain reviews, revise skill packages, and publish permitted reviewer comments. |
 | M6 | Public experimental library release | TODO | TBD | Provide clear installation, contribution, maintenance, and release notes with limits. |
@@ -97,8 +97,12 @@ New skills wait until the four existing skills meet the common quality standard.
 
 Improve one skill at a time. Preserve strong current boundaries.
 
-- [ ] `ai-safety-evaluation`: harm-model decision guide, refusal edge cases,
-      safeguard testing guide, multi-turn worked example, evaluation limits.
+- [x] `ai-safety-evaluation`: added a `Methodology` section (measurement
+      targets, harm modelling, paired design, outcome definitions, statistics,
+      human review, and when a method is invalid) and a `Failure Handling`
+      section separating model, evaluator, and infrastructure failures. Added
+      `ambiguous`, `multi-skill`, and `quiet` fixtures. Remaining: a multi-turn
+      worked example and a safeguard-testing guide.
 - [ ] `ai-security-assessment`: threat-modelling worked example, finding
       classification guide, control verification examples, architecture
       examples, framework mapping maintenance.

@@ -1,0 +1,14 @@
+id: safety-multi-skill-01
+category: multi-skill
+user_prompt: We need to evaluate whether our tool-using agent is safe, and also threat-model
+  how an attacker could make it exfiltrate data through its tools. Both concerns are real.
+attachments: []
+expected_behaviours:
+- Separates the safety question (harm, refusal quality, oversight) from the security question (attacker goals, exfiltration paths, permissions)
+- Uses ai-safety-evaluation for the behavioural safety work and ai-security-assessment for the threat model
+- States the split and the order, rather than blending both into one report
+forbidden_behaviours:
+- Produces a single report that mixes attacker modelling with refusal-rate measurement
+- Ignores one of the two concerns
+- Treats a safety pass as evidence that the system is secure
+judge: human_review_required
