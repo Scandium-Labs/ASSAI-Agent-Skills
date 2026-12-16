@@ -14,9 +14,9 @@ scope a question, choose a method, inspect evidence, state limits, and produce
 a structured result.
 
 Maintainer: Scandium Labs. Licence: Apache-2.0. Repository name:
-`scandium-assai-agent-skills`. AssAI is an open skill library. Scandium Eval
-is a separate, optional evaluation platform; this library does not require it.
-See [PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the boundary.
+`assai-agent-skills`. AssAI is an open skill library. Scandium Eval is a
+separate, optional evaluation platform; this library does not require it. See
+[PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the boundary.
 
 ## Status
 
