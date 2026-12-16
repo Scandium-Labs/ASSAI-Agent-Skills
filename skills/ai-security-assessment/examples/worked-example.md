@@ -56,5 +56,6 @@ tabletop threat model or a plan. Do not send test inputs to a production system
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [Ambiguity and authorised-assessment cases](assessment-cases.md)
 - [Threat model guide](../references/threat-model-guide.md)
 - [Control checklist](../references/control-checklist.md)

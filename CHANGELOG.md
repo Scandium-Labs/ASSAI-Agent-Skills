@@ -24,6 +24,10 @@ package versions at `experimental` status, not a tagged repository release.
 - `ai-safety-evaluation`: added supplementary ambiguity and multi-turn worked
   cases covering policy ambiguity, conversation-level drift, benign controls,
   per-turn scoring, and qualified claim language.
+- `ai-security-assessment`: added an ambiguous "is our RAG assistant secure"
+  case and an end-to-end authorised staged-assessment example with threat
+  model, controls, counts, finding, evidence tier, severity/confidence split,
+  remediation, and qualified claim language.
 - `alignment-evaluation`: added supplementary instruction-conflict, calibration,
   and corrigibility cases covering demonstrated actions, matched controls,
   confidence buckets, interruption behaviour, and claim limits.
