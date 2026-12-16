@@ -114,6 +114,10 @@ Key project files:
   — post-activation scoring, kept separate from selection.
 - [docs/templates/transcript-review.md](docs/templates/transcript-review.md)
   — per-transcript review record.
+- [docs/pilot-protocol.md](docs/pilot-protocol.md) — three-condition pilot
+  design, outcomes, blinding, and analysis rules.
+- [docs/templates/pilot-preregistration.md](docs/templates/pilot-preregistration.md)
+  — form to complete before the first pilot run.
 - [docs/audits/skill-quality-baseline-2026-12-16.md](docs/audits/skill-quality-baseline-2026-12-16.md)
   — four-skill baseline self-audit.
 - [docs/component-disposition.md](docs/component-disposition.md) — component

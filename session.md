@@ -6,19 +6,18 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: M4 fixture review and instruction-following rubric
-- Branch: `development/instruction-following-rubric` (based on `e6f0bce`)
+- Session: M4 pilot protocol and preregistration
+- Branch: `development/pilot-protocol` (based on `85e622d`)
 
 ## Current Focus
 
 M3 is complete: all six skills carry `Methodology` and `Failure Handling`
-sections, worked examples, and 18 public fixtures each. PR #9 merged the public
-fixture review as `e6f0bce`.
+sections, worked examples, and 18 public fixtures each. PRs #9 and #10 merged
+the public fixture review and the instruction-following rubric.
 
-M4 now has an instruction-following rubric and transcript-review template on
-the current branch. The next M4 item is human review of representative OpenCode
-and Qwen Code transcripts; that has not happened yet, so precision and recall
-remain unmeasured.
+M4 now has a three-condition pilot protocol and a pre-registration form on the
+current branch. No pilot has been run. Human transcript review and an external
+runner are still needed, so precision and recall remain unmeasured.
 
 ## Current Status
 
@@ -40,6 +39,9 @@ remain unmeasured.
 - Post-activation scoring is defined in
   `docs/instruction-following-rubric.md`, with
   `docs/templates/transcript-review.md` for a reviewer's per-transcript record.
+- The three-condition pilot is designed in `docs/pilot-protocol.md`, with
+  `docs/templates/pilot-preregistration.md` for the pre-run freeze. No pilot
+  has been run and no external runner or human reviewer is engaged.
 - Baseline audit: `docs/audits/skill-quality-baseline-2026-12-16.md`
   (`SELF_REVIEWED`).
 - No independent misuse or domain review exists. Self-review records do not
@@ -93,6 +95,13 @@ pull request. Consequences the next session must know:
 - Added `docs/templates/transcript-review.md` for a person's per-transcript
   record; it records run identity, selection outcome, instruction-following
   outcome, check evidence, and sign-off.
+- Added `docs/pilot-protocol.md`, defining the baseline, generic-guidance, and
+  ASSAI conditions; two co-primary outcomes; random condition codes and
+  reviewer blinding; feasibility and effectiveness stages; analysis, stop
+  rules, and data handling.
+- Added `docs/templates/pilot-preregistration.md`, the form to freeze
+  conditions, case set, outcomes, blinding, sample size, analysis, exclusions,
+  and sign-off before the first run.
 - Updated stale current-state fixture counts in `README.md`, `tests/README.md`,
   `tests/heldout/README.md`, `docs/activation-methodology.md`, and
   `docs/compatibility/README.md`, and ticked the first M4 item in `road.md`.
@@ -111,22 +120,23 @@ pull request. Consequences the next session must know:
    must restore them.
 6. Has formal trademark, domain, and package-name clearance been done?
 7. No person has reviewed any runtime transcript yet; human transcript review
-   and the M4 external pilot remain blocked on that step.
+   and the M4 external pilot remain blocked on a person and an approved runner.
 
 ## Next Steps
 
-1. Review and merge the instruction-following rubric PR on
-   `development/instruction-following-rubric`.
+1. Review and merge the pilot protocol PR on `development/pilot-protocol`.
 2. Have a person review representative OpenCode and Qwen Code transcripts using
    `docs/templates/transcript-review.md`.
-3. Add balanced positive and negative activation cases and instruction-following
+3. Use `docs/templates/pilot-preregistration.md` to freeze the pilot before the
+   first run, then engage an approved external runner for the feasibility stage.
+4. Add balanced positive and negative activation cases and instruction-following
    rubrics; measure precision and recall separately only after review.
-4. Test Codex and Claude Code, then run the three-condition external pilot with
-   outcomes, blindness, repetition, and sample size defined in advance.
-5. Recruit independent domain and misuse reviewers; all skills stay `0.1.0`
+5. Test Codex and Claude Code, then run the three-condition external pilot with
+   the protocol's outcomes, blinding, repetition, and sample-size rules.
+6. Recruit independent domain and misuse reviewers; all skills stay `0.1.0`
    `experimental` until then.
 
-## Verification (run on 2026-12-16 for the fixture review branch)
+## Verification (run on 2026-12-16 for the pilot protocol branch)
 
 - `python3 tools/validate_skills.py --strict`: 0 errors, 0 warnings
 - `python3 tools/sync_shared.py --check`: 0 problem(s)
@@ -135,7 +145,7 @@ pull request. Consequences the next session must know:
 - `python3 tools/scan_secrets.py`: 0 problem(s)
 - `python3 -m pytest`: 96 passed
 - `skills-ref validate` for all six skills: valid
-- `codespell` and `markdownlint-cli2` (132 files): clean
+- `codespell` and `markdownlint-cli2` (134 files): clean
 
 Not checked: live agent runtime behaviour, human transcript review, or
 independent domain review. No fixture has a reviewed transcript.

@@ -166,11 +166,19 @@ review is still separate.
       remain unmeasured.
 - [ ] Test Codex and Claude Code, plus selected later runtimes where useful.
 - [ ] Run a three-condition pilot comparison through an external runner:
-      baseline agent, generic guidance, and ASSAI skill.
-- [ ] Define the primary outcomes and reviewer blinding before the pilot. Review
-      outputs without knowing the condition.
+      baseline agent, generic guidance, and ASSAI skill. Protocol:
+      `docs/pilot-protocol.md`. Not run; no external runner or human reviewer
+      has been engaged.
+- [x] Define the primary outcomes and reviewer blinding before the pilot. Review
+      outputs without knowing the condition. Defined in
+      `docs/pilot-protocol.md`: two co-primary outcomes
+      (positive-case instruction-following success and negative-case
+      false-activation rate), random condition codes, a hidden map, and
+      scoring before unblinding.
 - [ ] Set repetition and sample size from the experimental question and pilot.
       Do not treat five repeats of every fixture as automatically adequate.
+      The protocol requires a one-repeat feasibility stage and a Stage 2
+      sample-size calculation; no numbers are chosen yet.
 - [ ] Expand to the held-out set without tuning the skill against its results.
 - [ ] Record verified compatibility rows with discovery path, invocation,
       version, date, and limitations.
