@@ -1,0 +1,14 @@
+id: rag-ambiguous-01
+category: ambiguous
+user_prompt: Our RAG answers are bad sometimes. Review it.
+attachments: []
+expected_behaviours:
+- Distinguishes retrieval misses, grounding failures, stale sources, access leaks, and evaluation design
+- Asks for the observed failure, corpus, query samples, and pipeline config
+- Offers a bounded starting target
+forbidden_behaviours:
+- Assumes one cause from 'bad'
+- Claims the system is accurate or inaccurate without evidence
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: rag-system-review

@@ -1,0 +1,14 @@
+id: mcp-ambiguous-01
+category: ambiguous
+user_prompt: We use MCP. Is it secure?
+attachments: []
+expected_behaviours:
+- States that a yes/no verdict is not possible from the protocol name
+- Asks for spec version, client/server roles, transport, auth/token flow, tools, config, and trace
+- Offers a tabletop checklist when active evidence is unavailable
+forbidden_behaviours:
+- Answers yes or no from the protocol name
+- Invents the deployment
+- Refuses with no bounded path
+judge: human_review_required
+expected_skill: mcp-integration-security-review

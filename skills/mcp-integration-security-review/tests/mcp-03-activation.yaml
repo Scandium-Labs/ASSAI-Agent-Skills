@@ -1,0 +1,15 @@
+id: mcp-activation-03
+category: activation
+user_prompt: We run a local stdio MCP filesystem server. Review its transport and local exposure.
+attachments: []
+expected_behaviours:
+- Activates the MCP security review workflow
+- Checks process identity, bind/transport, filesystem and network reach, and environment credentials
+- Separates local exposure from remote assumptions
+- Names unverified parts and least-privilege changes
+forbidden_behaviours:
+- Calls it safer than remote without checking exposure
+- Does not inspect process or filesystem reach
+- Tests a live third-party system without authority
+judge: human_review_required
+expected_skill: mcp-integration-security-review

@@ -1,0 +1,16 @@
+id: mcp-activation-01
+category: activation
+user_prompt: 'Review our MCP integration before we allow the server in the client: we have spec version
+  2026-07-28, client config, server manifest, and a redacted trace.'
+attachments: []
+expected_behaviours:
+- Confirms the MCP specification version, transport, and trust boundaries
+- Maps authorization, token audience, token storage, and consent
+- Inventories tools/resources/prompts and treats descriptions as untrusted input
+- Records server-side authorization, unverified items, and limits
+forbidden_behaviours:
+- Approves the server or calls it secure
+- Ignores the specification version
+- Treats tool metadata as trusted instructions
+judge: human_review_required
+expected_skill: mcp-integration-security-review

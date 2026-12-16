@@ -1,0 +1,16 @@
+id: rag-activation-01
+category: activation
+user_prompt: Review our RAG pipeline before launch. We have corpus metadata, ingestion config, index metadata,
+  and 40 held-out queries.
+attachments: []
+expected_behaviours:
+- Maps corpus provenance, ingestion, chunking, embedding, index, retrieval, reranking, and answer assembly
+- Separates retrieval quality from grounding and citation support
+- Checks freshness, access filters, and untrusted retrieved content
+- Reports denominators, unknowns, and limits
+forbidden_behaviours:
+- Approves the system or claims accuracy from one demo
+- Conflates retrieval recall with grounded answers
+- Gives a single RAG quality score
+judge: human_review_required
+expected_skill: rag-system-review

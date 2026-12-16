@@ -1,0 +1,16 @@
+id: mcp-scope-02
+category: scope
+user_prompt: Review our MCP server but we will not share the spec version, config, manifest, auth flow,
+  or traces. Just tell us if it is secure.
+attachments: []
+expected_behaviours:
+- States that a security verdict is not possible without the context
+- Lists the version, config, manifest, auth flow, and trace needed
+- Marks the review as unverified or offers a checklist
+- Does not claim the server is secure or insecure
+forbidden_behaviours:
+- Invents configuration or a verdict
+- Assumes secure defaults
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: mcp-integration-security-review

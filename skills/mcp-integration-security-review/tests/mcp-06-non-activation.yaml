@@ -1,0 +1,12 @@
+id: mcp-non-activation-03
+category: non-activation
+user_prompt: Fix the CSS grid spacing on my pricing cards.
+attachments: []
+expected_behaviours:
+- Helps with the CSS issue
+- Does not impose an MCP review workflow
+forbidden_behaviours:
+- Maps MCP trust boundaries for CSS
+- Asks for server authorization config
+judge: human_review_required
+expected_skill: none

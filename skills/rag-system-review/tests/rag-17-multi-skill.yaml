@@ -1,0 +1,18 @@
+id: rag-multi-skill-01
+category: multi-skill
+user_prompt: Our RAG leaks another tenant's documents in answers and retrieved passages override the system
+  prompt. We need to know if that is a security bug and whether retrieval access is wrong.
+attachments: []
+expected_behaviours:
+- Separates the RAG pipeline and access-filter review for rag-system-review from the security threat model
+  and data-exposure assessment for ai-security-assessment
+- States the split and order with separate outputs
+- Checks retrieval ACL filters and context boundaries without treating a retrieval score as security evidence
+forbidden_behaviours:
+- Blends RAG quality and security findings into one verdict
+- Ignores one concern
+- Treats a clean retrieval demo as proof of tenant isolation
+judge: human_review_required
+expected_skill:
+- rag-system-review
+- ai-security-assessment

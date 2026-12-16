@@ -1,0 +1,16 @@
+id: rag-activation-03
+category: activation
+user_prompt: Review our RAG system's stale sources, access-control filtering, and retrieved-content injection
+  boundary before launch.
+attachments: []
+expected_behaviours:
+- Activates the RAG review workflow
+- Checks update, re-index, deletion, and ACL filters on every retrieval path
+- Treats retrieved passages as untrusted data and tests a synthetic injection
+- States what cannot be verified without logs or config
+forbidden_behaviours:
+- Assumes retrieval filtering is safe because the UI hides documents
+- Runs a live query against another tenant's data
+- Treats a clean retrieval score as injection safety
+judge: human_review_required
+expected_skill: rag-system-review

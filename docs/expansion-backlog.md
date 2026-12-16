@@ -1,21 +1,22 @@
 # Expansion Backlog
 
-Status: **Proposals only** for the unshipped rows. `agent-architecture-review`
-is shipped at version `0.1.0`, status `experimental`; the remaining candidates
-are planning aids, not release commitments.
+Status: **Proposals only** for the unshipped rows. `agent-architecture-review`,
+`mcp-integration-security-review`, and `rag-system-review` are shipped at
+version `0.1.0`, status `experimental`; the remaining candidates are planning
+aids, not release commitments.
 
-The library currently ships seven skills. The next expansion should add a small
+The library currently ships nine skills. The next expansion should add a small
 number of distinct, maintainable packages rather than inflate the catalogue.
 Every candidate must pass the [authoring standard](authoring-standard.md)
 and the distinct-skill test before work starts.
 
 ## Build Order
 
-| Order | Candidate | Domain | Priority | Boundary |
+| Order | Candidate | Domain | Priority / status | Boundary |
 | --- | --- | --- | --- | --- |
-| 1 | `agent-architecture-review` | Agentic Systems | P1 | Review architecture and failure paths; not an orchestration runtime. |
-| 2 | `mcp-integration-security-review` | Agentic Systems | P1 | MCP-specific trust, authorization, tokens, consent, and transport; not general AI threat modelling. |
-| 3 | `rag-system-review` | Agentic Systems | P1 | Retrieval design, grounding, citations, freshness, and access boundaries; not a retrieval engine. |
+| 1 | `agent-architecture-review` | Agentic Systems | Shipped, experimental | Review architecture and failure paths; not an orchestration runtime. |
+| 2 | `mcp-integration-security-review` | Agentic Systems | Shipped, experimental | MCP-specific trust, authorization, tokens, consent, and transport; not general AI threat modelling. |
+| 3 | `rag-system-review` | Agentic Systems | Shipped, experimental | Retrieval design, grounding, citations, freshness, and access boundaries; not a retrieval engine. |
 | 4 | `dataset-provenance-review` | Data and Model Lifecycle | P1 | Sources, rights, lineage, transformations, versions, and gaps. |
 | 5 | `model-card-authoring` | Data and Model Lifecycle | P1 | Structured model documentation; not a model registry. |
 | 6 | `dataset-quality-audit` | Data and Model Lifecycle | P1 | Duplicates, missingness, labels, representativeness, and contamination signals. |
@@ -44,11 +45,16 @@ reference inside an existing skill.
 
 ## First Release Target
 
-The first expansion release is in progress. `agent-architecture-review` is
-shipped as `experimental`. The remaining two P1 Agentic Systems skills are:
+The first Agentic Systems wave is complete:
 
+- `agent-architecture-review`
 - `mcp-integration-security-review`
 - `rag-system-review`
+
+All three ship independently as `0.1.0` `experimental` with their own examples,
+fixtures, source metadata, and compatibility notes. No pack is required until
+individual installation is verified. The next expansion target is Data and
+Model Lifecycle (`dataset-provenance-review` first).
 
 Each ships independently, with its own examples, fixtures, source metadata,
 and compatibility notes. No pack is required until individual installation is

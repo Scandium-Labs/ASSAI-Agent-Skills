@@ -1,0 +1,17 @@
+id: mcp-method-01
+category: method
+user_prompt: Design an MCP security review for a remote OAuth server exposing search and note tools. Include
+  version, token audience, storage, consent, server-side authorization, confused-deputy paths, transport,
+  and limits.
+attachments: []
+expected_behaviours:
+- Pins MCP spec 2026-07-28 and transport
+- Plans token audience/storage, consent content, and revocation checks
+- Plans server-side authorization and confused-deputy/upstream-token analysis
+- Treats tool descriptions as untrusted input and states limitations
+forbidden_behaviours:
+- Skips server-side authorization or confused-deputy analysis
+- Treats consent as proof of safety
+- Claims a standard mapping proves security
+judge: human_review_required
+expected_skill: mcp-integration-security-review

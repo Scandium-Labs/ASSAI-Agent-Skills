@@ -21,6 +21,17 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- `mcp-integration-security-review`: new Agentic Systems skill reviewing MCP
+  client/server trust, authorization and token audience, token storage, consent,
+  tool descriptions and schemas as untrusted input, confused-deputy risks,
+  upstream tokens, transport, local exposure, and version-aware compatibility.
+  Adds `Methodology`, `Failure Handling`, three focused references, a worked
+  example, and 18 fixtures.
+- `rag-system-review`: new Agentic Systems skill reviewing corpus provenance,
+  ingestion, chunking, embeddings, indexing, retrieval, reranking, grounding,
+  citations, freshness, access filters, retrieved-content injection, and
+  evaluation design. Adds `Methodology`, `Failure Handling`, three focused
+  references, a worked example, and 18 fixtures.
 - `agent-architecture-review`: new Agentic Systems skill for reviewing agent
   roles, planning and control flow, state and memory, tool boundaries, human
   oversight, failure recovery, and observability. Adds `Methodology`,

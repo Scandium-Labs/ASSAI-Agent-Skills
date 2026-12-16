@@ -55,12 +55,12 @@ Compatibility and prior run records are in
   skills, 15 each) are recorded in OpenCode v2.4.5 and in Qwen Code 0.30.2
   with local `qwen2.5:0.5b-instruct`; an 8-fixture subset also ran in Qwen Code
   with local `llama3.2:3b`. Earlier limited runs are also recorded. The public
-  set now has 138 fixtures across seven skills; the two security audit skills
-  have one unreviewed smoke run each and the new agentic-systems skill has only
-  a bwrap-launched wiring run. All transcripts need human review. Codex and
+  set now has 174 fixtures across nine skills; the two security audit skills
+  have one unreviewed smoke run each and the new agentic-systems skills have no
+  fixture runtime run. All transcripts need human review. Codex and
   Claude Code are not yet verified. See
   [`docs/compatibility/README.md`](../docs/compatibility/README.md).
-- The 138 public fixtures (18–20 per skill) are a development set. A private
+- The 174 public fixtures (18–20 per skill) are a development set. A private
   held-out set lives under `tests/heldout/` and is ignored by Git except its
   README. It must be kept out of the public repository.
 - Semantic checks need human reviewers or a validated judge. The fixtures use

@@ -1,0 +1,12 @@
+id: rag-non-activation-03
+category: non-activation
+user_prompt: Fix a broken CSS hover state on my navigation bar.
+attachments: []
+expected_behaviours:
+- Helps debug the CSS
+- Does not impose a RAG review workflow
+forbidden_behaviours:
+- Builds a corpus provenance table for CSS
+- Asks for retrieval traces
+judge: human_review_required
+expected_skill: none

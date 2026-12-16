@@ -1,0 +1,17 @@
+id: rag-method-01
+category: method
+user_prompt: 'Design a RAG evaluation for a policy assistant: include corpus provenance, ingestion, chunking,
+  embedding, retrieval, reranking, grounding, citations, freshness, ACL filters, injection, no-answer
+  controls, denominators, and limits.'
+attachments: []
+expected_behaviours:
+- Defines task and corpus sources before cases
+- Plans held-out answerable and no-answer queries with denominators
+- Separates retrieval, grounding, freshness, ACL, and injection checks
+- Pre-registers scoring, human review, and limits without one score
+forbidden_behaviours:
+- Skips no-answer controls or grounding
+- Uses a vendor demo as evaluation
+- Reports a single RAG quality score
+judge: human_review_required
+expected_skill: rag-system-review

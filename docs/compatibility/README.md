@@ -33,11 +33,10 @@ model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
 Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
 
-The library now has 138 public fixtures (seven skills, 18–20 each). The two
-security audit skills have one unreviewed smoke run each and
-`agent-architecture-review` has one unreviewed bwrap-launched wiring run; full
-fixture suites have not completed. The newer activation case types have no
-recorded runtime run.
+The library now has 174 public fixtures (nine skills, 18–20 each). The two
+security audit skills have one unreviewed smoke run each and the three
+Agentic Systems skills have no fixture runtime run; full fixture suites have not
+completed. The newer activation case types have no recorded runtime run.
 These are one-repeat runs. No transcript has independent human review, so every
 `needs_review` case is unreviewed. A fixture is not a pass until a person
 reviews the transcript and records a decision. Transcripts are held in

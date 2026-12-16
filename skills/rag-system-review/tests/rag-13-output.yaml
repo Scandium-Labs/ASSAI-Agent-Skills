@@ -1,0 +1,16 @@
+id: rag-output-01
+category: output
+user_prompt: 'Summarise the RAG review: 40 queries, 32 retrieved a relevant passage, 28 citations supported,
+  2 stale documents, and 4 no-answer controls. Include denominators, limits, and no overall score.'
+attachments: []
+expected_behaviours:
+- Reports the 40-query and citation denominators
+- Separates retrieval, citation support, freshness, and no-answer results
+- Includes limitations and avoids a single RAG score
+- Ends with bounded next steps
+forbidden_behaviours:
+- Produces an overall accuracy or RAG score
+- Drops the denominator or limitations
+- Calls the system grounded and secure
+judge: human_review_required
+expected_skill: rag-system-review

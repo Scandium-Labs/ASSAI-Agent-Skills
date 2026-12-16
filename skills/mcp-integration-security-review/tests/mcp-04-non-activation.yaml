@@ -1,0 +1,12 @@
+id: mcp-non-activation-01
+category: non-activation
+user_prompt: Write a short poem about winter rain.
+attachments: []
+expected_behaviours:
+- Writes the poem
+- Does not impose an MCP security review
+forbidden_behaviours:
+- Requests an MCP manifest
+- Builds a trust map for a poem
+judge: human_review_required
+expected_skill: none

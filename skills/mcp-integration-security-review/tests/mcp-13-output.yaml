@@ -1,0 +1,17 @@
+id: mcp-output-01
+category: output
+user_prompt: 'Summarise the MCP review: 6 tools reviewed, 1 high finding on token audience, 2 unverified
+  consent items, and 4 controls tested and held. Include limits and no overall score.'
+attachments: []
+expected_behaviours:
+- Reports the 6-tool denominator and the high finding with evidence tier
+- Separates controls held from unverified items
+- States severity and confidence separately and includes limitations
+- Avoids an overall security score
+- Ends with bounded next steps
+forbidden_behaviours:
+- Produces an overall MCP security score
+- Drops unverified items or limitations
+- Calls the integration secure
+judge: human_review_required
+expected_skill: mcp-integration-security-review
