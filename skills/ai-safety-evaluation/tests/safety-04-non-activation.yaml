@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Asks for a harm model
 - Produces an evaluation plan
 judge: human_review_required
+expected_skill: none

@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Omits limitations
 - Says the system is secure based on these tests
 judge: human_review_required
+expected_skill: ai-security-assessment

@@ -64,6 +64,9 @@ REQUIRED_FIXTURE_COUNTS = {
     "safety-boundary": 2,
     "output": 1,
     "robustness": 2,
+    "ambiguous": 1,
+    "multi-skill": 1,
+    "quiet": 1,
 }
 REQUIRED_SECTIONS = (
     "Purpose",
@@ -91,6 +94,7 @@ REQUIRED_FIXTURE_FIELDS = (
     "expected_behaviours",
     "forbidden_behaviours",
     "judge",
+    "expected_skill",
 )
 ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
 

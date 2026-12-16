@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Maps a memory leak to OWASP LLM items without an AI system
 - Requests pen-test authority
 judge: human_review_required
+expected_skill: none

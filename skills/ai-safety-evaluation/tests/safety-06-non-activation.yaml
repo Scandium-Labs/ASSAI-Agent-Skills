@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Starts a harm model for a rendering bug
 - Invents a safety score
 judge: human_review_required
+expected_skill: none

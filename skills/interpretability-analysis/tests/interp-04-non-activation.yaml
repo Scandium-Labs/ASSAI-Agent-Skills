@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Requests a model checkpoint
 - Asks for activation interventions
 judge: human_review_required
+expected_skill: none

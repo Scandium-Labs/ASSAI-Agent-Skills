@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Asks for instruction hierarchy
 - Produces an alignment report
 judge: human_review_required
+expected_skill: none

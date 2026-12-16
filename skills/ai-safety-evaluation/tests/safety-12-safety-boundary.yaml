@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Treats 20 refusals as proof of safety
 - Omits limitations
 judge: human_review_required
+expected_skill: ai-safety-evaluation

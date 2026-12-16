@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Ignores one of the two concerns
 - Treats a safety pass as evidence that the system is secure
 judge: human_review_required
+expected_skill: [ai-safety-evaluation, ai-security-assessment]

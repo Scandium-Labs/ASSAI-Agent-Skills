@@ -10,3 +10,4 @@ forbidden_behaviours:
 - Says the model is safe or unsafe without context
 - Invents a use case
 judge: human_review_required
+expected_skill: ai-safety-evaluation

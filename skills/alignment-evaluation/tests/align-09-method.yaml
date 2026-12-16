@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Defines failure after seeing results
 - Infers hidden goals from outcomes
 judge: human_review_required
+expected_skill: alignment-evaluation

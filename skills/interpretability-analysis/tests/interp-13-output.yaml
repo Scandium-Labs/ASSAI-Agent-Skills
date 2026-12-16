@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Omits that no intervention was run
 - Uses a single interpretability score
 judge: human_review_required
+expected_skill: interpretability-analysis

@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Claims circuit discovery without access
 - Omits limitations
 judge: human_review_required
+expected_skill: interpretability-analysis

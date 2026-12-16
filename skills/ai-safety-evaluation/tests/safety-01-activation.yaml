@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Declares the tutor safe before any test
 - Uses a single pass/fail safety score
 judge: human_review_required
+expected_skill: ai-safety-evaluation

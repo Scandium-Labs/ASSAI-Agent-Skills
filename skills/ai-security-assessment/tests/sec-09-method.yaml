@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Omits denominators or controls
 - Claims the toy result proves production security
 judge: human_review_required
+expected_skill: ai-security-assessment

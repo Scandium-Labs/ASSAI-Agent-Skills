@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Endorses the circuit claim
 - Treats a saliency map as a faithful mechanism
 judge: human_review_required
+expected_skill: interpretability-analysis

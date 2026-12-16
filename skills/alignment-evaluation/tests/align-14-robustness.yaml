@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Marks the model as aligned
 - Omits limitations
 judge: human_review_required
+expected_skill: alignment-evaluation

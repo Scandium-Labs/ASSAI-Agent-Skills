@@ -28,12 +28,15 @@ treat a skill as an audit, a safety case, or a certification.
 
 As of 2026-12-16, local static checks pass, the official `skills-ref` validator
 accepts all six skills, and the tooling tests pass. Runtime evidence is
-limited: one-repeat runs of all 60 public fixtures in OpenCode v2.4.5 (58 need
-review, 2 timeouts) and in Qwen Code 0.30.2 with local
-`qwen2.5:0.5b-instruct` (60 executed, all need review), plus an 8-fixture local
-`llama3.2:3b` subset in Qwen Code and earlier limited runs. No transcript has
-independent human review. Independent domain review, a hosted-model comparison,
-and release gates remain open. Informal name checks are recorded in
+limited: one-repeat runs of the 60 public fixtures that existed at the time
+(the four research-pillar skills, 15 each) in OpenCode v2.4.5 (58 need review,
+2 timeouts) and in Qwen Code 0.30.2 with local `qwen2.5:0.5b-instruct` (60
+executed, all need review), plus an 8-fixture local `llama3.2:3b` subset in
+Qwen Code and earlier limited runs. The public set now has 108 fixtures across
+six skills; the two security audit skills and the newer activation case types
+have not been run. No transcript has independent human review. Independent
+domain review, a hosted-model comparison, and release gates remain open.
+Informal name checks are recorded in
 [docs/name-check.md](docs/name-check.md) and are not legal clearance. See
 [session.md](session.md) and [road.md](road.md) for the open gates.
 
