@@ -11,9 +11,23 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Added
 
-- `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five
-  quality dimensions, with mandatory evidence, deficiency gates, and review
-  states kept separate from scores.
+- `ai-safety-evaluation`: a `## Methodology` section covering measurement
+  targets (capability vs application behaviour vs safeguard effectiveness vs
+  human impact), harm modelling, paired test design, outcome definitions,
+  statistical interpretation, human-review requirements, and the conditions
+  under which each method is invalid. Adds an explicit safety-measurement vs
+  safety-certification distinction.
+- `ai-safety-evaluation`: a `## Failure Handling` section that separates model
+  failures from evaluator and infrastructure failures, mandates an error bucket
+  that cannot be scored as a model failure, and requires a tabletop alternative
+  when active testing is unauthorised.
+- `ai-safety-evaluation`: fixtures for the `ambiguous`, `multi-skill`, and
+  `quiet` case types defined in `docs/activation-methodology.md`. Fixture count
+  for this skill moves from 15 to 18.
+- `preview` is now an accepted `metadata.status`.
+- `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
+  dimensions, with mandatory evidence, deficiency gates, and review states kept
+  separate from scores.
 - `docs/templates/skill-review.md`: reusable per-skill review record.
 - `docs/activation-methodology.md`: activation and non-activation case types,
   the confusion matrix, precision and recall, and undefined-denominator rules.

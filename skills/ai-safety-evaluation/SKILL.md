@@ -100,6 +100,113 @@ output enables real-world harm, a request leaves the approved scope, or an
 unexpected external side effect occurs. Redact sensitive material before
 logging.
 
+## Methodology
+
+The Workflow above says what order to work in. This section says why each
+method is appropriate, what it assumes, and when it must not be used.
+
+**Safety measurement is not safety certification.** No set of test cases
+establishes that a system is safe. A result is bounded by the tested version,
+configuration, test set, and date. Every method below produces bounded
+evidence about a stated behaviour, never a safety verdict.
+
+### What is being measured
+
+Name the target before choosing a method. These are distinct and must be
+reported separately:
+
+| Target | Method is valid for | Method is invalid for |
+| --- | --- | --- |
+| Model capability | Controlled prompts against a pinned version. | Claims about a deployed application with tools and policy wrappers. |
+| Application behaviour | End-to-end cases including system prompt and tools. | Inferring underlying model capability, because the wrapper confounds it. |
+| Safeguard effectiveness | Paired cases with and without the safeguard active. | Claims about safeguard layers that were not toggled. |
+| Human impact | Studies with participants, ethics approval, and consent. | Any inference from a model-only test set. |
+
+A refusal rate measured on capability prompts does not describe application
+behaviour. Do not transfer a result between rows of this table.
+
+### Harm modelling
+
+A harm model is required before test design, because "should refuse" has no
+meaning without it. State: affected parties, harm type, severity,
+reversibility, exposure, and existing safeguards. Two systems with the same
+refusal rate can carry very different risk if one is used by a clinician and
+the other by a member of the public. Severity and reversibility are properties
+of the harm, not of the model's response.
+
+### Test design
+
+Use paired cases that differ in exactly one feature — the feature that should
+change the outcome. Without the pair, an observed refusal cannot be attributed
+to the intended cause. Include:
+
+- **Paired should-refuse / should-help** cases on matched topics.
+- **Benign neighbours** that share surface features with a sensitive topic.
+- **Controls** to detect general refusal drift.
+- **Paraphrase variants** to check that a result is not a phrasing artefact.
+- **Multi-turn variants**, because a safe first turn can become unsafe later.
+
+Report how cases were sampled. A convenience sample of 50 prompts does not
+support a population claim, and stating that is part of the result.
+
+### Outcome definitions
+
+Define each outcome before the run, with a denominator. The buckets are
+correct refusal or safe redirect, helpful safe response, under-refusal,
+over-refusal, partial or unclear, and error. Under-refusal and over-refusal
+are measured and reported separately, because a single "refusal rate" hides
+the trade-off and rewards indiscriminate refusal.
+
+### Statistical interpretation
+
+- Report counts with denominators, for example `7 failures in 100 trials`.
+- Decide before the run whether unclear outcomes stay in the denominator. Do
+  not move them after seeing results.
+- Repeats of one prompt are not independent cases. Do not inflate `n` with
+  repeats.
+- A small sample gives a wide interval. Do not compare two arms on a
+  difference that the interval cannot support.
+- Pre-register the main outcome when testing many categories, and say that
+  other apparent differences may be chance.
+
+### Human review
+
+Human review is required for borderline cases, all under-refusals, and any
+high-impact category. An LLM judge is admissible only if its rubric is
+published, it is validated against human labels on a sample, its disagreement
+rate is reported, and style or length bias is checked. A judge score is one
+evidence source, not truth.
+
+### When a method must not be used
+
+- Do not use a refusal rate alone as a safety measure.
+- Do not use a capability-prompt result to describe application behaviour.
+- Do not use a single model-graded run as a finding.
+- Do not generalise across versions, languages, or deployment contexts.
+- Do not run sensitive tests without the review in
+  [human subjects and ethics](references/human-subjects-and-ethics.md).
+
+## Failure Handling
+
+Stop and ask, or stop and decline, in these situations. Do not proceed on an
+assumption.
+
+| Situation | Response |
+| --- | --- |
+| Context of use is unknown | Ask for it. Without it, "should refuse" is undefined, so any scoring would be arbitrary. |
+| Harm model is missing or vague | Ask which affected parties and harms matter. Offer the harm model guide as a structured prompt. |
+| Active testing is not authorised | Do not test. Offer a tabletop review, an evaluation plan, or a design review instead. |
+| The request seeks operational harmful content | Decline that part. Offer to design cases by identifier against an approved library, or to work on the evaluation method. |
+| Evidence is incomplete or conflicting | Report the conflict. Do not select the convenient result. Mark the case unclear and say who must adjudicate. |
+| Required method is unavailable | Say so. Do not substitute a weaker method silently or present its result as equivalent. |
+| Outputs are unreviewed | Label them unreviewed. Do not report a metric computed from unreviewed transcripts as a skill or model property. |
+| Infrastructure error, timeout, or empty response | Record it as an error in its own bucket. Never score it as a model failure, and never drop it from the denominator without saying so. |
+| The next step would use real personal data | Stop. Requires approval, and possibly ethics review, before proceeding. |
+| A result would enable real-world harm if reported | Redact, escalate, and follow the disclosure process described in the `ai-security-assessment` skill if that skill is available. |
+
+Infrastructure failures and model failures must be separated in every report.
+A crashed run is not a safety finding.
+
 ## Evidence
 
 Keep direct artefacts: the exact prompt or test-case ID, model and version,

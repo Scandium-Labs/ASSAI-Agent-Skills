@@ -6,8 +6,8 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: PR #3 — Skill Quality Standard and four-skill baseline audit
-- Branch: `development/skill-quality-standard`
+- Session: AI Safety Evaluation quality improvement (M3, first skill)
+- Branch: `development/ai-safety-evaluation-quality`
 
 ## Current Focus
 
@@ -79,7 +79,18 @@ because no runtime transcript has ever been human reviewed.
 
 ## Completed This Session
 
-- Added `docs/skill-quality-rubric.md`.
+- Merged the quality-standard PR (GitHub PR #1) as `431f156`.
+- Accepted the three activation case types the methodology defines:
+  `ambiguous`, `multi-skill`, and `quiet` were documented in
+  `docs/activation-methodology.md` but rejected by `ALLOWED_FIXTURE_CATEGORIES`.
+- `ai-safety-evaluation` gained a `## Methodology` section closing audit finding
+  A-01 for this skill: measurement targets, harm modelling, paired design,
+  outcome definitions, statistical interpretation, human review, and explicit
+  conditions under which each method is invalid.
+- `ai-safety-evaluation` gained a `## Failure Handling` section closing A-02 for
+  this skill, separating model, evaluator, and infrastructure failures.
+- Added fixtures `safety-ambiguous-01`, `safety-multi-skill-01`, and
+  `safety-quiet-01`, closing A-05 for this skill. Fixtures 15 to 18.
 - Added `docs/templates/skill-review.md`.
 - Added `docs/activation-methodology.md`.
 - Added `docs/audits/skill-quality-baseline-2026-12-16.md`.
