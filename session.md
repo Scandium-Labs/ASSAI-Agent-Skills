@@ -114,27 +114,27 @@ flagship skills, before adding skills.
 
 ## Next Steps
 
-0. Review and merge PR #1 after the checks pass. Do not merge without review.
-1. Audit the four flagship skills for purpose, activation, inputs, workflow,
+1. Review and merge PR #1 after the checks pass. Do not merge without review.
+2. Audit the four flagship skills for purpose, activation, inputs, workflow,
    references, examples, limitations, and compatibility. Record findings and
    improve the skills. Do not add new skills yet.
-2. Publish one common skill authoring standard and template for current and
+3. Publish one common skill authoring standard and template for current and
    future skills.
-3. Have a person review the OpenCode and Qwen Code public transcripts, the 5
+4. Have a person review the OpenCode and Qwen Code public transcripts, the 5
    smoke transcripts, and the 20 held-out transcripts. Record decisions in
    `docs/reviews/` or a review log. Do not mark them passes yet.
-2. Run all 60 fixtures with at least 5 repeats in both runtimes and record
+5. Run all 60 fixtures with at least 5 repeats in both runtimes and record
    counts, activation differences, and tool or context differences.
-3. Run the held-out set in Qwen Code and with 5 repeats. Keep held-out cases
+6. Run the held-out set in Qwen Code and with 5 repeats. Keep held-out cases
    unpublished.
-4. Recruit independent reviewers and complete each record in `docs/reviews/`.
+7. Recruit independent reviewers and complete each record in `docs/reviews/`.
    Replace the disclosure mailbox placeholder in `SECURITY.md`.
-5. Run the Inspect task with a hosted model and record the version and result.
-6. Repeat reference checks after 2026-12-18 (NIST SP 2400-102 comment close)
+8. Run the Inspect task with a hosted model and record the version and result.
+9. Repeat reference checks after 2026-12-18 (NIST SP 2400-102 comment close)
    and before any release tag.
-7. Complete formal trademark, domain, and package-name clearance.
-8. When all Definition of Done gates pass, change skills to `beta`, update
-   `CHANGELOG.md`, tag signed `v0.1.0`, and run the release workflow.
+10. Complete formal trademark, domain, and package-name clearance.
+11. When all Definition of Done gates pass, change skills to `beta`, update
+    `CHANGELOG.md`, tag signed `v0.1.0`, and run the release workflow.
 
 Scandium Eval integration, controlled effectiveness experiments, and
 production sandbox work are not ASSAI roadmap items. They belong to other
