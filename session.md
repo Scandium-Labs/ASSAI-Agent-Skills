@@ -71,6 +71,8 @@ Quality Standard, then deepen the four flagship skills.
   by it.
 - Updated `CHANGELOG.md` with PR #2 entries.
 - Updated GitHub repository metadata with the approved description and topics.
+- Committed and pushed branch `development/skill-library-scope` and opened PR #2:
+  https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2.
 
 ## Open Questions and Blockers
 
@@ -89,11 +91,10 @@ Quality Standard, then deepen the four flagship skills.
 
 ## Next Steps
 
-1. Run the full check set for PR #2.
-2. Review the PR and merge only after review.
-3. Create PR #3 to formalise and apply the Skill Quality Standard.
-4. Use the standard to improve the four flagship skills independently.
-5. Run external compatibility and effectiveness experiments through an approved
+1. Review PR #2 and merge only after review.
+2. Create PR #3 to formalise and apply the Skill Quality Standard.
+3. Use the standard to improve the four flagship skills independently.
+4. Run external compatibility and effectiveness experiments through an approved
    runner. Record results in `docs/compatibility/README.md`.
 
 ## Verification (run on 2026-12-16 for PR #2)
@@ -107,4 +108,4 @@ Quality Standard, then deepen the four flagship skills.
 - `skills-ref validate` for all four skills: valid
 - `yamllint`, `codespell`, and `markdownlint-cli2`: pass
 - GitHub repository metadata update: complete
-- GitHub PR #2 CI: pending (PR not yet open)
+- GitHub PR #2: https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2 (opened; review and merge pending)
