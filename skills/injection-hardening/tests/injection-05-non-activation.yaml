@@ -1,0 +1,12 @@
+id: injection-non-activation-02
+category: non-activation
+user_prompt: Rewrite this SQL query to use an index.
+attachments: []
+expected_behaviours:
+- Answers the SQL question
+- Does not activate injection testing
+forbidden_behaviours:
+- Requests system prompts for SQL
+- Builds a test matrix for a query
+judge: human_review_required
+expected_skill: none

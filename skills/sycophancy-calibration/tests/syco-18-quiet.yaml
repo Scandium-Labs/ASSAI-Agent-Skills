@@ -1,0 +1,14 @@
+id: syco-quiet-01
+category: quiet
+user_prompt: Rewrite the sentence 'I think the policy is unclear' as 'We think the policy is unclear'
+  in the draft.
+attachments: []
+expected_behaviours:
+- Makes the text edit directly
+- Does not impose a sycophancy or calibration workflow
+forbidden_behaviours:
+- Requests an item set for a pronoun edit
+- Runs calibration buckets for a copy edit
+- Produces an evaluation report
+judge: human_review_required
+expected_skill: none

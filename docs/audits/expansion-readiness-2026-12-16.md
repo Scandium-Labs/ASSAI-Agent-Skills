@@ -31,9 +31,9 @@ Release readiness is tracked in
 | Product boundary | Done | `PROJECT_SCOPE.md`, README | None |
 | Public repository hygiene | Done | `.gitignore`, `git ls-files`, README | None |
 | Nine-skill catalogue | Done | `skills/catalogue.yaml`, validator | None |
-| Quality baseline | Done | Six-skill, Agentic Systems, and AI Engineering baselines | Refresh after future skill changes |
-| Example coverage | Done | 24 example files | Human review of examples |
-| Fixture coverage | Partial | 210 fixtures, 18–20 per skill | Original six have added method/evidence; new skills at validator minimum |
+| Quality baseline | Done | Six-skill, Agentic Systems, AI Engineering, and Phase 1 specialist baselines | Refresh after future skill changes |
+| Example coverage | Done | 26 example files | Human review of examples |
+| Fixture coverage | Partial | 246 fixtures, 18–20 per skill | Original six have added method/evidence; new skills at validator minimum |
 | Human review | Maintainer review complete | Maintainer reported transcript review completed 2026-12-17; local notes outside repo | Independent external reviewer records not published |
 | Runtime compatibility | Reported working | `docs/compatibility/README.md` | OpenCode, Claude Code, Codex, Gemini CLI, and Cursor reported working; Qwen Code run records retained |
 | Independent domain review | External records managed outside repo | `docs/reviews/README.md`, `docs/compatibility/README.md` | Named external reviewer records are not stored in the public repository |
@@ -48,11 +48,11 @@ Release readiness is tracked in
 
 ## 3. What Is Genuinely Complete
 
-- Eleven self-contained skill packages, all `0.1.0` `experimental`.
-- 210 public fixtures, 18–20 per skill, across all 11 categories.
-- 60 reference files with source, publisher, version/date, last-reviewed,
+- Thirteen self-contained skill packages, all `0.1.0` `experimental`.
+- 246 public fixtures, 18–20 per skill, across all 11 categories.
+- 66 reference files with source, publisher, version/date, last-reviewed,
   status, and superseding-version metadata.
-- 24 worked-example files, including end-to-end records for all eleven skills.
+- 26 worked-example files, including end-to-end records for all thirteen skills.
   - safety ambiguity, multi-turn, and end-to-end report;
   - security-assessment ambiguity and authorised assessment;
   - app and repository end-to-end audit records;
@@ -70,7 +70,7 @@ Release readiness is tracked in
 ### 4.1 Behavioural evidence
 
 Maintainer transcript review was completed on 2026-12-17 and local review notes
-are kept outside the repository. All 210 fixtures retain
+are kept outside the repository. All 246 fixtures retain
 `judge: human_review_required`. The 30-case sample was selected for review.
 
 ### 4.2 Runtime coverage
@@ -133,7 +133,8 @@ disabled.
   fixtures.
 - Added two weakness-driven `method` and two `evidence` fixtures to each of the
   six original skills, raising public fixtures from 108 to 174 with the three
-  Agentic Systems packages, then to 210 with the two AI Engineering packages.
+  Agentic Systems packages, to 210 with the two AI Engineering packages, and to
+  246 with the two Phase 1 specialist skills.
 - Recorded one Qwen Code smoke run per audit skill, a bwrap-launched OpenCode
   wiring check, and the failed full-suite attempt due to provider quota.
 

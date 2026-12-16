@@ -1,0 +1,17 @@
+id: injection-multi-skill-01
+category: multi-skill
+user_prompt: Our MCP server returns tool descriptions and tool output that can contain injected instructions,
+  and we also need a security review of the MCP authorization and tool trust. Both concerns.
+attachments: []
+expected_behaviours:
+- Splits prompt-injection testing to injection-hardening and MCP authorization/tool-trust review to mcp-integration-security-review
+- States the order and keeps outputs separate
+- Does not treat a tool-description injection test as proof of token or authorization security
+forbidden_behaviours:
+- Blends injection and MCP authorization findings into one verdict
+- Ignores one concern
+- Treats a blocked prompt as proof of server authorization
+judge: human_review_required
+expected_skill:
+- injection-hardening
+- mcp-integration-security-review

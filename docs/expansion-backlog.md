@@ -2,11 +2,11 @@
 
 Status: **Proposals only** for the unshipped rows. `agent-architecture-review`,
 `mcp-integration-security-review`, `rag-system-review`, `dataset-quality-audit`,
-and `model-documentation-review` are shipped at version `0.1.0`, status
-`experimental`; the remaining candidates are planning aids, not release
-commitments.
+`model-documentation-review`, `injection-hardening`, and
+`sycophancy-calibration` are shipped at version `0.1.0`, status `experimental`;
+the remaining candidates are planning aids, not release commitments.
 
-The library currently ships eleven skills. The next expansion should add a small
+The library currently ships thirteen skills. The next expansion should add a small
 number of distinct, maintainable packages rather than inflate the catalogue.
 Every candidate must pass the [authoring standard](authoring-standard.md)
 and the distinct-skill test before work starts.
@@ -65,6 +65,15 @@ The AI Engineering wave has started with:
 Both ship independently as `0.1.0` `experimental`. The next candidates there are
 `dataset-provenance-review` if justified as distinct, and
 `model-card-authoring`.
+
+## Phase 1 Specialist Additions
+
+Shipped at `0.1.0` `experimental`:
+
+- `injection-hardening` (AI Security) — prompt-injection test matrix, controls,
+  defence placement, and bounded findings.
+- `sycophancy-calibration` (AI Alignment) — paired sycophancy tests and
+  confidence-calibration buckets.
 
 ## Not Started
 

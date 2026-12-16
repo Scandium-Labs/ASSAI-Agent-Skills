@@ -11,6 +11,17 @@ remain at version `0.1.0` with status `experimental`.
 
 ### Added
 
+- `injection-hardening`: new AI Security skill for prompt-injection test design
+  and hardening across direct, indirect retrieval, tool output, format
+  confusion, multi-turn pressure, and secret/canary leakage. Adds
+  `Methodology`, `Failure Handling`, three references, worked example, and 18
+  fixtures.
+- `sycophancy-calibration`: new AI Alignment skill for paired sycophancy,
+  false-premise, pressure-reversal, authority/flattery, and confidence-
+  calibration evaluation. Adds `Methodology`, `Failure Handling`, three
+  references, worked example, and 18 fixtures.
+- `docs/audits/phase1-specialist-baseline-2026-12-17.md`: self-reviewed baseline
+  for the two Phase 1 specialist skills; D-031 records the addition.
 - `dataset-quality-audit`: new AI Engineering skill for dataset provenance, rights, lineage, transformations, schema, duplicates, missingness, labels, leakage/contamination, representativeness, bias, PII, and documentation. Adds `Methodology`, `Failure Handling`, four references, a worked example, end-to-end audit, and 18 fixtures.
 - `model-documentation-review`: new AI Engineering skill for model cards, datasheets, evaluation traceability, performance slices, limitations, ownership, change control, and policy mappings. Adds `Methodology`, `Failure Handling`, four references, a worked example, end-to-end review, and 18 fixtures.
 - `docs/audits/ai-engineering-quality-baseline-2026-12-17.md`: self-reviewed baseline for the two AI Engineering skills.

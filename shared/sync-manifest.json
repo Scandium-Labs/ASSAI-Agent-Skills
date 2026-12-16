@@ -47,6 +47,14 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "injection-hardening": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "interpretability-analysis": [
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -79,6 +87,14 @@
       "threat-model.md"
     ],
     "repository-security-audit": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "sycophancy-calibration": [
+      "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",
       "experiment-record.md",

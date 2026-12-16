@@ -50,6 +50,7 @@ as replaced.
 | D-028 | Add the Agentic Systems domain and first architecture review skill | Accepted | 2026-12-16 |
 | D-029 | Complete the first Agentic Systems wave with MCP and RAG review skills | Accepted | 2026-12-17 |
 | D-030 | Add AI Engineering domain with dataset quality and model documentation review skills | Accepted | 2026-12-17 |
+| D-031 | Complete Phase 1 with injection hardening and sycophancy calibration skills | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -514,3 +515,18 @@ as replaced.
 - Impact: No existing skill changes version or status. Both new skills have
   self-review only; no independent domain review or runtime fixture run is
   recorded.
+
+## D-031: Complete Phase 1 with injection hardening and sycophancy calibration skills
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Add `injection-hardening` under the AI Security domain and
+  `sycophancy-calibration` under the AI Alignment domain, both at version
+  `0.1.0`, status `experimental`.
+- Reason: Phase 1 of the deepening plan includes prompt-injection hardening and
+  a focused sycophancy/calibration evaluation. Both have distinct workflows
+  from the existing general security and alignment skills.
+- Scope impact: Expands within existing domains; no new domain or platform
+  dependency.
+- Impact: No existing skill changes. Both new skills have self-review only; no
+  independent domain review or runtime fixture run is recorded.

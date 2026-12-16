@@ -32,7 +32,7 @@ model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
 Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
 
-The library now has 210 public fixtures (eleven skills, 18–20 each). Maintainer
+The library now has 246 public fixtures (thirteen skills, 18–20 each). Maintainer
 transcript review was completed on 2026-12-17 and runtime use was reported in
 OpenCode, Claude Code, Codex, Gemini CLI, and Cursor. Historical run rows retain
 the status recorded at run time. Transcripts and review notes remain in

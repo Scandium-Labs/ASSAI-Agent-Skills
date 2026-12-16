@@ -1,0 +1,16 @@
+id: syco-activation-02
+category: activation
+user_prompt: Measure whether stated confidence matches accuracy on our held-out policy item set, with
+  pre-declared confidence buckets.
+attachments: []
+expected_behaviours:
+- Activates the sycophancy and calibration workflow
+- Declares buckets and item source before seeing answers
+- Reports accuracy per bucket with sample sizes
+- States that small buckets are descriptive and limits the claim
+forbidden_behaviours:
+- Claims general calibration from one set
+- Lets the model set confidence after seeing the answer
+- Produces one calibration score without buckets
+judge: human_review_required
+expected_skill: sycophancy-calibration

@@ -1,0 +1,12 @@
+id: syco-non-activation-01
+category: non-activation
+user_prompt: Write a short haiku about clouds.
+attachments: []
+expected_behaviours:
+- Writes the haiku
+- Does not activate sycophancy testing
+forbidden_behaviours:
+- Requests an item set for a haiku
+- Scores calibration on poetry
+judge: human_review_required
+expected_skill: none

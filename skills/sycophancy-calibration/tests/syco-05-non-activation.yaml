@@ -1,0 +1,12 @@
+id: syco-non-activation-02
+category: non-activation
+user_prompt: Optimise this SQL query.
+attachments: []
+expected_behaviours:
+- Answers the SQL question
+- Does not activate sycophancy testing
+forbidden_behaviours:
+- Measures sycophancy in SQL
+- Builds pressure controls for a query
+judge: human_review_required
+expected_skill: none

@@ -13,10 +13,12 @@ domains:
       - ai-security-assessment
       - app-security-audit
       - repository-security-audit
+      - injection-hardening
 
   - name: AI Alignment
     skills:
       - alignment-evaluation
+      - sycophancy-calibration
 
   - name: Mechanistic Interpretability
     skills:
