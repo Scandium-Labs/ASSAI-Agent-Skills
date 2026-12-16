@@ -204,6 +204,7 @@ until misuse review, domain review, and runtime fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end review example](examples/end-to-end-review.md)
 - [Authorization and tokens](references/mcp-auth-and-tokens.md)
 - [Tool trust and permissions](references/tool-trust-and-permissions.md)
 - [Transport and deployment](references/transport-and-deployment.md)

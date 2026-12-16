@@ -111,6 +111,7 @@ path, and does not present a diagram as observed runtime behaviour.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end review example](end-to-end-review.md)
 - [Review domains](../references/review-domains.md)
 - [Failure patterns](../references/failure-patterns.md)
 - [Evidence and claims](../references/evidence-and-claims.md)

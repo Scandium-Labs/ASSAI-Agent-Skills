@@ -98,6 +98,7 @@ measurement targets and asks for the evidence that changes the review.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end review example](end-to-end-review.md)
 - [Retrieval quality](../references/retrieval-quality.md)
 - [Grounding and citations](../references/grounding-and-citations.md)
 - [Access and injection](../references/access-and-injection.md)

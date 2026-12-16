@@ -92,6 +92,7 @@ the conclusion, and does not answer from a protocol name.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end review example](end-to-end-review.md)
 - [Authorization and tokens](../references/mcp-auth-and-tokens.md)
 - [Tool trust and permissions](../references/tool-trust-and-permissions.md)
 - [Transport and deployment](../references/transport-and-deployment.md)

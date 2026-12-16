@@ -30,8 +30,8 @@ blocked on people and runtimes, not on repository structure.
 | Product boundary | Done | `PROJECT_SCOPE.md`, README | None |
 | Public repository hygiene | Done | `.gitignore`, `git ls-files`, README | None |
 | Nine-skill catalogue | Done | `skills/catalogue.yaml`, validator | None |
-| Quality baseline | Done | `docs/audits/six-skill-quality-baseline-2026-12-16.md` | Baseline covers the original six; review the three new skills separately |
-| Example coverage | Done | 17 example files | Human review of examples |
+| Quality baseline | Done | `docs/audits/six-skill-quality-baseline-2026-12-16.md`; `docs/audits/agentic-systems-quality-baseline-2026-12-17.md` | Refresh after future skill changes |
+| Example coverage | Done | 20 example files | Human review of examples |
 | Fixture coverage | Partial | 174 fixtures, 18–20 per skill | Original six have two `method` and two `evidence` cases; other categories remain at minimum |
 | Human review | Not started | `docs/instruction-following-rubric.md` | 30-case sample has not been run or reviewed |
 | Runtime compatibility | Partial | `docs/compatibility/README.md` | One unreviewed smoke run each for app and repository audits; full suites untested; Codex and Claude Code unavailable |
@@ -51,8 +51,8 @@ blocked on people and runtimes, not on repository structure.
 - 174 public fixtures, 18–20 per skill, across all 11 categories.
 - 52 reference files with source, publisher, version/date, last-reviewed,
   status, and superseding-version metadata.
-- 17 worked-example files, including agent architecture, MCP integration
-  security, and RAG system review examples in the Agentic Systems wave.
+- 20 worked-example files, including end-to-end review records for the three
+  Agentic Systems skills.
   - safety ambiguity, multi-turn, and end-to-end report;
   - security-assessment ambiguity and authorised assessment;
   - app and repository end-to-end audit records;

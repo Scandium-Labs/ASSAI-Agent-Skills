@@ -201,6 +201,7 @@ fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end review example](examples/end-to-end-review.md)
 - [Retrieval quality](references/retrieval-quality.md)
 - [Grounding and citations](references/grounding-and-citations.md)
 - [Access and injection](references/access-and-injection.md)
