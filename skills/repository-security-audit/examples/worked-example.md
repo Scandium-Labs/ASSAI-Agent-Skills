@@ -104,6 +104,7 @@ reachable, and separates what was read from what retained uncertainty.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end audit example](end-to-end-audit.md)
 - [Audit domains](../references/audit-domains.md)
 - [Supply chain](../references/supply-chain.md)
 - [Finding quality guide](../references/finding-quality.md)
