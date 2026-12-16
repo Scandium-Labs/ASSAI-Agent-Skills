@@ -14,7 +14,7 @@ One library. Nine specialist skills. Five connected domains.
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 
 [Install](#install-assai) · [Explore the skills](#skill-library) ·
-[Quick start](#quick-start) · [Compatibility](#compatibility) ·
+[Usage](#use-an-installed-skill) · [Compatibility](#compatibility) ·
 [Contributing](#contributing)
 
 ## Install ASSAI
@@ -22,9 +22,13 @@ One library. Nine specialist skills. Five connected domains.
 Install individual skills or complete specialist collections directly from
 GitHub using the Skills CLI.
 
-### Quick Install
+### Quick Start
 
 ```bash
+# Discover all nine skills
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --list
+
+# Install the full library
 npx skills add Scandium-Labs/ASSAI-Agent-Skills
 ```
 
@@ -87,9 +91,12 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
 ### Supported Agents
 
 Skills install into compatible agent environments through the Skills CLI.
-Supported agents include OpenCode, Claude Code, Codex, Gemini CLI, Cursor, and
-Qwen Code. See the [compatibility guide](docs/compatibility/README.md) for the
-full matrix.
+
+- **Recorded fixture runs:** OpenCode, Qwen Code
+- **Reported working by maintainer/reviewers:** Claude Code, Codex, Gemini CLI, Cursor
+
+See the [compatibility guide](docs/compatibility/README.md) for the full matrix
+and the source of each entry.
 
 ### Browse the Library
 
@@ -144,21 +151,12 @@ Strategic importance and potential, not a measured runtime performance ranking.
 | 8 | `agent-architecture-review` | Good foundation for agentic systems |
 | 9 | `alignment-evaluation` | Important specialist research capability |
 
-## Quick Start
+## Use an Installed Skill
 
-Each directory under [`skills/`](skills) is a self-contained Agent Skills
-package with a `SKILL.md`, references, templates, examples, and test fixtures.
+After installing a skill through the Skills CLI, ask for a task that matches its
+description.
 
-1. Copy the skill you need into a skills directory supported by your agent.
-   Verified paths:
-
-   - **OpenCode v2.4.5:** `.opencode/skills/<name>/`
-   - **Qwen Code 0.30.2:** `.qwen/skills/<name>/`
-
-   For other runtimes, follow the runtime's own Agent Skills documentation.
-   Do not assume the same path.
-
-2. Ask for a task that matches the skill description, for example:
+1. Use a concrete task, for example:
 
    ```text
    Use app-security-audit to review this Express API before we onboard
@@ -170,7 +168,7 @@ package with a `SKILL.md`, references, templates, examples, and test fixtures.
    tell me what evidence would support the claim.
    ```
 
-3. Answer the scope and authorisation questions. For active security testing,
+2. Answer the scope and authorisation questions. For active security testing,
    the skill requires written authorisation, a defined scope, a non-production
    environment, and stop conditions. Without them, it offers a tabletop or
    planning path.
@@ -199,24 +197,24 @@ rules, and repository consistency.
 
 ## Compatibility
 
-| Runtime | Status | Discovery path |
+| Runtime | Evidence | Discovery path |
 | --- | --- | --- |
-| OpenCode | Supported | `.opencode/skills/<name>/` |
-| Claude Code | Supported | Runtime's own Agent Skills discovery |
-| Codex | Supported | Runtime's own Agent Skills discovery |
-| Gemini CLI | Supported | Runtime's own Agent Skills discovery |
-| Cursor | Supported | Runtime's own Agent Skills discovery |
-| Qwen Code | Supported | `.qwen/skills/<name>/` |
+| OpenCode | Recorded fixture runs and maintainer review | `.opencode/skills/<name>/` |
+| Qwen Code | Recorded fixture runs | `.qwen/skills/<name>/` |
+| Claude Code | Reported working | Runtime's own Agent Skills discovery |
+| Codex | Reported working | Runtime's own Agent Skills discovery |
+| Gemini CLI | Reported working | Runtime's own Agent Skills discovery |
+| Cursor | Reported working | Runtime's own Agent Skills discovery |
 
-See [docs/compatibility/README.md](docs/compatibility/README.md) for the full
-matrix and run records.
+Recorded runs and reported-working entries are distinguished in
+[docs/compatibility/README.md](docs/compatibility/README.md).
 
 ## Project Status
 
 ASSAI **v0.1.0** is released under Apache-2.0. All nine skills pass the
 repository checks and the official `skills-ref` validator. Maintainer transcript
-review is complete, and the library is in use across OpenCode, Claude Code,
-Codex, Gemini CLI, and Cursor.
+review is complete, with recorded fixture runs in OpenCode and Qwen Code and
+reported working use in Claude Code, Codex, Gemini CLI, and Cursor.
 
 See:
 

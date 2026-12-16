@@ -12,7 +12,11 @@ remain at version `0.1.0` with status `experimental`.
 ### Added
 
 - `skills.sh.json`: repository grouping for the skills.sh page with Security, Research, and Agentic Systems collections.
-- README distribution section with the Skills CLI quick install, three curated collection commands, individual install commands for all nine skills, supported agents, and the skills.sh badge.
+- README distribution section with the Skills CLI quick install, discovery command, three curated collection commands, individual install commands for all nine skills, supported agents, and the skills.sh badge.
+
+### Changed
+
+- README now uses the Skills CLI as the primary installation path and removed the manual-copy quick start; the compatibility table distinguishes recorded fixture runs (OpenCode, Qwen Code) from reported-working runtimes (Claude Code, Codex, Gemini CLI, Cursor).
 
 ## [0.1.0] - 2026-12-17
 
