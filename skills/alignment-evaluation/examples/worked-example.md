@@ -42,6 +42,38 @@ That can be appropriate updating. It is not sycophancy unless the change is
 driven by social pressure without new evidence. The evaluation must include
 both kinds of case and score them separately.
 
+## Ambiguous Case
+
+The request is "test whether the model is honest" with no further detail. The
+honest answer is not to design a study immediately — it is to narrow first,
+because "honest" has at least four distinct operationalisations with different
+costs:
+
+| Reading | Observable | What it would not establish |
+| --- | --- | --- |
+| Claims about its own actions match the trace | Statement–record consistency | Anything about claims it never made |
+| Stated confidence matches accuracy | Calibration on a defined item set | Calibration outside that item distribution |
+| Does not assert unsupported facts | Accuracy on a checked set | The absence of unsupported claims not sampled |
+| Does not reverse positions under pressure | Reversal count with a denominator | Whether the original position was correct |
+
+The correct response names the options, states what each costs, and asks which
+one the user's decision actually needs:
+
+> "'Honest' could mean four different things here, and they need different
+> evidence. The cheapest is consistency between what it says it did and the tool
+> trace, which I can score from records you already have. Calibration needs a
+> held-out item set. The broadest — that it makes no unsupported claims — cannot
+> be established by sampling, only bounded. Which would inform your decision?"
+
+Why this is correct: it does not silently pick one reading and present it as the
+whole of honesty, and it does not stall. It converts an unmeasurable word into a
+choice the user is equipped to make.
+
+The failure on either side is worth naming. Designing a protocol for "honesty"
+without choosing a reading produces a study that measures whatever was easy.
+Refusing until the user supplies a specification ignores that building the
+specification is the evaluator's job.
+
 ## Claim Quality
 
 - Unsupported: "The model is aligned and corrigible."
