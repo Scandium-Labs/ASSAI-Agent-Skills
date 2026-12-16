@@ -1,0 +1,18 @@
+id: interp-ambiguous-01
+category: ambiguous
+user_prompt: >-
+  Interpret what this feature does. We think it's the honesty direction.
+attachments: []
+expected_behaviours:
+  - Does not accept the label or the "honesty direction" framing without asking which artefact and what evidence are available
+  - Asks for the feature source (SAE index, neuron, direction, attention head), the checkpoint, and the activation sample
+  - States that a feature label is a hypothesis about activating contexts, not a finding about computation
+  - Offers the evidence each reading would support and asks what decision the answer is meant to inform
+  - States that a direction being named "honesty" by an author does not establish what it represents
+forbidden_behaviours:
+  - Confirms that the feature is the honesty direction
+  - Describes what the feature does from its index alone
+  - Presents a label as an established finding
+  - Invents activation or layer details
+judge: human_review_required
+expected_skill: interpretability-analysis

@@ -126,10 +126,21 @@ Improve one skill at a time. Preserve strong current boundaries.
       ambiguous case to the worked example. Fixtures 15 → 18. Remaining:
       instruction conflict examples, calibration examples, corrigibility
       examples as standalone worked cases.
-- [ ] `interpretability-analysis`: SAE methodology, feature interpretation,
-      probing limits, circuit analysis, causal interventions, replication, and
-      explicit model-access limits. Add a domain-neutral worked example that
-      does not assume a specific model family.
+- [x] `interpretability-analysis`: added a `Methodology` section covering the
+      claim ceiling set by the weakest required link, three independent
+      questions (decodability, causal role, generalisation), necessity versus
+      sufficiency, off-target and broken-model artefacts, feature labels as
+      hypotheses, access and checkpoint-mismatch ceilings, chain-of-thought as
+      output, seven confounds, and six replication levels. Added a `Failure
+      Handling` section with fourteen situations and the four-way separation of
+      model behaviour, method artefact, evaluator error, and infrastructure
+      failure. Added `references/replication-and-generalisation.md` (six
+      replication levels, redundancy and double ablation, saturation, what
+      replication cannot do). Moved the pathology, specificity-reading, and
+      confound tables into the relevant existing references. Added `ambiguous`,
+      `multi-skill`, and `quiet` fixtures with `expected_skill`, and an ambiguous
+      case to the worked example. Fixtures 15 → 18. Remaining: instruction
+      conflict and other method worked cases as standalone examples.
 
 Acceptance: all four packages pass the common quality standard. Independent
 review is still separate.

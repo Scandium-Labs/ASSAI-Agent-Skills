@@ -73,6 +73,18 @@ package versions at `experimental` status, not a tagged repository release.
   findings; and pre-registration. Added a `Failure Handling` section with twelve
   situations. Added `references/operational-definitions.md` and an ambiguous case
   in the worked example. Fixtures 15 → 18.
+- `interpretability-analysis`: added a `Methodology` section covering the claim
+  ceiling set by the weakest required link, three independent questions
+  (decodability, causal role, generalisation), necessity versus sufficiency,
+  off-target and broken-model artefacts, feature labels as hypotheses, access
+  and checkpoint-mismatch ceilings, chain-of-thought as output, seven confounds,
+  and six replication levels. Added a `Failure Handling` section with fourteen
+  situations and the four-way separation of model behaviour, method artefact,
+  evaluator error, and infrastructure failure. Added
+  `references/replication-and-generalisation.md`; moved the feature-pathology,
+  specificity-reading, and confound tables into the existing references. Added
+  `ambiguous`, `multi-skill`, and `quiet` fixtures, and an ambiguous case in the
+  worked example. Fixtures 15 → 18.
 - `preview` is now an accepted `metadata.status`.
 - `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
   dimensions, with mandatory evidence, deficiency gates, and review states kept
