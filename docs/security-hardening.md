@@ -2,7 +2,8 @@
 
 Date: 2026-12-16
 Status: Implemented in the harness and validator; independent security review
-pending.
+pending. Scope: developer-side test tooling only. AssAI does not provide a
+production execution sandbox or evaluation platform; see `PROJECT_SCOPE.md`.
 
 This note records what the fixture harness now enforces and what it does not.
 It covers the risks in audit findings T-01 (runtime isolation) and T-02

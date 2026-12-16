@@ -10,7 +10,8 @@ Status values: `TODO`, `IN PROGRESS`, `DONE`, `BLOCKED`, `DROPPED`.
 Provide open, evidence-led Agent Skills for AI safety, security, alignment, and
 interpretability. Each skill must work without a Scandium account. Results and
 skills must state their limits and must not present a passing test as proof of
-safety.
+safety. AssAI is a skill library, not an evaluation platform, runtime, or hosted
+service; see `PROJECT_SCOPE.md` (D-023).
 
 ## Milestones
 
@@ -40,7 +41,11 @@ safety.
 - [x] Shared evaluation plan, threat model, authorisation checklist, experiment
       record, findings register, and report templates.
 - [x] Glossary and severity-confidence scale.
-- [x] Report and finding JSON Schemas with valid and invalid examples.
+- [x] Report and finding JSON Schemas with valid and invalid examples as skill
+      output templates. Semantic evaluation-report validation belongs to
+      Scandium Eval (D-023).
+- [x] Add `PROJECT_SCOPE.md` with in-scope and out-of-scope boundaries
+      (2026-12-16).
 - [x] Validator, sync tool, link checker, example validator, skill generator.
 - [x] CI workflows for lint, validate, unit tests, behavioural runs, and
       releases.
@@ -64,10 +69,13 @@ safety.
 - [x] Fixture format and harness with dry-run, transcripts, and counts.
 - [x] Harness hardening (2026-12-16): explicit sandbox or unsandboxed mode,
       restricted environment, workspace, process-group cleanup, safe fixture
-      IDs, output confinement, and non-empty deterministic assertions. See
-      `docs/security-hardening.md`.
-- [x] Semantic report checks and `confidence_interval` /
-      `missing_observations` schema fields (2026-12-16).
+      IDs, output confinement, and non-empty deterministic assertions. This is
+      developer test tooling only. See `docs/security-hardening.md`.
+- [x] Remove evaluation-report semantic validation from this repository
+      (2026-12-16, D-023). Scandium Eval owns that contract.
+- [ ] Audit the four flagship skills for purpose, activation, workflow,
+      references, examples, limitations, and compatibility.
+- [ ] Publish one common skill authoring standard and template.
 - [x] Correct the Rule of Two attribution to Meta (2025-10-31) in the security
       skill and OWASP LLM mapping.
 - [x] Local toy model with a synthetic canary and local sink.

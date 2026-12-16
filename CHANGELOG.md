@@ -70,20 +70,19 @@ package versions at `experimental` status, not a tagged repository release.
   sandbox or unsandboxed mode, restricted environment, explicit or temporary
   workspace, process-group kill on timeout, strict fixture IDs, confined
   output paths with symlink checks, and atomic transcript writes.
-- Semantic report checks in `tools/validate_examples.py` for denominator
-  limits, outcome sums, missing-observation reconciliation, confidence
-  intervals, duplicate outcomes or finding IDs, evidence references, and
-  reproducibility fields. Added `confidence_interval` and
-  `missing_observations` fields to the report schema and four semantic-invalid
-  examples in `schemas/examples/semantic-invalid/`.
+- `PROJECT_SCOPE.md` with the skill-library mission, in-scope and out-of-scope
+  work, and the boundary with Scandium Eval (D-023).
 - `docs/security-hardening.md` with enforced controls, residual limits, and an
-  illustrative `bwrap` wrapper.
+  illustrative `bwrap` wrapper. This covers developer test tooling only.
 - Regression tests for harness isolation, path traversal, symlink refusal,
   empty deterministic assertions, restricted environment, workspace, process
-  group cleanup, report semantics, and fixture ID rules.
+  group cleanup, and fixture ID rules.
 
 ### Changed
 
+- Narrowed the repository to a skill library (D-023). Evaluation-report
+  semantic validation and the related schema fields were removed because
+  Scandium Eval owns experiment and evaluation-report validation.
 - Aligned all four `SKILL.md` files with the authoring guide: added optional
   `compatibility` frontmatter, untrusted-data hygiene, and explicit stop
   conditions in the safety, alignment, and interpretability skills; added the
@@ -138,6 +137,11 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Removed
 
+- Removed the `semantic_report_problems()` checks from
+  `tools/validate_examples.py`, the `confidence_interval` and
+  `missing_observations` fields from `schemas/evaluation-report.schema.json`,
+  and the four `schemas/examples/semantic-invalid/` examples. These were added
+  during Phase 2 hardening and then removed before merge under D-023.
 - Removed starter placeholder sections from `README.md`, `road.md`, and
   `session.md`.
 

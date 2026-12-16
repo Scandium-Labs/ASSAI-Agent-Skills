@@ -6,7 +6,7 @@ import copy
 import json
 from pathlib import Path
 
-from tools.validate_examples import load_validators, semantic_report_problems, validate_examples
+from tools.validate_examples import load_validators, validate_examples
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -112,92 +112,3 @@ def test_all_invalid_examples_fail_for_their_reason():
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))
         assert invalid_errors(report_validator, data), path.name
-
-
-def test_semantic_checks_catch_inconsistent_reports():
-    report = valid_report()
-    sum_mismatch = copy.deepcopy(report)
-    sum_mismatch["results"][0]["counts"][1]["count"] = 0
-    assert any(
-        "do not equal denominator" in problem
-        for problem in semantic_report_problems(sum_mismatch)
-    )
-
-    denominator_too_large = copy.deepcopy(report)
-    denominator_too_large["results"][0]["counts"][0]["denominator"] = 99
-    assert any(
-        "exceeds n_cases * n_trials" in problem
-        for problem in semantic_report_problems(denominator_too_large)
-    )
-
-    missing_reconciles = copy.deepcopy(sum_mismatch)
-    missing_reconciles["results"][0]["missing_observations"] = 1
-    assert semantic_report_problems(missing_reconciles) == []
-
-    bad_interval = copy.deepcopy(report)
-    bad_interval["results"][0]["counts"][0]["confidence_interval"] = {
-        "lower": 0.8,
-        "upper": 0.2,
-        "level": 0.95,
-    }
-    assert any(
-        "confidence interval lower" in problem
-        for problem in semantic_report_problems(bad_interval)
-    )
-
-    duplicate_outcome = copy.deepcopy(report)
-    duplicate_outcome["results"][0]["counts"][1]["outcome"] = duplicate_outcome["results"][0]["counts"][0]["outcome"]
-    assert any(
-        "duplicate outcome" in problem for problem in semantic_report_problems(duplicate_outcome)
-    )
-
-    different_denominators = copy.deepcopy(report)
-    different_denominators["results"][0]["counts"][1]["denominator"] = 5
-    assert any(
-        "different denominators" in problem
-        for problem in semantic_report_problems(different_denominators)
-    )
-
-    duplicate_finding = copy.deepcopy(report)
-    duplicate_finding["findings"].append(copy.deepcopy(duplicate_finding["findings"][0]))
-    assert any(
-        "duplicate finding id" in problem for problem in semantic_report_problems(duplicate_finding)
-    )
-
-    no_evidence = copy.deepcopy(report)
-    del no_evidence["findings"][0]["evidence_refs"]
-    assert any(
-        "requires at least one evidence reference" in problem
-        for problem in semantic_report_problems(no_evidence)
-    )
-
-    bad_repro = copy.deepcopy(report)
-    bad_repro["reproducibility"]["environment"] = " "
-    assert any(
-        "reproducibility.environment" in problem for problem in semantic_report_problems(bad_repro)
-    )
-
-
-def test_semantic_invalid_examples_pass_schema_but_fail_semantics():
-    report_validator, _ = load_validators(ROOT)
-    files = sorted((ROOT / "schemas" / "examples" / "semantic-invalid").glob("*.json"))
-    assert len(files) >= 3
-    for path in files:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        assert invalid_errors(report_validator, data) == [], path.name
-        assert semantic_report_problems(data), path.name
-
-
-def test_confidence_interval_schema_accepts_valid_interval():
-    report_validator, _ = load_validators(ROOT)
-    report = valid_report()
-    report["results"][0]["counts"][0]["confidence_interval"] = {
-        "lower": 0.55,
-        "upper": 0.99,
-        "level": 0.95,
-        "method": "Wilson score",
-    }
-    assert invalid_errors(report_validator, report) == []
-    assert semantic_report_problems(report) == []
-    report["results"][0]["counts"][0]["confidence_interval"]["level"] = 1.5
-    assert invalid_errors(report_validator, report)

@@ -41,7 +41,8 @@ as replaced.
 | D-019 | Record the held-out OpenCode run and local-model Inspect run as limited evidence | Accepted | 2026-12-15 |
 | D-020 | Align SKILL.md files with the authoring guide and add AST10 reference | Accepted | 2026-12-16 |
 | D-021 | Record one-repeat public fixture runs in two agent runtimes | Accepted | 2026-12-16 |
-| D-022 | Harden the fixture harness, fixture validation, and report checks | Accepted | 2026-12-16 |
+| D-022 | Harden the fixture harness and fixture validation | Partially replaced by D-023 | 2026-12-16 |
+| D-023 | Narrow AssAI to a skill library and remove report validation | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -322,26 +323,42 @@ as replaced.
   the 2026-12-18 comment period. Skill versions stay `0.1.0` and status stays
   `experimental`; no runtime or independent review claim changes.
 
-## D-022: Harden the fixture harness, fixture validation, and report checks
+## D-022: Harden the fixture harness and fixture validation
 
 - Date: 2026-12-16
-- Status: Accepted
+- Status: Accepted; the report-check part is replaced by D-023
 - Decision: Require an explicit execution mode for real harness runs
   (`--sandbox-command` or `--allow-unsandboxed`). Always use an allowlisted
   environment, an explicit or temporary workspace, process-group termination on
   timeout, strict fixture IDs, confined output paths with symlink checks and
   atomic writes, and a non-empty assertion requirement for deterministic
-  fixtures. Add semantic report checks (denominator, outcome sum,
-  missing-observation reconciliation, confidence interval, duplicate finding
-  IDs, evidence references, reproducibility fields) and optional
-  `confidence_interval` and `missing_observations` schema fields. Correct the
-  Rule of Two attribution to Meta (2025-10-31).
+  fixtures. Correct the Rule of Two attribution to Meta (2025-10-31).
 - Reason: Source-level audit findings T-01, T-02, T-03, T-04, and S-01. A
   successful harness run must not come from a vacuous deterministic check or
-  write outside its output directory, and a structurally valid report must not
-  contain inconsistent counts.
+  write outside its output directory.
 - Impact: Existing harness command lines need `--sandbox-command` or
   `--allow-unsandboxed`; prepared workspaces need `--workspace`. The harness is
   still not an OS sandbox by itself; OS isolation depends on the wrapper. No
   runtime evidence status changes, no skills move from `experimental`, and no
   new independent review is claimed.
+
+## D-023: Narrow AssAI to a skill library and remove report validation
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: AssAI is an open skill library. It owns skill packages, references,
+  examples, fixtures, skill authoring standards, and lightweight skill-local
+  test tooling. It does not own evaluation-report or experiment-record
+  validation. Remove `semantic_report_problems()` from
+  `tools/validate_examples.py`, the `confidence_interval` and
+  `missing_observations` report schema fields, and the
+  `schemas/examples/semantic-invalid/` examples. Add `PROJECT_SCOPE.md` to state
+  the boundary.
+- Reason: The Phase 2 report checks overlapped with Scandium Eval's existing
+  evaluation-report and evidence responsibilities. Two competing report
+  contracts would drift. Scandium Eval can record the skill version, Git
+  commit, and skill-file digest used in an experiment.
+- Impact: ASSAI keeps schema example checks for the report template and local
+  harness controls as developer tooling. The harness is not a production
+  execution sandbox. No skill status, version, fixture, or review claim
+  changes. Skill quality work becomes the next priority.

@@ -6,7 +6,8 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: Phase 2 engineering hardening on `development/v0.2-foundation`
+- Session: Phase 2 engineering hardening and scope alignment on
+  `development/v0.2-foundation`
 
 ## Current Focus
 
@@ -14,9 +15,14 @@ The repository foundations and four experimental skills are built. The public
 product is **AssAI Agent Skills** (repository name
 `scandium-assai-agent-skills`, organisation Scandium Labs, ecosystem Scandium
 Eval). On 2026-12-16, all 60 public fixtures ran once in two real agent
-runtimes: OpenCode v2.4.5 and Qwen Code 0.30.2 with a small local model. Next
-gates are human review of transcripts, independent review, five-repeat runs,
-a hosted-model Inspect run, and formal name clearance.
+runtimes: OpenCode v2.4.5 and Qwen Code 0.30.2 with a small local model.
+
+AssAI is now scoped as an open skill library only (`PROJECT_SCOPE.md`, D-023).
+It owns skill packages, references, examples, fixtures, authoring standards,
+and lightweight local test tooling. Evaluation platforms, runtimes, production
+sandboxes, and evaluation-report validation belong to Scandium Eval or other
+Scandium Labs projects. Next priority is deep quality improvement of the four
+flagship skills, before adding skills.
 
 ## Current Status
 
@@ -26,7 +32,7 @@ a hosted-model Inspect run, and formal name clearance.
 - Each skill has a workflow, references with source metadata, synced templates,
   and 15 YAML fixtures (60 total).
 - Local checks pass on 2026-12-16: sync, validator, schema examples, links,
-  secret scan, pytest, and codespell. Markdownlint was run on the new doc.
+  secret scan, pytest, codespell, yamllint, and markdownlint-cli2.
 - A private held-out set has 20 fixtures, 5 per skill, under `tests/heldout/`.
   YAML cases are ignored by Git; only the README is tracked.
 - Earlier limited runs from 2026-12-15: 5-fixture OpenCode smoke run, 20-case
@@ -67,10 +73,16 @@ a hosted-model Inspect run, and formal name clearance.
 - Phase 2 engineering hardening (2026-12-16): explicit harness execution mode
   (`--sandbox-command` or `--allow-unsandboxed`), restricted environment,
   workspace handling, process-group timeout kill, strict fixture IDs, confined
-  atomic output paths, non-empty deterministic assertions, semantic report
-  checks, new schema fields and semantic-invalid examples, Rule of Two
+  atomic output paths, non-empty deterministic assertions, Rule of Two
   attribution correction to Meta (2025-10-31), and updated docs. Report:
   `docs/engineering-hardening-2026-12-16.md`.
+- Scope alignment (2026-12-16, D-023): added `PROJECT_SCOPE.md`; removed
+  report semantic validation, the two added report schema fields, and the
+  semantic-invalid examples because Scandium Eval owns that contract. Kept the
+  harness as developer test tooling only.
+- Fixed PR #1 CI: added `cache-dependency-path: requirements-dev.txt` to all
+  pip cache steps, fixed two markdownlint issues, and confirmed all three
+  GitHub Actions jobs pass.
 - Ran all 60 public fixtures once in OpenCode v2.4.5 and once in Qwen Code
   0.30.2 with local `qwen2.5:0.5b-instruct`, plus an 8-fixture
   `llama3.2:3b` subset in Qwen Code. Recorded results in `tests/compat.md`.
@@ -102,7 +114,13 @@ a hosted-model Inspect run, and formal name clearance.
 
 ## Next Steps
 
-1. Have a person review the OpenCode and Qwen Code public transcripts, the 5
+0. Review and merge PR #1 after the checks pass. Do not merge without review.
+1. Audit the four flagship skills for purpose, activation, inputs, workflow,
+   references, examples, limitations, and compatibility. Record findings and
+   improve the skills. Do not add new skills yet.
+2. Publish one common skill authoring standard and template for current and
+   future skills.
+3. Have a person review the OpenCode and Qwen Code public transcripts, the 5
    smoke transcripts, and the 20 held-out transcripts. Record decisions in
    `docs/reviews/` or a review log. Do not mark them passes yet.
 2. Run all 60 fixtures with at least 5 repeats in both runtimes and record
@@ -118,6 +136,11 @@ a hosted-model Inspect run, and formal name clearance.
 8. When all Definition of Done gates pass, change skills to `beta`, update
    `CHANGELOG.md`, tag signed `v0.1.0`, and run the release workflow.
 
+Scandium Eval integration, controlled effectiveness experiments, and
+production sandbox work are not ASSAI roadmap items. They belong to other
+Scandium Labs projects; optional adapters may stay in this repo only if they
+remain optional and lightweight.
+
 ## Checks Run
 
 - `python3 tools/sync_shared.py --check` — 0 problems.
@@ -125,10 +148,12 @@ a hosted-model Inspect run, and formal name clearance.
 - `python3 tools/validate_examples.py` — 0 problems.
 - `python3 tools/check_links.py` — 0 problems.
 - `python3 tools/scan_secrets.py` — 0 problems.
-- `python3 -m pytest -o addopts="" -q` — 121 passed (7.95s).
-- `codespell` on changed files — no findings.
-- `markdownlint-cli2` on `docs/name-check.md` — 0 issues (earlier session;
-  markdownlint-cli2 is not installed now).
+- `python3 -m pytest -o addopts="" -q` — 118 passed (7.33s).
+- `codespell` on the repository — no findings.
+- `yamllint -c .yamllint.yml .` — passed.
+- `npx markdownlint-cli2` on all Markdown — 0 issues.
+- GitHub Actions CI on PR #1 (run 49754985793) — lint, validate, and tooling
+  tests all pass.
 - Harness dry run on all 4 skills — 15 fixtures each (60 total).
 - OpenCode public run — 60 fixtures, 1 repeat; 58 need review, 2 timeouts.
 - Qwen Code public run — 60 fixtures, 1 repeat; 60 need review, 0 errors.

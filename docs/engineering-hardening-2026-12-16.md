@@ -55,27 +55,16 @@ Environment: Python 3.13.9 on Linux. Existing checks before the change:
 - Summaries now include `status_counts`; tests check that summary entries,
   status counts, and transcript files agree.
 
-### 4. Report integrity
+### 4. Report integrity (removed before merge)
 
-- `tools/validate_examples.py` adds `semantic_report_problems()` for
-  cross-field checks:
-  - counts never exceed denominators;
-  - denominators never exceed `n_cases * n_trials`;
-  - all outcomes in a result share one denominator;
-  - outcomes are unique;
-  - counts plus `missing_observations` equal the denominator;
-  - confidence intervals have `lower <= upper`;
-  - result categories and finding IDs are unique;
-  - every finding has non-empty `evidence_refs`;
-  - reproducibility has non-empty `environment` and `evidence_location`.
-- `schemas/evaluation-report.schema.json` adds optional `confidence_interval`
-  and `missing_observations` fields with structural bounds.
-- Added four schema-valid, semantically invalid examples in
-  `schemas/examples/semantic-invalid/`: count sum mismatch, denominator too
-  large, inverted confidence interval, and duplicate finding ID.
-- Existing valid examples, valid findings, and the sample report still pass.
-  The schema `$id` still uses the reserved `.example` namespace; changing it
-  needs a controlled Scandium Labs domain and was not done here.
+- The first draft of this change added `semantic_report_problems()` to
+  `tools/validate_examples.py`, two report schema fields, and four
+  semantic-invalid examples.
+- That layer was removed before merge under D-023. ASSAI is a skill library and
+  does not own evaluation-report validation; Scandium Eval owns that contract.
+  The original schema example validation remains unchanged. The schema `$id`
+  still uses the reserved `.example` namespace; changing it needs a controlled
+  Scandium Labs domain and was not done here.
 
 ### 5. Verification
 
@@ -85,17 +74,18 @@ Commands executed after the changes:
 | --- | --- |
 | `python3 tools/validate_skills.py --strict` | `0 error(s), 0 warning(s)` |
 | `python3 tools/sync_shared.py --check` | `sync check: 0 problem(s)` |
-| `python3 tools/validate_examples.py` | `schema examples: 0 problem(s)` |
+| `python3 tools/validate_examples.py` | `schema examples: 0 problem(s)` (after D-023 removal) |
 | `python3 tools/check_links.py` | `link check: 0 problem(s)` |
 | `python3 tools/scan_secrets.py` | `secret scan: 0 problem(s)` |
-| `python3 -m pytest -o addopts="" -q` | `121 passed in 7.95s` |
+| `python3 -m pytest -o addopts="" -q` | see `session.md` for the current count |
 | `python3 tests/harness/run_fixtures.py --dry-run --output out/harness-dry-check` | 15 dry-run fixtures per skill (60 total); temp output removed |
 | `codespell` on all changed docs, schema, workflow, and code files | no findings |
 | Held-out fixture load check via `load_fixtures` | 5 fixtures per skill, 20 total, all IDs valid |
 
-Not run: markdownlint-cli2 is not installed in this environment. No new
-real-runtime behavioural runs were started in this session, and no OS sandbox
-wrapper was executed against a real agent runtime.
+Checks were re-run after D-023 and the CI cache fix; `session.md` records the
+current results. Markdownlint was run later with `npx markdownlint-cli2` and
+fixed two issues. No new real-runtime behavioural runs were started, and no OS
+sandbox wrapper was executed against a real agent runtime.
 
 ### Other correction (audit S-01)
 
@@ -107,28 +97,16 @@ wrapper was executed against a real agent runtime.
 
 ## Changed Files
 
-- `.github/workflows/behavioural.yml`
-- `CHANGELOG.md`
-- `docs/decisions.md`
-- `docs/references-freshness.md`
+- `.github/workflows/behavioural.yml`, `.github/workflows/ci.yml`
+- `CHANGELOG.md`, `PROJECT_SCOPE.md` (new)
+- `docs/decisions.md`, `docs/references-freshness.md`
 - `road.md`
-- `schemas/evaluation-report.schema.json`
-- `schemas/examples/semantic-invalid/report-semantic-invalid-01-count-sum.json`
-- `schemas/examples/semantic-invalid/report-semantic-invalid-02-denominator.json`
-- `schemas/examples/semantic-invalid/report-semantic-invalid-03-interval.json`
-- `schemas/examples/semantic-invalid/report-semantic-invalid-04-duplicate-finding.json`
 - `skills/ai-security-assessment/SKILL.md`
 - `skills/ai-security-assessment/references/owasp-llm-2026-mapping.md`
-- `tests/README.md`
-- `tests/compat.md`
-- `tests/harness/README.md`
-- `tests/harness/run_fixtures.py`
-- `tests/test_harness.py`
-- `tests/test_schemas.py`
-- `tests/test_validator.py`
-- `tools/assai_common.py`
-- `tools/validate_examples.py`
-- `tools/validate_skills.py`
+- `tests/README.md`, `tests/compat.md`, `tests/harness/README.md`
+- `tests/harness/run_fixtures.py`, `tests/test_harness.py`,
+  `tests/test_validator.py`
+- `tools/assai_common.py`, `tools/validate_skills.py`
 - `docs/security-hardening.md` (new)
 - `docs/engineering-hardening-2026-12-16.md` (new)
 
