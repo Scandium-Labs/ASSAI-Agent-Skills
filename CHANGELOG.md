@@ -21,6 +21,10 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- Runtime smoke evidence: one unreviewed OpenCode v2.4.5 run each for
+  `app-security-audit` and `repository-security-audit` on minimal synthetic
+  workspaces, both loading the expected skill. Recorded as `needs_review`, not
+  passes; no real targets or secrets.
 - `docs/audits/expansion-readiness-2026-12-16.md`: self-reviewed status audit
   against the expansion guide, separating completed foundation work from
   blocked human/runtime review and unstarted verticals.
