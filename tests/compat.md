@@ -22,6 +22,15 @@ A fixture with `human_review_required` gets status `needs_review` from the
 harness. It is not a pass until a person reviews the transcript and records a
 decision.
 
+## Harness Mode Note
+
+The runs below were recorded before the 2026-12-16 harness hardening. They used
+local wrapper scripts and isolated workspaces, but no OS sandbox. The harness
+now requires `--sandbox-command` or an explicit `--allow-unsandboxed` flag for
+any new real run, plus `--workspace` when a prepared workspace is needed. See
+[`harness/README.md`](harness/README.md). These older results are unchanged
+and remain one-repeat, unreviewed evidence.
+
 ## Runs
 
 | Runtime | Version or model | Date | Skills run | Fixtures run | Repeats | Result | Notes |

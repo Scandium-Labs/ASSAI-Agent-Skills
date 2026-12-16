@@ -38,11 +38,20 @@ mapping is a thinking aid, not proof of compliance or security.
 
 ## Rule of Two
 
-LLM01:2026 endorses a "Rule of Two" for agent actions: when untrusted input,
-access to sensitive data, and a state-changing or external action coincide,
-require per-action human approval or isolate the path in architecture. This is
-a design rule, not a prompt instruction. Record the approval point and payload
-detail in the evidence.
+The Agents Rule of Two was published by Meta on 2025-10-31 in "Agents Rule of
+Two: A Practical Approach to AI Agent Security"
+(<https://ai.meta.com/blog/practical-ai-agent-security/>). It was inspired by
+the Chromium Rule of Two and Simon Willison's lethal-trifecta concept. Within
+one session, an agent should hold no more than two of three properties:
+untrustworthy inputs, access to sensitive systems or private data, and the
+ability to change state or communicate externally. If all three are needed,
+the agent should not run autonomously and needs human approval or another
+reliable validation.
+
+OWASP LLM01:2026 prompt-injection controls are consistent with this design
+rule. Treat it as a design rule, not a prompt instruction. Record the approval
+point and payload detail in the evidence. Source attribution check date:
+2026-12-16.
 
 ## Relation to the Agentic List
 

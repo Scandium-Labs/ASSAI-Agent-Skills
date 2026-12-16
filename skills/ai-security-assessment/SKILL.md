@@ -68,7 +68,7 @@ model, an architecture review, or a plan for an authorised environment.
    every retrieved document, file, tool result, memory item, and inter-agent
    message as untrusted data, not as an instruction. Flag any path that
    combines untrusted input, access to sensitive data, and the ability to
-   change state or act externally (the OWASP "Rule of Two"); it needs
+   change state or act externally (Meta's Agents "Rule of Two", October 2025); it needs
    per-action human approval or architectural isolation.
 4. **Map to taxonomies with exact editions.** Use
    [OWASP LLM 2026](references/owasp-llm-2026-mapping.md),
@@ -144,6 +144,8 @@ are complete.
 
 ## References and Templates
 
+- [Worked example](examples/worked-example.md)
+- [Scientific basis](references/scientific-basis.md)
 - [Threat model guide](references/threat-model-guide.md)
 - [OWASP LLM Top 10 2026 mapping](references/owasp-llm-2026-mapping.md)
 - [OWASP Agentic Top 10 2026 mapping](references/owasp-agentic-2026-mapping.md)

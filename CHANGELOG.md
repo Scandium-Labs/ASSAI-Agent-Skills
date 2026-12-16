@@ -66,13 +66,42 @@ package versions at `experimental` status, not a tagged repository release.
   need human review.
 - `docs/name-check.md` with dated, informal product and repository name checks.
   It is not legal clearance.
+- Harness security hardening in `tests/harness/run_fixtures.py`: explicit
+  sandbox or unsandboxed mode, restricted environment, explicit or temporary
+  workspace, process-group kill on timeout, strict fixture IDs, confined
+  output paths with symlink checks, and atomic transcript writes.
+- `PROJECT_SCOPE.md` with the skill-library mission, in-scope and out-of-scope
+  work, and the boundary with Scandium Eval (D-023).
+- Worked examples in each of the four skills, with strong, weak, edge-case,
+  unsupported-claim, and qualified-claim examples.
+- `references/scientific-basis.md` in each of the four skills: established
+  methods versus proposed work, assumptions, statistical considerations, and
+  curated primary or official sources with limits.
+- `docs/authoring-standard.md` (draft) and
+  `docs/skills-audit-2026-12-16.md` (author self-audit).
+- `docs/security-hardening.md` with enforced controls, residual limits, and an
+  illustrative `bwrap` wrapper. This covers developer test tooling only.
+- Regression tests for harness isolation, path traversal, symlink refusal,
+  empty deterministic assertions, restricted environment, workspace, process
+  group cleanup, and fixture ID rules.
 
 ### Changed
 
+- Narrowed the repository to a skill library (D-023). Evaluation-report
+  semantic validation and the related schema fields were removed because
+  Scandium Eval owns experiment and evaluation-report validation.
 - Aligned all four `SKILL.md` files with the authoring guide: added optional
   `compatibility` frontmatter, untrusted-data hygiene, and explicit stop
   conditions in the safety, alignment, and interpretability skills; added the
-  OWASP "Rule of Two" to the security threat-model step.
+  Rule of Two to the security threat-model step. (Attribution corrected in
+  D-022 to Meta's Agents Rule of Two, 2025-10-31.)
+- Corrected the Rule of Two attribution in `ai-security-assessment`: it is
+  Meta's Agents Rule of Two (2025-10-31), not an OWASP rule. Updated the
+  OWASP LLM mapping and `docs/references-freshness.md`.
+- Harness CLI and library now refuse a real run without `--sandbox-command` or
+  `--allow-unsandboxed`. Prepared workspaces must be passed with
+  `--workspace`. The behavioural workflow accepts `sandbox_command` /
+  `ASSAI_SANDBOX_CMD`, or an explicit `allow_unsandboxed` choice.
 - Corrected the NIST SP 2400-102 reference URL to
   `https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd` and added the DOI
   `10.6028/NIST.SP.2400-102e2026.ipd`. Re-checked draft status on 2026-12-16;
@@ -108,9 +137,18 @@ package versions at `experimental` status, not a tagged repository release.
   which crashed JSON transcript writing. The harness now decodes them to text,
   records `execution_error`, and continues with the next fixture. Added a
   regression test.
+- Fixture harness: a deterministic fixture with no assertions could pass
+  without checking anything. The validator and harness now reject it.
+- Fixture validation: fixture IDs are restricted to safe lowercase slugs and
+  output paths cannot escape the output directory or follow symlinks.
 
 ### Removed
 
+- Removed the `semantic_report_problems()` checks from
+  `tools/validate_examples.py`, the `confidence_interval` and
+  `missing_observations` fields from `schemas/evaluation-report.schema.json`,
+  and the four `schemas/examples/semantic-invalid/` examples. These were added
+  during Phase 2 hardening and then removed before merge under D-023.
 - Removed starter placeholder sections from `README.md`, `road.md`, and
   `session.md`.
 

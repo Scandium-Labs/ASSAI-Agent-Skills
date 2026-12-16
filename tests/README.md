@@ -50,7 +50,16 @@ Run the harness with a configured runtime. See
   under `tests/heldout/` and is ignored by Git except its README. It must be
   kept out of the public repository.
 - Semantic checks need human reviewers or a validated judge. Literal
-  substring checks are only weak proxies.
+  substring checks are only weak proxies and are labelled as a literal
+  structural check in transcripts.
+- Real harness runs now require an explicit mode: `--sandbox-command` or
+  `--allow-unsandboxed`. The harness restricts environment variables, sets a
+  dedicated workspace, kills process groups on timeout, and confines output
+  paths. See [`harness/README.md`](harness/README.md) and
+  [`docs/security-hardening.md`](../docs/security-hardening.md).
+- The harness is not an OS sandbox by itself. The 2026-12-16 OpenCode and
+  Qwen Code runs used the earlier harness and disposable workspaces, not an
+  OS sandbox.
 - Fixture results do not establish that an evaluation method is scientifically
   sound for every deployment.
 

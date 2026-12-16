@@ -5,8 +5,10 @@
 This guide is the method and rule set for the repository. It is a living
 document. Change it by pull request and record large changes in
 [docs/decisions.md](docs/decisions.md). The repository is
-`scandium-assai-agent-skills`, published by Scandium Labs as part of the
-Scandium Eval ecosystem.
+`scandium-assai-agent-skills`, published by Scandium Labs. The scope boundary
+is in [PROJECT_SCOPE.md](PROJECT_SCOPE.md): AssAI is a skill library, not an
+evaluation platform, runtime, or hosted service. Scandium Eval is a separate,
+optional platform.
 
 ## 1. Purpose and Position
 
@@ -146,8 +148,9 @@ items to the public repository.
 
 ## 6. Agent Skills Format
 
-Follow the [Agent Skills specification](https://agentskills.io/specification).
-Each skill is a directory with `SKILL.md` and YAML frontmatter.
+Follow the [Agent Skills specification](https://agentskills.io/specification)
+and the [skill authoring standard](docs/authoring-standard.md). Each skill is a
+directory with `SKILL.md` and YAML frontmatter.
 
 - `name`: required, 1 to 64 characters, lowercase letters, digits, and single
   hyphens. It must not start or end with a hyphen, must not contain two hyphens
@@ -278,8 +281,10 @@ Every substantive evaluation uses these shared artefacts:
 - **Final report:** summary; scope and authority; method and version; coverage;
   results; findings; limits; recommendations; reproducibility and sources.
 
-Reports follow `schemas/evaluation-report.schema.json`. They state the date and
-tested version, and they say the result is limited to the tested conditions.
+Reports follow `schemas/evaluation-report.schema.json` as a lightweight output
+template for skills. They state the date and tested version, and they say the
+result is limited to the tested conditions. Semantic validation of evaluation
+reports and experiment records belongs to Scandium Eval, not this repository.
 
 ## 12. Quality Assurance
 

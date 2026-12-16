@@ -13,8 +13,10 @@ Interpretability.** Each skill gives an agent a repeatable workflow: how to
 scope a question, choose a method, inspect evidence, state limits, and produce
 a structured result.
 
-Maintainer: Scandium Labs. Ecosystem: Scandium Eval. Licence: Apache-2.0.
-Repository name: `assai-agent-skills`.
+Maintainer: Scandium Labs. Licence: Apache-2.0. Repository name:
+`assai-agent-skills`. AssAI is an open skill library. Scandium Eval is a
+separate, optional evaluation platform; this library does not require it. See
+[PROJECT_SCOPE.md](PROJECT_SCOPE.md) for the boundary.
 
 ## Status
 
@@ -78,7 +80,7 @@ python3 tools/validate_skills.py --strict
 # Check that vendored templates match shared/templates
 python3 tools/sync_shared.py --check
 
-# Validate report schemas and their valid/invalid examples
+# Check report and finding schema examples (skill output templates)
 python3 tools/validate_examples.py
 
 # Check relative links in Markdown files
@@ -117,6 +119,7 @@ docs/                   Decisions, review records, and reference freshness log
 
 Key project files:
 
+- [PROJECT_SCOPE.md](PROJECT_SCOPE.md) — what AssAI is and is not.
 - [GUIDE.md](GUIDE.md) — methodology and repository rules.
 - [agents.md](agents.md) — how agents and contributors work here.
 - [session.md](session.md) — current handoff state.

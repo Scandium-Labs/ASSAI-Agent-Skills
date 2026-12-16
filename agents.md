@@ -9,10 +9,12 @@ Read these files before you change anything:
 
 1. `session.md` — current state, gaps, and next steps.
 2. `road.md` — milestones and release blockers.
-3. `GUIDE.md` — project method and repository rules.
-4. `README.md` — project overview and commands.
-5. `docs/decisions.md` — past decisions and their reasons.
-6. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
+3. `PROJECT_SCOPE.md` — what the library is and is not.
+4. `GUIDE.md` — project method and repository rules.
+5. `docs/authoring-standard.md` — minimum skill package and quality standard.
+6. `README.md` — project overview and commands.
+7. `docs/decisions.md` — past decisions and their reasons.
+8. `docs/reviewers.md` and `docs/reviews/` — review status and pending gates.
 
 Check the working tree if this is a Git checkout:
 
@@ -27,6 +29,7 @@ git status --short
 ├── agents.md          # This file
 ├── session.md         # Living handoff notes
 ├── road.md            # Milestones and status
+├── PROJECT_SCOPE.md   # Skill-library scope and boundaries
 ├── GUIDE.md           # Method and repository rules
 ├── README.md          # Overview and local checks
 ├── LICENSE            # Apache-2.0

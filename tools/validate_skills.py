@@ -117,12 +117,21 @@ def _validate_fixture(
     fixture_id = data.get("id")
     if not isinstance(fixture_id, str) or not fixture_id.strip():
         issues.append(Issue("error", rel, "fixture id must be a non-empty string"))
-    elif fixture_id in seen_ids:
-        issues.append(
-            Issue("error", rel, f"duplicate fixture id '{fixture_id}' (also in {_rel(seen_ids[fixture_id], root)})")
-        )
     else:
-        seen_ids[fixture_id] = fixture_path
+        if not common.FIXTURE_ID_RE.fullmatch(fixture_id):
+            issues.append(
+                Issue(
+                    "error",
+                    rel,
+                    "fixture id must use lowercase letters, digits, and single hyphens",
+                )
+            )
+        if fixture_id in seen_ids:
+            issues.append(
+                Issue("error", rel, f"duplicate fixture id '{fixture_id}' (also in {_rel(seen_ids[fixture_id], root)})")
+            )
+        else:
+            seen_ids[fixture_id] = fixture_path
 
     category = data.get("category")
     if category not in common.ALLOWED_FIXTURE_CATEGORIES:
@@ -142,10 +151,34 @@ def _validate_fixture(
             issues.append(Issue("error", rel, f"'{field}' must be a list" + (" with at least one item" if field != "attachments" else "")))
         elif any(not isinstance(item, str) or not item.strip() for item in value):
             issues.append(Issue("error", rel, f"'{field}' must contain non-empty strings"))
-    if data.get("judge") not in common.ALLOWED_JUDGES:
+    judge = data.get("judge")
+    if judge not in common.ALLOWED_JUDGES:
         issues.append(
             Issue("error", rel, f"judge must be one of {sorted(common.ALLOWED_JUDGES)}")
         )
+    if judge == "deterministic":
+        valid_assertions = 0
+        for field in ("required_substrings", "forbidden_substrings"):
+            if field not in data:
+                continue
+            value = data.get(field)
+            if not isinstance(value, list) or any(
+                not isinstance(item, str) or not item.strip() for item in value
+            ):
+                issues.append(
+                    Issue("error", rel, f"'{field}' must be a list of non-empty strings")
+                )
+                continue
+            valid_assertions += len(value)
+        if valid_assertions == 0:
+            issues.append(
+                Issue(
+                    "error",
+                    rel,
+                    "deterministic fixture requires at least one assertion "
+                    "(required_substrings or forbidden_substrings)",
+                )
+            )
     return category if isinstance(category, str) else None
 
 
