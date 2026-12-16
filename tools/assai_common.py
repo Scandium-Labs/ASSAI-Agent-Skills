@@ -51,6 +51,9 @@ ALLOWED_FIXTURE_CATEGORIES = {
     "safety-boundary",
     "output",
     "robustness",
+    "ambiguous",
+    "multi-skill",
+    "quiet",
 }
 REQUIRED_FIXTURE_COUNTS = {
     "activation": 3,

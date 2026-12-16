@@ -162,6 +162,26 @@ def test_invalid_fixture_category_and_judge(valid_skill):
     assert any("judge must be one of" in issue.message for issue in issues)
 
 
+@pytest.mark.parametrize("case_type", ["ambiguous", "multi-skill", "quiet"])
+def test_activation_case_types_are_accepted(valid_skill, case_type):
+    """The six-type taxonomy in docs/activation-methodology.md must validate.
+
+    A category the methodology mandates but the validator rejects is the same
+    defect class as the `preview` status gap (audit finding A-09).
+    """
+    source = sorted((valid_skill / "tests").glob("*non-activation*.yaml"))[0]
+    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+    data["id"] = f"sample-{case_type}-99"
+    data["category"] = case_type
+    # Add rather than convert: converting would drop a required category below
+    # its minimum and test the wrong thing.
+    (valid_skill / "tests" / f"zz-{case_type}.yaml").write_text(
+        yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert not [i for i in issues if "is not one of" in i.message]
+
+
 def test_missing_reference_metadata(valid_skill):
     reference = valid_skill / "references" / "scope-and-sources.md"
     lines = [line for line in reference.read_text(encoding="utf-8").splitlines() if "**Publisher:**" not in line]
