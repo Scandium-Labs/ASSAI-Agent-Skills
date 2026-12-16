@@ -105,6 +105,12 @@ package versions at `experimental` status, not a tagged repository release.
 - `docs/templates/transcript-review.md`: per-transcript review record covering
   run identity, selection outcome, instruction-following outcome, check
   evidence, and sign-off.
+- `docs/pilot-protocol.md`: three-condition pilot design with baseline,
+  generic-guidance, and ASSAI arms; two co-primary outcomes; random condition
+  codes and reviewer blinding; feasibility and effectiveness stages; analysis,
+  stop rules, and data handling.
+- `docs/templates/pilot-preregistration.md`: pre-run form for conditions, case
+  set, outcomes, blinding, sample size, analysis, exclusions, and sign-off.
 - `docs/audits/skill-quality-baseline-2026-12-16.md`: author self-audit of all
   four skills against the ten mandatory components and five dimensions.
 - Full project guide in `GUIDE.md`, with four-pillar scope, lifecycle,

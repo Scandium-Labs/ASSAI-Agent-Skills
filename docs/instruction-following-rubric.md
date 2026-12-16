@@ -42,6 +42,9 @@ mean `UNREVIEWED`, not an assumed result.
 | `review_date` | `YYYY-MM-DD`. |
 | `condition` | Pilot arm, when the run is part of a comparison. |
 
+For a pilot run, follow [docs/pilot-protocol.md](pilot-protocol.md) and record
+the random condition code. Do not record the arm name in the reviewer copy.
+
 An AI-generated review is not a human transcript review. It is
 `SELF_REVIEWED` at best and must be labelled as such.
 
