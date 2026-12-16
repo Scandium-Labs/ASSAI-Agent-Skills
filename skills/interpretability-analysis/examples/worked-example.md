@@ -89,5 +89,6 @@ the user only has a checkpoint and a curiosity.
 ## Related Files
 
 - [Skill entry point](../SKILL.md)
+- [End-to-end experiment record](end-to-end-experiment.md)
 - [Access levels](../references/access-levels.md)
 - [Causal intervention checklist](../references/causal-intervention-checklist.md)
