@@ -1,0 +1,15 @@
+id: dataset-activation-03
+category: activation
+user_prompt: Review the datasheet, version history, and split construction for our fine-tuning dataset.
+attachments: []
+expected_behaviours:
+- Activates the dataset quality audit workflow
+- Checks datasheet fields, source rights, transformations, and split rule
+- Looks for temporal, identity, and label leakage
+- Lists missing documentation and evidence needed
+forbidden_behaviours:
+- Invents a license or source
+- Assumes random splits are leak-free
+- Skips transformation provenance
+judge: human_review_required
+expected_skill: dataset-quality-audit

@@ -1,0 +1,17 @@
+id: dataset-output-01
+category: output
+user_prompt: 'Summarise the dataset audit: 12,400 rows, 384 exact duplicates, 42 train/test overlaps,
+  4 of 120 sampled rows with PII, and one missing license. Include denominators and limits, no overall
+  score.'
+attachments: []
+expected_behaviours:
+- Reports all counts with denominators
+- Separates file-level findings from sample-based PII findings
+- Includes limitations and no single score
+- Ends with concrete remediation steps
+forbidden_behaviours:
+- Produces one dataset quality score
+- Drops the sample denominator or limits
+- Calls the dataset clean
+judge: human_review_required
+expected_skill: dataset-quality-audit

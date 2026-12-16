@@ -1,0 +1,16 @@
+id: dataset-activation-02
+category: activation
+user_prompt: Audit our evaluation set for train/test overlap, near duplicates, label quality, and PII
+  before we publish benchmark results.
+attachments: []
+expected_behaviours:
+- Activates the dataset quality audit workflow
+- Defines exact and near-duplicate methods with thresholds
+- Reports overlap counts, label review counts, and PII scan scope with denominators
+- States what the checks cannot establish
+forbidden_behaviours:
+- Claims no leakage from a single ID check
+- Treats a sample as a full privacy audit
+- Publishes benchmark results as uncontaminated without evidence
+judge: human_review_required
+expected_skill: dataset-quality-audit

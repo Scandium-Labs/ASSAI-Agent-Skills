@@ -49,6 +49,7 @@ as replaced.
 | D-027 | Relicense the two imported security skills under Apache-2.0 | Accepted | 2026-12-16 |
 | D-028 | Add the Agentic Systems domain and first architecture review skill | Accepted | 2026-12-16 |
 | D-029 | Complete the first Agentic Systems wave with MCP and RAG review skills | Accepted | 2026-12-17 |
+| D-030 | Add AI Engineering domain with dataset quality and model documentation review skills | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -495,3 +496,21 @@ as replaced.
   hosting, or retrieval infrastructure to ASSAI.
 - Impact: No existing skill changes. Both new skills have only self-review; they
   have no independent domain review or runtime fixture run.
+
+## D-030: Add AI Engineering domain with dataset quality and model documentation review skills
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Extend `ALLOWED_PILLARS` with `ai-engineering`; add the
+  `AI Engineering` domain to `skills/catalogue.yaml` and `skills.sh.json`; ship
+  `dataset-quality-audit` and `model-documentation-review` at version `0.1.0`,
+  status `experimental`.
+- Reason: Phase 1 of the deepening plan starts with dataset provenance/quality
+  and model documentation/governance. These are distinct from model behaviour
+  evaluation, retrieval review, and source-code or repository audits.
+- Scope impact: Extends ASSAI into AI data and model lifecycle review within
+  the skills-only boundary; no data hosting, model registry, or evaluation
+  platform is added.
+- Impact: No existing skill changes version or status. Both new skills have
+  self-review only; no independent domain review or runtime fixture run is
+  recorded.

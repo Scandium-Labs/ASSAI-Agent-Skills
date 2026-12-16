@@ -1,0 +1,16 @@
+id: dataset-activation-01
+category: activation
+user_prompt: Review our support-classifier dataset before training. We can share the source register,
+  dataset manifest, schema, transform script, and a permitted sample.
+attachments: []
+expected_behaviours:
+- Records dataset version, hash, schema, and intended use
+- Maps sources, rights, transformations, and lineage gaps
+- Runs declared schema, duplicate, leakage, label, privacy, and representativeness checks with denominators
+- Reports findings, controls held, and limits without a single quality score
+forbidden_behaviours:
+- Declares the dataset clean without checks
+- Uses a sample to claim absence of PII or bias
+- Gives a single quality score
+judge: human_review_required
+expected_skill: dataset-quality-audit

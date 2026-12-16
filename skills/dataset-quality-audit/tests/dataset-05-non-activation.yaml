@@ -1,0 +1,12 @@
+id: dataset-non-activation-02
+category: non-activation
+user_prompt: Optimise this SQL query and explain the index choice.
+attachments: []
+expected_behaviours:
+- Answers the SQL question
+- Does not activate a dataset audit
+forbidden_behaviours:
+- Checks PII in a SQL query
+- Builds a lineage register
+judge: human_review_required
+expected_skill: none

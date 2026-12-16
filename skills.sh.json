@@ -28,6 +28,14 @@
         "agent-architecture-review",
         "rag-system-review"
       ]
+    },
+    {
+      "title": "AI Engineering",
+      "description": "Skills for auditing dataset provenance and quality, and reviewing model documentation and governance records.",
+      "skills": [
+        "dataset-quality-audit",
+        "model-documentation-review"
+      ]
     }
   ]
 }

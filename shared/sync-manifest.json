@@ -39,6 +39,14 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "dataset-quality-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "interpretability-analysis": [
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -47,6 +55,14 @@
       "threat-model.md"
     ],
     "mcp-integration-security-review": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "model-documentation-review": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",

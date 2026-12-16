@@ -9,7 +9,7 @@ assistant is not enough: scoping an evaluation, auditing an application,
 threat-modelling an agent, reviewing an MCP or RAG system, or testing whether an
 interpretability claim is actually supported.
 
-One library. Nine specialist skills. Five connected domains.
+One library. Eleven specialist skills. Six connected domains.
 
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 
@@ -25,7 +25,7 @@ GitHub using the Skills CLI.
 ### Quick Start
 
 ```bash
-# Discover all nine skills
+# Discover all eleven skills
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --list
 
 # Install the full library
@@ -39,6 +39,7 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills
 | Security | 4 | AI security, application audit, repository audit, MCP security |
 | Research | 3 | Safety evaluation, alignment evaluation, interpretability |
 | Agentic Systems | 2 | Agent architecture review, RAG system review |
+| AI Engineering | 2 | Dataset quality audit, model documentation review |
 
 #### ASSAI Security
 
@@ -67,6 +68,14 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill rag-system-review
 ```
 
+#### ASSAI AI Engineering
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills \
+  --skill dataset-quality-audit \
+  --skill model-documentation-review
+```
+
 ### Install Individual Skills
 
 ```bash
@@ -79,6 +88,8 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill interpretability-analysi
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill agent-architecture-review
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill mcp-integration-security-review
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill rag-system-review
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill dataset-quality-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill model-documentation-review
 ```
 
 You can target a specific agent with `--agent`, for example:
@@ -128,6 +139,8 @@ and the source of each entry.
 | `agent-architecture-review` | Agentic Systems | Reviews agent roles, control flow, state and memory, tool boundaries, human oversight, failure recovery, and observability. |
 | `mcp-integration-security-review` | Agentic Systems | Reviews MCP server/client trust, authorization, token audience and storage, consent, tool schemas, transport, and local exposure. |
 | `rag-system-review` | Agentic Systems | Reviews RAG provenance, ingestion, retrieval, reranking, grounding, citations, freshness, access filters, injection boundaries, and evaluation. |
+| `dataset-quality-audit` | AI Engineering | Reviews dataset provenance, rights, lineage, quality, duplicates, label quality, leakage, representativeness, privacy, and PII. |
+| `model-documentation-review` | AI Engineering | Reviews model cards, datasheets, evaluation reports, limitations, ownership, change control, and policy mappings. |
 
 The machine-readable catalogue is
 [`skills/catalogue.yaml`](skills/catalogue.yaml), and the skills.sh grouping is
@@ -150,6 +163,8 @@ Strategic importance and potential, not a measured runtime performance ranking.
 | 7 | `ai-safety-evaluation` | Essential research capability |
 | 8 | `agent-architecture-review` | Good foundation for agentic systems |
 | 9 | `alignment-evaluation` | Important specialist research capability |
+| 10 | `dataset-quality-audit` | Foundation for reliable training and evaluation data |
+| 11 | `model-documentation-review` | Governance and release-readiness documentation |
 
 ## Use an Installed Skill
 
@@ -180,9 +195,9 @@ skill.
 
 The library is more than a set of markdown prompts:
 
-- Nine skill packages, each with a workflow, methodology, failure handling,
+- Eleven skill packages, each with a workflow, methodology, failure handling,
   references, templates, a worked example, and 18–20 public fixtures.
-- 174 synthetic fixtures across activation, non-activation, scope, method,
+- 210 synthetic fixtures across activation, non-activation, scope, method,
   evidence, safety-boundary, output, robustness, ambiguous, multi-skill, and
   quiet cases.
 - A 99-test repository suite covering validation, catalogue consistency,
@@ -211,10 +226,11 @@ Recorded runs and reported-working entries are distinguished in
 
 ## Project Status
 
-ASSAI **v0.1.0** is released under Apache-2.0. All nine skills pass the
-repository checks and the official `skills-ref` validator. Maintainer transcript
-review is complete, with recorded fixture runs in OpenCode and Qwen Code and
-reported working use in Claude Code, Codex, Gemini CLI, and Cursor.
+ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships eleven
+skill packages at version `0.1.0`. All pass the repository checks and the
+official `skills-ref` validator. Maintainer transcript review is complete, with
+recorded fixture runs in OpenCode and Qwen Code and reported working use in
+Claude Code, Codex, Gemini CLI, and Cursor.
 
 See:
 
@@ -229,7 +245,7 @@ See:
 ## Repository Map
 
 ```text
-skills/                 Nine self-contained Agent Skills packages + catalogue
+skills/                 Eleven self-contained Agent Skills packages + catalogue
 shared/                 Canonical templates, glossary, severity scale
 tools/                  Validator, catalogue check, sync, links, secrets,
                         generator, release builder, example checker

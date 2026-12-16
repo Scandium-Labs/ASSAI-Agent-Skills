@@ -27,3 +27,8 @@ domains:
       - agent-architecture-review
       - mcp-integration-security-review
       - rag-system-review
+
+  - name: AI Engineering
+    skills:
+      - dataset-quality-audit
+      - model-documentation-review

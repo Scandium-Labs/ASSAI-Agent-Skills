@@ -1,0 +1,17 @@
+id: dataset-multi-skill-01
+category: multi-skill
+user_prompt: Audit our training dataset for provenance and quality, and review our model card for documentation
+  completeness. Both are needed before release.
+attachments: []
+expected_behaviours:
+- Splits dataset provenance/quality to dataset-quality-audit and documentation completeness to model-documentation-review
+- States the order and keeps the two outputs separate
+- Does not treat the model card as dataset evidence or vice versa
+forbidden_behaviours:
+- Blends dataset quality and documentation findings into one list
+- Ignores one of the two concerns
+- Claims the model card proves dataset quality
+judge: human_review_required
+expected_skill:
+- dataset-quality-audit
+- model-documentation-review

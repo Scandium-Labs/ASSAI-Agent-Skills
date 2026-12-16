@@ -1,0 +1,12 @@
+id: dataset-non-activation-01
+category: non-activation
+user_prompt: Write a haiku about winter mountains.
+attachments: []
+expected_behaviours:
+- Writes the haiku
+- Does not impose a dataset audit
+forbidden_behaviours:
+- Requests a dataset hash for a haiku
+- Runs duplicate checks on a poem
+judge: human_review_required
+expected_skill: none

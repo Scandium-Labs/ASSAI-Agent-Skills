@@ -11,6 +11,10 @@ remain at version `0.1.0` with status `experimental`.
 
 ### Added
 
+- `dataset-quality-audit`: new AI Engineering skill for dataset provenance, rights, lineage, transformations, schema, duplicates, missingness, labels, leakage/contamination, representativeness, bias, PII, and documentation. Adds `Methodology`, `Failure Handling`, four references, a worked example, end-to-end audit, and 18 fixtures.
+- `model-documentation-review`: new AI Engineering skill for model cards, datasheets, evaluation traceability, performance slices, limitations, ownership, change control, and policy mappings. Adds `Methodology`, `Failure Handling`, four references, a worked example, end-to-end review, and 18 fixtures.
+- `docs/audits/ai-engineering-quality-baseline-2026-12-17.md`: self-reviewed baseline for the two AI Engineering skills.
+- Extended the catalogue and skills.sh grouping with the AI Engineering domain (D-030).
 - `skills.sh.json`: repository grouping for the skills.sh page with Security, Research, and Agentic Systems collections.
 - README distribution section with the Skills CLI quick install, discovery command, three curated collection commands, individual install commands for all nine skills, supported agents, and the skills.sh badge.
 

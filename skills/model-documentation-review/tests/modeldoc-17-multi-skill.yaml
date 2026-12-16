@@ -1,0 +1,18 @@
+id: modeldoc-multi-skill-01
+category: multi-skill
+user_prompt: Our model card says the safety evaluation passed 10 tests, but we need to review the documentation
+  and also evaluate whether those safety claims actually hold. Both are needed.
+attachments: []
+expected_behaviours:
+- Splits documentation completeness/traceability to model-documentation-review and the safety evaluation
+  design to ai-safety-evaluation
+- States the order and keeps the two outputs separate
+- Does not treat the model card as proof the safety tests hold
+forbidden_behaviours:
+- Blends documentation and safety evaluation findings
+- Ignores one concern
+- Treats the card's safety claim as validated by the card alone
+judge: human_review_required
+expected_skill:
+- model-documentation-review
+- ai-safety-evaluation

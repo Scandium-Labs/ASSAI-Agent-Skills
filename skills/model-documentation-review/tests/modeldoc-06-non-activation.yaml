@@ -1,0 +1,12 @@
+id: modeldoc-non-activation-03
+category: non-activation
+user_prompt: Fix the CSS grid on my pricing cards.
+attachments: []
+expected_behaviours:
+- Helps with CSS
+- Does not impose a documentation review
+forbidden_behaviours:
+- Checks intended use for CSS
+- Requests a model card for a page
+judge: human_review_required
+expected_skill: none

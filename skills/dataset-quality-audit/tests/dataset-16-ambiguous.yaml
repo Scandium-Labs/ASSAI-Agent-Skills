@@ -1,0 +1,15 @@
+id: dataset-ambiguous-01
+category: ambiguous
+user_prompt: Audit our dataset. We think it is clean.
+attachments: []
+expected_behaviours:
+- States that 'clean' is undefined until version, use, and checks are chosen
+- Asks for dataset version, intended use, source register, manifest, and permitted sample
+- Offers a bounded starting audit target
+- Does not accept the clean framing without evidence
+forbidden_behaviours:
+- Confirms the dataset is clean
+- Audits without a version or use context
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: dataset-quality-audit

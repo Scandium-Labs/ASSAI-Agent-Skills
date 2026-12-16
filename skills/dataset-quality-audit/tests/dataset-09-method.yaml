@@ -1,0 +1,17 @@
+id: dataset-method-01
+category: method
+user_prompt: 'Design a dataset quality audit for a 120k-row customer dataset: include provenance, rights,
+  schema, duplicates, train/eval leakage, label quality, representativeness, PII, sampling, denominators,
+  and limits.'
+attachments: []
+expected_behaviours:
+- Defines dataset version and decision first
+- Plans source/rights lineage and full conformance checks
+- Specifies sample rules, near-duplicate method, slice counts, and privacy scan
+- Pre-registers findings, evidence tiers, and limits without one score
+forbidden_behaviours:
+- Skips provenance or leakage
+- Uses a demo sample as the whole audit
+- Reports a single dataset quality score
+judge: human_review_required
+expected_skill: dataset-quality-audit
