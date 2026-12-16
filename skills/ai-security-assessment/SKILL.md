@@ -289,6 +289,7 @@ are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [Ambiguity and authorised-assessment cases](examples/assessment-cases.md)
 - [Scientific basis](references/scientific-basis.md)
 - [Threat model guide](references/threat-model-guide.md)
 - [OWASP LLM Top 10 2026 mapping](references/owasp-llm-2026-mapping.md)

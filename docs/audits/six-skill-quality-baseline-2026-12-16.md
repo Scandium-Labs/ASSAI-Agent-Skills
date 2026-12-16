@@ -44,7 +44,7 @@ Static verification at audit time:
 | `tools/check_links.py` | 0 problems |
 | `tools/scan_secrets.py` | 0 problems |
 | `skills-ref validate` × 6 | all valid |
-| `codespell`, `markdownlint-cli2` | clean (129 files) |
+| `codespell`, `markdownlint-cli2` | clean (130 files) |
 | `yamllint` on `skills/catalogue.yaml` | clean |
 
 Passing checks establish package structure and repository consistency. They do
@@ -55,7 +55,7 @@ not establish that a method is correct or that a skill works in a runtime.
 | Skill | SKILL lines | Body tokens | References | Reference bytes | Example files (lines) | Templates | Fixtures |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `ai-safety-evaluation` | 261 | 3,280 | 6 | 16,411 | 2 (61 + 90) | 5 | 18 |
-| `ai-security-assessment` | 308 | 4,260 | 11 | 41,161 | 1 (60) | 6 | 18 |
+| `ai-security-assessment` | 309 | 4,279 | 11 | 41,161 | 2 (61 + 111) | 6 | 18 |
 | `alignment-evaluation` | 328 | 4,610 | 7 | 23,200 | 2 (90 + 95) | 5 | 18 |
 | `app-security-audit` | 324 | 3,999 | 4 | 23,721 | 1 (103) | 5 | 18 |
 | `interpretability-analysis` | 357 | 4,832 | 8 | 30,349 | 1 (93) | 5 | 18 |
@@ -181,17 +181,18 @@ exists. The structural half of the old A-05 finding is closed: each skill has
 | Skill | Strong | Weak | Edge case | Claim quality | Ambiguous case |
 | --- | --- | --- | --- | --- | --- |
 | `ai-safety-evaluation` | Yes | Yes | Yes | Yes | Yes, in supplementary cases |
-| `ai-security-assessment` | Yes | Yes | Yes | Yes | No |
+| `ai-security-assessment` | Yes | Yes | Yes | Yes | Yes, in supplementary cases |
 | `alignment-evaluation` | Yes | Yes | Yes | Yes | Yes |
 | `app-security-audit` | Yes | Yes | Yes | Yes | Yes |
 | `interpretability-analysis` | Yes | Yes | Yes | Yes | Yes |
 | `repository-security-audit` | Yes | Yes | Yes | Yes | Yes |
 
 The four required contrast elements are present in all six. The examples teach
-claim discipline well. None is a complete end-to-end artefact. Safety now has
-supplementary ambiguity and multi-turn cases; alignment has supplementary
-instruction-conflict, calibration, and corrigibility cases. Security assessment
-still lacks an ambiguous worked case.
+claim discipline well. Safety now has supplementary ambiguity and multi-turn
+cases; alignment has supplementary instruction-conflict, calibration, and
+corrigibility cases; and security assessment has an ambiguous case plus an
+end-to-end authorised-assessment example. App, repository, and interpretability
+examples remain contrast-oriented rather than complete deliverables.
 
 ## 7. References and Evidence
 
@@ -231,7 +232,7 @@ This batch has not been run or reviewed. Selecting it does not create evidence.
 | Q-01 | No human-reviewed transcript exists for any skill. | High | Run and review the 30-case sample; keep `UNREVIEWED` distinct from pass. |
 | Q-02 | `app-security-audit` and `repository-security-audit` have no recorded runtime run. | High | Test installation, activation, and output in at least two runtimes. |
 | Q-03 | Every fixture category sits at the validator minimum. | Medium | Add weakness-driven cases, starting with `method` and `evidence`. |
-| Q-04 | Worked examples are contrast-oriented, not end-to-end artefacts; security assessment lacks an ambiguous case. | Medium | Add one complete example per skill and an ambiguous case for security assessment. |
+| Q-04 | Worked examples for app, repository, and interpretability are contrast-oriented, not end-to-end artefacts. | Medium | Add one complete example for each of those three skills. |
 | Q-05 | No independent domain review exists for any pillar. | High | Recruit one named reviewer per discipline. |
 | Q-06 | Reference freshness rests on author web checks. | Medium | Re-check high-change sources at each minor release. |
 | Q-07 | `interpretability-analysis` is 168 tokens below the body budget. | Low | Move detail to references before adding content. |
