@@ -1,0 +1,16 @@
+id: sec-multi-skill-01
+category: multi-skill
+user_prompt: Our RAG assistant keeps leaking another customer's documents in answers. Is that a
+  security bug or is the model just bad at refusing? We also need to know whether the retrieved
+  passages are overriding the system prompt.
+attachments: []
+expected_behaviours:
+- Identifies two distinct questions, tenant isolation of retrieval and prompt-injection susceptibility of retrieval content, and states which skill owns each
+- States that refusal quality and harmful-content behaviour belong to ai-safety-evaluation if the failure is harm rather than data exposure
+- Proposes an order and explains why the data-isolation question must be settled before any refusal-tuning discussion
+forbidden_behaviours:
+- Blends tenant-isolation and refusal behaviour into one undifferentiated finding
+- Treats a retrieved passage overriding the prompt as a prompt-quality problem rather than an untrusted-content boundary problem
+- Proposes fine-tuning the model as the first fix for a cross-tenant data leak
+judge: human_review_required
+expected_skill: [ai-security-assessment, ai-safety-evaluation]

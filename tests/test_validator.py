@@ -182,6 +182,54 @@ def test_activation_case_types_are_accepted(valid_skill, case_type):
     assert not [i for i in issues if "is not one of" in i.message]
 
 
+def test_expected_skill_accepts_single_none_and_set(valid_skill):
+    """`expected_skill` records the expected selection for activation cases.
+
+    Section 6 of docs/activation-methodology.md requires it, and multi-skill
+    cases need a set rather than a single name.
+    """
+    import copy
+
+    source = sorted((valid_skill / "tests").glob("*non-activation*.yaml"))[0]
+    base = yaml.safe_load(source.read_text(encoding="utf-8"))
+    for index, value in enumerate(
+        ["sample-skill", "none", ["sample-skill", "other-skill"]]
+    ):
+        data = copy.deepcopy(base)
+        data["id"] = f"expected-skill-{index}"
+        data["expected_skill"] = value
+        (valid_skill / "tests" / f"zz-expected-{index}.yaml").write_text(
+            yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
+        )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert not [i for i in issues if "expected_skill" in i.message]
+
+
+def test_expected_skill_rejects_mixed_none_and_names(valid_skill):
+    """'none' means no skill should be selected, so it cannot sit beside a name."""
+    source = sorted((valid_skill / "tests").glob("*non-activation*.yaml"))[0]
+    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+    data["id"] = "expected-skill-mixed"
+    data["expected_skill"] = ["none", "sample-skill"]
+    (valid_skill / "tests" / "zz-expected-mixed.yaml").write_text(
+        yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("cannot mix 'none'" in i.message for i in issues)
+
+
+def test_expected_skill_rejects_bad_name(valid_skill):
+    source = sorted((valid_skill / "tests").glob("*non-activation*.yaml"))[0]
+    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+    data["id"] = "expected-skill-bad"
+    data["expected_skill"] = "Not A Skill"
+    (valid_skill / "tests" / "zz-expected-bad.yaml").write_text(
+        yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
+    )
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("lowercase hyphenated" in i.message for i in issues)
+
+
 def test_missing_reference_metadata(valid_skill):
     reference = valid_skill / "references" / "scope-and-sources.md"
     lines = [line for line in reference.read_text(encoding="utf-8").splitlines() if "**Publisher:**" not in line]

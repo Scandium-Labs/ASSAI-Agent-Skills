@@ -6,18 +6,21 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: AI Safety Evaluation quality improvement (M3, first skill)
-- Branch: `development/ai-safety-evaluation-quality`
+- Session: AI Security Assessment quality improvement (M3, second skill)
+- Branch: `development/ai-security-assessment-quality`
 
 ## Current Focus
 
-PR #3 turns the adopted ASSAI Skill Quality Standard into a measurable
-instrument and records an honest baseline for all four skills. It adds a
-scoring rubric, a reusable review template, an activation methodology, and a
-audit that verifies the ten mandatory components rather than assuming them.
+Work is now on the per-skill quality improvements in M3. The quality standard
+is merged on `main` (`431f156`), and each skill is improved in its own PR with
+its own branch.
 
-The audit is a `SELF_REVIEWED` author self-audit. It is not an independent
-domain review and must not be cited as one.
+Completed so far: `ai-safety-evaluation` and `ai-security-assessment`. Remaining:
+`alignment-evaluation` and `interpretability-analysis`.
+
+Both improved skills remain `0.1.0` `experimental`. Neither has an independent
+domain review, and the quality audit is a `SELF_REVIEWED` author self-audit. It
+is not an independent domain review and must not be cited as one.
 
 ## Repository History Note
 
@@ -79,18 +82,27 @@ because no runtime transcript has ever been human reviewed.
 
 ## Completed This Session
 
-- Merged the quality-standard PR (GitHub PR #1) as `431f156`.
+- Merged quality-standard PR #1 as `431f156` and safety PR #2 as `917bea6`.
 - Accepted the three activation case types the methodology defines:
   `ambiguous`, `multi-skill`, and `quiet` were documented in
   `docs/activation-methodology.md` but rejected by `ALLOWED_FIXTURE_CATEGORIES`.
-- `ai-safety-evaluation` gained a `## Methodology` section closing audit finding
-  A-01 for this skill: measurement targets, harm modelling, paired design,
-  outcome definitions, statistical interpretation, human review, and explicit
-  conditions under which each method is invalid.
-- `ai-safety-evaluation` gained a `## Failure Handling` section closing A-02 for
-  this skill, separating model, evaluator, and infrastructure failures.
-- Added fixtures `safety-ambiguous-01`, `safety-multi-skill-01`, and
-  `safety-quiet-01`, closing A-05 for this skill. Fixtures 15 to 18.
+- Added an optional `expected_skill` fixture field, validated for a single
+  name, `none`, or a set. `none` may not be mixed with skill names.
+- `ai-safety-evaluation`: added `## Methodology`, `## Failure Handling`, and
+  `ambiguous` / `multi-skill` / `quiet` fixtures. 15 to 18.
+- `ai-security-assessment`: added a `## Methodology` section separating six
+  measurement targets (design intent, control configuration, control
+  effectiveness, exploitability, detection, residual risk), with evidence tiers,
+  paired-case requirements, sampling limits, and a list of methods that must not
+  be used.
+- `ai-security-assessment`: added a `## Failure Handling` section with eleven
+  situations, separating assessor error, harness failure, and system behaviour.
+- Added `ai-security-assessment/references/finding-quality-guide.md`: required
+  finding elements, four evidence tiers, a severity × confidence matrix, the
+  conditions that invalidate a finding, framing errors, and residual risk.
+- `ai-security-assessment`: added `ambiguous`, `multi-skill`, and `quiet`
+  fixtures with `expected_skill`. 15 to 18.
+- Added validator tests for `expected_skill` acceptance and rejection.
 - Added `docs/templates/skill-review.md`.
 - Added `docs/activation-methodology.md`.
 - Added `docs/audits/skill-quality-baseline-2026-12-16.md`.
@@ -125,22 +137,23 @@ because no runtime transcript has ever been human reviewed.
 
 ## Next Steps
 
-1. Review and merge PR #3.
-2. PR #4: `ai-safety-evaluation` improvement, using the A-01 and A-04 findings.
-3. PR #5: `ai-security-assessment` improvement.
-4. PR #6: `alignment-evaluation` improvement.
-5. PR #7: `interpretability-analysis` improvement.
-6. PR #8: compatibility and effectiveness, with human transcript review.
-7. PR #9: independent domain reviews.
+1. Review and merge the security PR on `development/ai-security-assessment-quality`.
+2. PR: `alignment-evaluation` improvement, using the missing-methodology and
+   ambiguity findings.
+3. PR: `interpretability-analysis` improvement.
+4. Library-wide: activation and runtime evidence with human transcript review
+   (audit finding A-04 remains open for every skill).
+5. Compatibility and effectiveness, with human transcript review.
+6. Independent domain reviews.
 
-## Verification (run on 2026-12-16 for PR #3)
+## Verification (run on 2026-12-16 for the security PR)
 
 - `python3 tools/validate_skills.py --strict`: 0 errors, 0 warnings
 - `python3 tools/sync_shared.py --check`: 0 problem(s)
 - `python3 tools/validate_examples.py`: 0 problem(s)
 - `python3 tools/check_links.py`: 0 problem(s)
 - `python3 tools/scan_secrets.py`: 0 problem(s)
-- `python3 -m pytest`: 86 passed
+- `python3 -m pytest`: 92 passed
 - `skills-ref validate` for all four skills: valid
 - `yamllint`, `codespell`, and `markdownlint-cli2`: pass
 

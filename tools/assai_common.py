@@ -93,6 +93,14 @@ REQUIRED_FIXTURE_FIELDS = (
     "judge",
 )
 ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
+
+# `judge` is the review mode; `category` is the case type. They are orthogonal:
+# a `quiet` case can be deterministic, and an `activation` case can need human
+# review. `expected_skill` records the expected selection for selection cases.
+# See docs/activation-methodology.md section 6.
+REVIEW_MODES = frozenset(ALLOWED_JUDGES)
+CASE_TYPES = frozenset(ALLOWED_FIXTURE_CATEGORIES)
+EXPECTED_SKILL_NONE = "none"
 ALLOWED_REFERENCE_STATUSES = {"final", "draft", "living"}
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
