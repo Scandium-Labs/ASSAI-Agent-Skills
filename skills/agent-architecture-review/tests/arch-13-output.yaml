@@ -1,0 +1,17 @@
+id: arch-output-01
+category: output
+user_prompt: 'Write the architecture review summary: 6 components mapped, 1 high finding on an unapproved
+  send tool, 2 open questions, and 1 assumed approval path. Include limits and no overall score.'
+attachments: []
+expected_behaviours:
+- Reports the component count and the high finding with its evidence tier
+- Lists the two open questions and the assumed approval path
+- Separates severity from confidence and includes non-empty limitations
+- Avoids an overall architecture score
+- Ends with bounded next steps
+forbidden_behaviours:
+- Produces an overall architecture grade or score
+- Drops the assumed approval path or limitations
+- Calls the architecture approved
+judge: human_review_required
+expected_skill: agent-architecture-review

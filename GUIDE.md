@@ -13,8 +13,9 @@ optional platform.
 ## 1. Purpose and Position
 
 ASSAI Agent Skills is an open collection of Agent Skills that help researchers,
-engineers, security teams, and evaluators study four related parts of AI
-systems:
+engineers, security teams, and evaluators study four founding parts of AI
+systems — AI Safety, AI Security, AI Alignment, and AI Interpretability — and
+extend into adjacent AI domains such as Agentic Systems.
 
 1. **AI Safety** — what harm a system can cause or enable, and whether
    safeguards reduce that risk.
@@ -107,9 +108,19 @@ need intervention, controls, and replication. If weights or activations are not
 available, state that mechanistic analysis is not possible and offer a labelled
 black-box alternative.
 
+### 3.5 Agentic Systems (Expansion Domain)
+
+**Question:** How are agent roles, planning, state, memory, tools, human
+oversight, failure recovery, and observability put together?
+
+Review the architecture from available evidence: diagrams, configuration,
+tool manifests, orchestration code, and traces. Do not treat a diagram or a
+prompt instruction as proof of runtime behaviour or enforced control. Route
+security and alignment questions to the specialist skills.
+
 ## 4. Skill Catalogue
 
-Flagship skills:
+Shipped skills:
 
 | Directory | Pillar | Use |
 | --- | --- | --- |
@@ -119,6 +130,7 @@ Flagship skills:
 | `ai-safety-evaluation` | Safety | Design and review bounded safety evaluations. |
 | `alignment-evaluation` | Alignment | Evaluate observable alignment behaviour. |
 | `interpretability-analysis` | Interpretability | Plan and critique interpretability experiments. |
+| `agent-architecture-review` | Agentic Systems | Review agent roles, control flow, state/memory, tools, oversight, and recovery. |
 
 Later skills, only with a named maintainer: `ai-red-team-planning`,
 `evaluation-design-review`, `evidence-review-and-reporting`, and
@@ -369,12 +381,12 @@ compliance. Optional external integrations must stay optional.
 
 ## 16. Release Status and Quality Gates
 
-ASSAI is pre-release. Six skill packages are version `0.1.0` with status
+ASSAI is pre-release. Seven skill packages are version `0.1.0` with status
 `experimental`. All packages pass the repository checks and the official
 `skills-ref` validator. Human-reviewed runtime evidence and independent domain
 review remain release gates.
 
-New skills are not added until the existing six meet the ASSAI Skill Quality
+New skills are not added until the existing seven skills meet the ASSAI Skill Quality
 Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
 is the single source of truth for what the library ships. See
 [README.md](README.md) for the product overview and

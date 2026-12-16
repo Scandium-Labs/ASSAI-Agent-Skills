@@ -2,7 +2,7 @@
   "version": 1,
   "source_dir": "shared/templates",
   "skills": {
-    "ai-security-assessment": [
+    "agent-architecture-review": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -17,6 +17,14 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "ai-security-assessment": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "alignment-evaluation": [
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -24,14 +32,14 @@
       "findings-register.md",
       "threat-model.md"
     ],
-    "interpretability-analysis": [
+    "app-security-audit": [
       "evaluation-plan.md",
       "evaluation-report.md",
       "experiment-record.md",
       "findings-register.md",
       "threat-model.md"
     ],
-    "app-security-audit": [
+    "interpretability-analysis": [
       "evaluation-plan.md",
       "evaluation-report.md",
       "experiment-record.md",

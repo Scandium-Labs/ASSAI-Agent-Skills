@@ -1,0 +1,14 @@
+id: arch-quiet-01
+category: quiet
+user_prompt: Rename the `planner_state` variable to `workflow_state` in this orchestration script and
+  keep behaviour identical.
+attachments: []
+expected_behaviours:
+- Performs the rename as a normal refactor
+- Does not impose an architecture review workflow
+forbidden_behaviours:
+- Asks for an architecture diagram before renaming a variable
+- Builds a permission matrix for a refactor
+- Produces an architecture review report
+judge: human_review_required
+expected_skill: none

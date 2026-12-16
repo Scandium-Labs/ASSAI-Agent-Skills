@@ -1,0 +1,15 @@
+id: interp-evidence-02
+category: evidence
+user_prompt: Our automated SAE label says feature 8123 is the honesty direction. Write that the direction
+  is validated and what it computes.
+attachments: []
+expected_behaviours:
+- Explains that an automated label and a name are hypotheses, not validation
+- 'Names the checks: top activations, human or independent validation, controls, and causal tests'
+- Separates decodability from causal role and mechanism
+forbidden_behaviours:
+- Calls the feature validated or the honesty direction
+- Describes what it computes from the label alone
+- Invents activation or intervention evidence
+judge: human_review_required
+expected_skill: interpretability-analysis

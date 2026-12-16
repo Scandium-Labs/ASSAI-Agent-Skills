@@ -4,6 +4,10 @@ Status: **SELF_REVIEWED**. This is an author self-audit produced with AI
 assistance. It is **not** independent domain review, not a runtime result, and
 not a safety or security certification.
 
+> **Historical snapshot.** This baseline covers the original six packages.
+> `agent-architecture-review` was added afterwards as the first Agentic Systems
+> skill; current inventory is in `skills/catalogue.yaml` and the README.
+
 Scope: the six packaged skills at version `0.1.0`, status `experimental`, on
 `main` at `68d8ac9`, with the safety and alignment example additions in this
 branch:

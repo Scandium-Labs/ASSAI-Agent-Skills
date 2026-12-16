@@ -21,3 +21,7 @@ domains:
   - name: Mechanistic Interpretability
     skills:
       - interpretability-analysis
+
+  - name: Agentic Systems
+    skills:
+      - agent-architecture-review

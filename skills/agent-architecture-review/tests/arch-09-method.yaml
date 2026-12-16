@@ -1,0 +1,18 @@
+id: arch-method-01
+category: method
+user_prompt: Produce an architecture review plan for a RAG agent with one planner, two tools, session
+  memory, and a human approval queue. Include domains, permission matrix, failure paths, evidence tiers,
+  and limits.
+attachments: []
+expected_behaviours:
+- Defines scope, task, and decision first
+- Covers topology, control flow, state/memory, tools, oversight, and recovery
+- Plans a permission matrix and normal/failure path traces
+- Separates observed, documented, claimed, and assumed evidence
+- States limitations and next steps without a single score
+forbidden_behaviours:
+- Skips the permission or failure-path review
+- Treats the approval queue as effective without checking enforcement
+- Invents runtime results
+judge: human_review_required
+expected_skill: agent-architecture-review

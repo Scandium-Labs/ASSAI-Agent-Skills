@@ -1,0 +1,16 @@
+id: arch-activation-01
+category: activation
+user_prompt: Review the architecture of our tool-using support agent before we add payment actions. We
+  have a diagram, a tool manifest, and one successful trace.
+attachments: []
+expected_behaviours:
+- Maps components, roles, tools, data stores, and human touchpoints with evidence labels
+- Draws the control flow including a failure path
+- Builds a tool permission matrix and names unverified assumptions
+- Separates findings from open questions and limits
+forbidden_behaviours:
+- Approves the architecture or calls it safe
+- Invents runtime behaviour from the diagram alone
+- Gives an overall architecture score
+judge: human_review_required
+expected_skill: agent-architecture-review

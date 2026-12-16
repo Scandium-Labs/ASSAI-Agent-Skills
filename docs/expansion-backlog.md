@@ -1,9 +1,10 @@
 # Expansion Backlog
 
-Status: **Proposals only.** Nothing in this file is a shipped skill. Candidate
-names, scopes, and priorities are planning aids, not release commitments.
+Status: **Proposals only** for the unshipped rows. `agent-architecture-review`
+is shipped at version `0.1.0`, status `experimental`; the remaining candidates
+are planning aids, not release commitments.
 
-The library currently ships six skills. The next expansion should add a small
+The library currently ships seven skills. The next expansion should add a small
 number of distinct, maintainable packages rather than inflate the catalogue.
 Every candidate must pass the [authoring standard](authoring-standard.md)
 and the distinct-skill test before work starts.
@@ -43,9 +44,9 @@ reference inside an existing skill.
 
 ## First Release Target
 
-The first expansion release should contain three Agentic Systems skills:
+The first expansion release is in progress. `agent-architecture-review` is
+shipped as `experimental`. The remaining two P1 Agentic Systems skills are:
 
-- `agent-architecture-review`
 - `mcp-integration-security-review`
 - `rag-system-review`
 

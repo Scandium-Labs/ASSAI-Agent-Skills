@@ -21,6 +21,22 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- `agent-architecture-review`: new Agentic Systems skill for reviewing agent
+  roles, planning and control flow, state and memory, tool boundaries, human
+  oversight, failure recovery, and observability. Adds `Methodology`,
+  `Failure Handling`, three focused references, a worked example, and 18
+  fixtures. Extends `ALLOWED_PILLARS` with `agentic-systems` and the catalogue
+  with an `Agentic Systems` domain (D-028).
+- Fixture coverage: added two weakness-driven `method` and two `evidence`
+  fixtures to each of the six original skills (108 → 138 public fixtures),
+  covering multi-turn safety design, unclear-denominator reporting, tabletop
+  security assessment, local-result generalisation, scan-clean overclaiming,
+  expression-injection testing, vendor-certificate overreach, calibration
+  design, self-report evidence, intervention specificity, and automated-label
+  overclaiming.
+- Runtime records: added one Qwen Code smoke run per audit skill, a
+  bwrap-launched OpenCode wiring check, and an explicit record of the failed
+  full 36-fixture attempt caused by free provider quota exhaustion.
 - Runtime smoke evidence: one unreviewed OpenCode v2.4.5 run each for
   `app-security-audit` and `repository-security-audit` on minimal synthetic
   workspaces, both loading the expected skill. Recorded as `needs_review`, not

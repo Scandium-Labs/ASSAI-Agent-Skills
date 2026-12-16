@@ -8,6 +8,7 @@ certification, a safety case, or a claim of scientific validation.
 > packages before the M3 rewrites and before the two security audit skills were
 > added. For the current six-skill state, use
 > [the six-skill baseline](six-skill-quality-baseline-2026-12-16.md).
+> `agent-architecture-review` was added after that baseline.
 
 Scope: the four flagship skill packages at version `0.1.0`, status
 `experimental`, on branch `development/skill-quality-standard`.
