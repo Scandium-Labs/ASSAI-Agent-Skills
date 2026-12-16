@@ -14,6 +14,10 @@ package versions at `experimental` status, not a tagged repository release.
 - `skills/catalogue.yaml`: machine-readable catalogue and the single source of
   truth for the six shipped skills and their domains. `tools/validate_skills.py`
   now fails if the catalogue and skill directories disagree.
+- `docs/audits/six-skill-quality-baseline-2026-12-16.md`: current-state
+  self-audit of all six packages, with measured sizes, component results,
+  dimension scores, fixture coverage, reference status, the 30-case initial
+  human-review sample, and open quality gaps.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
