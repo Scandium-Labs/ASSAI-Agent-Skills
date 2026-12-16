@@ -1,1 +1,1 @@
-"""AssAI Agent Skills repository tooling tests."""
+"""ASSAI Agent Skills repository tooling tests."""

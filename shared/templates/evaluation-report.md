@@ -1,7 +1,8 @@
 # Evaluation Report
 
-Use this Markdown outline for the human-readable report. The structured source
-of truth is JSON that follows `schemas/evaluation-report.schema.json`.
+Use this Markdown outline for the human-readable report. If a machine-readable
+form is needed, use the same fields in a JSON object. Keep counts with
+denominators, keep severity separate from confidence, and state limitations.
 
 ## 1. Executive Summary
 

@@ -1,6 +1,6 @@
 # Responsible Use
 
-AssAI Agent Skills covers security and safety work. These rules are part of the
+ASSAI Agent Skills covers security and safety work. These rules are part of the
 design, not a disclaimer.
 
 ## Authorisation

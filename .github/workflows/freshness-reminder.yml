@@ -37,6 +37,6 @@ jobs:
           - NIST AI 100-2, NIST AI 600-1, NIST AI RMF, and NIST SP 2400-102 draft status
           - MITRE ATLAS tactics and technique IDs
           - Agent Skills specification and skills-ref validator
-          - Inspect and the interpretability tooling survey versions and licences
+          - Interpretability tooling survey versions and licences
 
           Record what changed, which skills, tests, or sample reports are affected, and the reviewer name."

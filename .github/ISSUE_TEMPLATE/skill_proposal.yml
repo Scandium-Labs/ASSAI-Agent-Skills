@@ -1,5 +1,5 @@
 name: New skill proposal (RFC)
-description: Propose a new skill for AssAI Agent Skills or a large workflow change.
+description: Propose a new skill for ASSAI Agent Skills or a large workflow change.
 title: "rfc: "
 labels: ["rfc", "skill-proposal"]
 body:
@@ -62,7 +62,7 @@ body:
     attributes:
       label: Confirmations
       options:
-        - label: I read GUIDE.md, GOVERNANCE.md, and RESPONSIBLE_USE.md.
+        - label: I read PROJECT_SCOPE.md, GUIDE.md, docs/authoring-standard.md, GOVERNANCE.md, and RESPONSIBLE_USE.md.
           required: true
         - label: I understand this proposal must stay open for comment for at least seven days.
           required: true

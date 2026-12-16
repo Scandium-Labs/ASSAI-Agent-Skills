@@ -1,7 +1,10 @@
-# Engineering Hardening Report — 2026-12-16
+# Engineering Hardening Report — 2026-12-16 (Historical Record)
 
 Branch: `development/v0.2-foundation`
 Baseline commit: `8186e73` on `main`
+Status: Historical record. The harness and behavioural workflow described here
+were removed from ASSAI under D-024 (PR #2). This file is kept only as a dated
+record of earlier work; it is not a current usage guide.
 Scope: Phase 2 engineering hardening brief (workstreams 1 to 5). No new
 skills, no fixture removal, no licence change, no held-out fixture exposure,
 no change to skill status (`experimental`).

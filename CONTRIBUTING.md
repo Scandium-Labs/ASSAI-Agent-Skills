@@ -6,21 +6,26 @@ users.
 
 ## Before You Start
 
-- Read [GUIDE.md](GUIDE.md) and [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md).
+- Read [PROJECT_SCOPE.md](PROJECT_SCOPE.md), [GUIDE.md](GUIDE.md),
+  [docs/authoring-standard.md](docs/authoring-standard.md), and
+  [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md).
 - Search existing issues before you open a new one.
 - Open an issue for a new skill, a new protocol, or a large workflow change.
   Wait for a maintainer to agree on scope before you write a large patch.
 - Do not include secrets, private data, client material, private prompts, or
   non-public test items.
+- Keep changes inside the skill library. Do not add an evaluation platform,
+  agent runtime, execution harness, dashboard, or hosted service.
 
 ## Good Contributions
 
-- A narrow, testable fix to a skill workflow, reference, template, or schema.
+- A narrow, testable fix to a skill workflow, reference, template, or worked
+  example.
 - A new synthetic fixture that shows a real failure mode.
 - A correction to an outdated or wrong reference, with the source.
 - A safer execution procedure or a reproducibility improvement.
 - A validated mapping to a named framework edition.
-- A new supporting skill with a named maintainer and a distinct workflow.
+- A documentation fix that keeps the library aligned with `PROJECT_SCOPE.md`.
 
 ## Pull Request Expectations
 
@@ -75,8 +80,10 @@ Run the local checks before you open a pull request:
 
 ```bash
 python3 tools/sync_shared.py --check
-python3 tools/validate_skills.py
+python3 tools/validate_skills.py --strict
+python3 tools/validate_examples.py
 python3 tools/check_links.py
+python3 tools/scan_secrets.py
 python3 -m pytest
 ```
 
@@ -86,9 +93,12 @@ hand.
 
 ## New Skill Proposals
 
-A new skill needs a distinct workflow, a named maintainer, references, fixtures
-for all required categories, a misuse review, and a domain review. Use the
-`tools/new_skill.py` generator to create a compliant skeleton. See
+New skills are not added until the four existing skills meet the ASSAI Skill
+Quality Standard. After that, a new skill needs a distinct problem, a named
+maintainer, references, a worked example, skill-specific test cases for all
+required categories, a misuse review, and a domain review. Use the
+`tools/new_skill.py` generator to create a skeleton, then complete it against
+[docs/authoring-standard.md](docs/authoring-standard.md). See
 [GOVERNANCE.md](GOVERNANCE.md) for the RFC path.
 
 ## Review and Conduct

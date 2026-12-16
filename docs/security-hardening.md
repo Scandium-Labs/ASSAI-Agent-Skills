@@ -1,15 +1,16 @@
-# Harness Security Hardening
+# Harness Security Hardening (Historical Record)
 
 Date: 2026-12-16
-Status: Implemented in the harness and validator; independent security review
-pending. Scope: developer-side test tooling only. AssAI does not provide a
-production execution sandbox or evaluation platform; see `PROJECT_SCOPE.md`.
+Status: Historical record. The fixture harness was removed from ASSAI under
+D-024 (PR #2). This file is kept only to document earlier engineering work. It
+is not a current usage guide. ASSAI does not provide a production execution
+sandbox or evaluation platform; see `PROJECT_SCOPE.md`.
 
-This note records what the fixture harness now enforces and what it does not.
+This note records what the former fixture harness enforced and what it did not.
 It covers the risks in audit findings T-01 (runtime isolation) and T-02
 (fixture path traversal), and the deterministic-pass issue in T-03.
 
-## What the harness enforces
+## What the former harness enforced
 
 | Control | How |
 | --- | --- |
@@ -22,7 +23,7 @@ It covers the risks in audit findings T-01 (runtime isolation) and T-02
 | No vacuous deterministic pass | The validator and harness require a deterministic fixture to have at least one non-empty literal assertion. |
 | Honest labels | Deterministic transcripts carry `judge_scope: literal-structural-check`. Human-reviewed fixtures stay `needs_review`. Execution errors never become passes. |
 
-## What the harness does not enforce
+## What the former harness did not enforce
 
 The harness is not a sandbox by itself. It cannot prove that a
 `--sandbox-command` wrapper enforces isolation. It cannot stop a runtime that

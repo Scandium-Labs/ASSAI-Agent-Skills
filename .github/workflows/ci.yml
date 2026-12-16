@@ -33,7 +33,7 @@ jobs:
           python -m pip install yamllint codespell
 
       - name: Markdown lint
-        run: npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#tests/harness/out" "#dist"
+        run: npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#out" "#dist"
 
       - name: YAML lint
         run: yamllint -c .yamllint.yml .
@@ -42,7 +42,7 @@ jobs:
         run: >-
           codespell
           --ignore-words=.codespell-ignore
-          --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*,tests/harness/out/*"
+          --skip="*.json,*.yml,*.yaml,LICENSE,*.lock,dist/*"
           .
 
       - name: Link check

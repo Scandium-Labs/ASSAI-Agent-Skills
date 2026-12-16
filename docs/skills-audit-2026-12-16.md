@@ -32,9 +32,10 @@ and links checked on 2026-12-16; this is not independent review.
 
 All four skills already had the 10 required `SKILL.md` sections, five or more
 references, synced templates, and 15 fixtures across the required categories.
-All four reference `schemas/evaluation-report.schema.json` as an optional
-output template. Under D-023, semantic validation of that report belongs to
-Scandium Eval, not this library.
+All four use the synced evaluation report template inside each skill package.
+They no longer depend on a repository-level schema path. Under D-023 and
+D-024, semantic validation and platform execution belong to Scandium Eval or
+another external runner, not this library.
 
 ## Cross-Skill Gaps and Limits
 
@@ -47,8 +48,8 @@ Scandium Eval, not this library.
   signed a review.
 - Runtime evidence is still one repeat per fixture in each recorded runtime,
   and no transcript has independent human review.
-- Compatibility is recorded for OpenCode, Qwen Code, and Inspect at a limited
-  level. It is not a complete five-check compatibility record for each skill.
+- Compatibility is recorded for OpenCode and Qwen Code at a limited level,
+  plus historical Inspect adapter records. Codex and Claude Code are untested.
 - Optional metadata fields and `allowed-tools` may be ignored by some runtimes.
 - Skills stay at version `0.1.0` with status `experimental`.
 

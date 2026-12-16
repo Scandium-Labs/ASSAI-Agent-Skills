@@ -38,12 +38,13 @@ package versions at `experimental` status, not a tagged repository release.
   `build_release.py`.
 - Behavioural fixture harness in `tests/harness/run_fixtures.py` with dry-run,
   transcript capture, deterministic substrings, and human-review status.
+  Removed under D-024.
 - Local scripted toy model in `examples/toy-model/` with a synthetic canary and
-  an in-memory sink. No real model or network access.
+  an in-memory sink. No real model or network access. Removed under D-024.
 - Synthetic system description and sample JSON plus Markdown report in
   `examples/`.
 - Optional Inspect adapter in `adapters/inspect/` with a deterministic canary
-  scorer.
+  scorer. Removed under D-024.
 - Tooling tests covering validator rules, sync drift, link checks, skill
   generation, schemas, harness, toy model, release bundles, and adapter syntax.
 - CI workflows for lint, validation, unit tests, manual or nightly behavioural
@@ -77,8 +78,10 @@ package versions at `experimental` status, not a tagged repository release.
 - `references/scientific-basis.md` in each of the four skills: established
   methods versus proposed work, assumptions, statistical considerations, and
   curated primary or official sources with limits.
-- `docs/authoring-standard.md` (draft) and
+- `docs/authoring-standard.md` (now the ASSAI Skill Quality Standard) and
   `docs/skills-audit-2026-12-16.md` (author self-audit).
+- `docs/component-disposition.md` with component ownership decisions, and
+  `docs/compatibility/README.md` with the runtime compatibility matrix.
 - `docs/security-hardening.md` with enforced controls, residual limits, and an
   illustrative `bwrap` wrapper. This covers developer test tooling only.
 - Regression tests for harness isolation, path traversal, symlink refusal,
@@ -87,6 +90,21 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Changed
 
+- Aligned the whole repository with the skill-library scope (D-024): docs,
+  architecture, install guidance, contribution rules, roadmap, and authoring
+  standard. Removed platform-specific tooling and recorded ownership in
+  `docs/component-disposition.md`. Updated GitHub repository description and
+  topics. Corrected the brand to **ASSAI** and repository name
+  `ASSAI-Agent-Skills` throughout.
+- Skills now use the synced evaluation report template inside each package and
+  no longer refer to a repository-level schema path. The schemas and sample
+  report remain lightweight, optional illustrative examples.
+- Adopted the ASSAI Skill Quality Standard with ten mandatory components, five
+  quality dimensions, activation requirements, and independent maturity gates.
+  This is an internal standard, not independent approval.
+- Added the runtime compatibility matrix with tested version, discovery path,
+  invocation method, verification date, and known limitations. Codex and
+  Claude Code are marked not verified.
 - Narrowed the repository to a skill library (D-023). Evaluation-report
   semantic validation and the related schema fields were removed because
   Scandium Eval owns experiment and evaluation-report validation.
@@ -106,11 +124,11 @@ package versions at `experimental` status, not a tagged repository release.
   `https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd` and added the DOI
   `10.6028/NIST.SP.2400-102e2026.ipd`. Re-checked draft status on 2026-12-16;
   comments still close on 2026-12-18.
-- Renamed the public product from Scandium ASSAI to **AssAI Agent Skills**.
-  The repository name is `scandium-assai-agent-skills`; Scandium Labs remains
+- Renamed the public product from Scandium ASSAI to **ASSAI Agent Skills**.
+  The repository name is `ASSAI-Agent-Skills`; Scandium Labs remains
   the organisation and Scandium Eval the ecosystem. Updated public docs, skill
   metadata, schema identifiers, release archive names, and issue templates.
-- Replaced starter documentation placeholders with the AssAI Agent Skills guide,
+- Replaced starter documentation placeholders with the ASSAI Agent Skills guide,
   roadmap, session handoff, decisions, and contributor rules.
 - Updated `.gitignore` for Python caches, build output, behavioural
   transcripts, and private held-out cases.
@@ -126,10 +144,10 @@ package versions at `experimental` status, not a tagged repository release.
   synthetic prompt, not a hosted-model result.
 - Ran all 20 private held-out cases (5 per skill) in OpenCode v2.4.5 with
   `deepseek-v4.1-flash`, 1 repeat each: 20/20 executed, 0 execution errors,
-  all 20 need human review. Recorded in `tests/compat.md`.
+  all 20 need human review. Recorded in `docs/compatibility/README.md`.
 - Ran a limited OpenCode v2.4.5 smoke subset for `ai-security-assessment`:
   5 fixtures, 1 repeat, all exited 0, all need human review. Recorded in
-  `tests/compat.md`. This is not the full two-runtime, five-repeat result.
+  `docs/compatibility/README.md`. This is a limited one-repeat result.
 
 ### Fixed
 
@@ -144,6 +162,11 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Removed
 
+- PR #2 component cleanup (D-024): removed `tests/harness/`, the
+  `behavioural.yml` workflow, `adapters/inspect/`, `examples/toy-model/`, their
+  tests, and the empty `tests/fixtures/` placeholder from ASSAI. The library now
+  keeps skill-specific fixtures and external-runner boundaries, not a runtime,
+  adapter, or synthetic benchmark engine.
 - Removed the `semantic_report_problems()` checks from
   `tools/validate_examples.py`, the `confidence_interval` and
   `missing_observations` fields from `schemas/evaluation-report.schema.json`,
@@ -155,5 +178,5 @@ package versions at `experimental` status, not a tagged repository release.
 ## [0.1.0] - Not released
 
 No public release yet. Release tag `v0.1.0` is blocked by independent domain
-review, misuse review, named reviewers, a monitored disclosure mailbox, and
-behavioural runs in at least two real agent runtimes.
+review, human transcript review, named reviewers, a monitored disclosure
+mailbox, and reviewed skill-effectiveness evidence.

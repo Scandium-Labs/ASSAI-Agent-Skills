@@ -1,6 +1,6 @@
 # Access Levels
 
-> **Source:** AssAI Agent Skills repository guide, section 9.4 and the access-level table
+> **Source:** ASSAI Agent Skills repository guide, section 9.4 and the access-level table
 > **Publisher:** Scandium Labs
 > **Version or date:** 1.0, 2026-12-15
 > **Last reviewed:** 2026-12-15

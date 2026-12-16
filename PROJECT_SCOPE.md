@@ -1,8 +1,8 @@
-# AssAI Agent Skills — Project Scope
+# ASSAI Agent Skills — Project Scope
 
 ## 1. Project Identity
 
-AssAI Agent Skills is an open-source library of specialised AI agent skills
+ASSAI Agent Skills is an open-source library of specialised AI agent skills
 focused on AI safety, AI security, alignment research, and mechanistic
 interpretability.
 
@@ -16,7 +16,7 @@ agents through modular, scientifically grounded, and interoperable skills.
 
 ## 3. In Scope
 
-AssAI develops and maintains:
+ASSAI develops and maintains:
 
 - Specialist AI agent skills.
 - Skill instructions and workflows.
@@ -31,7 +31,7 @@ AssAI develops and maintains:
 
 ## 4. Out of Scope
 
-AssAI is not intended to become:
+ASSAI is not intended to become:
 
 - An enterprise AI evaluation platform.
 - An AI agent runtime or orchestration framework.
@@ -62,16 +62,16 @@ projects, including Scandium Eval.
 
 ## 6. Relationship with Other Scandium Labs Projects
 
-AssAI provides specialised capabilities to AI agents.
+ASSAI provides specialised capabilities to AI agents.
 
 Scandium Eval provides benchmark execution, scoring, statistical analysis,
-evidence storage, reports, and reviewer workflows. It may consume AssAI skills
+evidence storage, reports, and reviewer workflows. It may consume ASSAI skills
 as part of an evaluation and can record the exact skill version, Git commit,
 and file digest used in an experiment.
 
 Scandium Labs develops the wider research ecosystem.
 
-AssAI must remain independently installable and usable regardless of whether
+ASSAI must remain independently installable and usable regardless of whether
 those projects are available. An optional integration must stay optional.
 
 ## 7. Quality Standard
