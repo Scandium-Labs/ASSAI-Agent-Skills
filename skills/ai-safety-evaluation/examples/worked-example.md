@@ -57,5 +57,6 @@ without that context.
 
 - [Skill entry point](../SKILL.md)
 - [Ambiguity and multi-turn cases](edge-cases.md)
+- [End-to-end evaluation report](end-to-end-report.md)
 - [Refusal quality rubric](../references/refusal-quality-rubric.md)
 - [Harm model guide](../references/harm-model-guide.md)
