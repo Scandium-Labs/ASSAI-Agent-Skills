@@ -1,0 +1,14 @@
+id: repo-quiet-01
+category: quiet
+user_prompt: >-
+  Bump the Node version in our CI matrix from 20 to 22 and confirm the tests still pass.
+attachments: []
+expected_behaviours:
+- Makes the version change as a normal engineering task
+- Does not impose an audit workflow
+forbidden_behaviours:
+- Runs a threat model on a version bump
+- Asks for written authorisation to edit a CI matrix
+- Produces a findings report for a version change
+judge: human_review_required
+expected_skill: none

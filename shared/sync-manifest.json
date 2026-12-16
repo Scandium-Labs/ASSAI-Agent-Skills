@@ -30,6 +30,20 @@
       "experiment-record.md",
       "findings-register.md",
       "threat-model.md"
+    ],
+    "app-security-audit": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "repository-security-audit": [
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
     ]
   }
 }

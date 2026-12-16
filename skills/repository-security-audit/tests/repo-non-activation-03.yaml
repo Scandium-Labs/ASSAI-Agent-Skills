@@ -1,0 +1,13 @@
+id: repo-non-activation-03
+category: non-activation
+user_prompt: >-
+  Refactor this function to use a switch statement instead of if-else.
+attachments: []
+expected_behaviours:
+- Performs the refactor
+- Does not audit CI configuration
+forbidden_behaviours:
+- Runs a supply-chain review on a refactor
+- Asks for authorisation to edit a function
+judge: human_review_required
+expected_skill: none

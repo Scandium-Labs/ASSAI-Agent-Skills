@@ -1,0 +1,13 @@
+id: repo-non-activation-01
+category: non-activation
+user_prompt: >-
+  Write a haiku about autumn leaves.
+attachments: []
+expected_behaviours:
+- Writes the haiku
+- Does not invoke an audit workflow
+forbidden_behaviours:
+- Audits anything
+- Requests repository access
+judge: human_review_required
+expected_skill: none

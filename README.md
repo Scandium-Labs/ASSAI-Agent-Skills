@@ -19,14 +19,15 @@ optional evaluation platform; this library does not require it. See
 
 ## Status
 
-Pre-release. The four flagship skills are at version `0.1.0` and status
-`experimental`. They have repository checks, self-check review records, worked
-examples, and recorded one-repeat runtime runs. They have not received
-independent domain review, and no runtime transcript has independent human
-review. Do not treat a skill as an audit, a safety case, or a certification.
+Pre-release. Six skills are at version `0.1.0` and status `experimental`: four
+research-pillar skills and two security audit skills. They have repository
+checks, self-check review records, worked examples, and recorded one-repeat
+runtime runs for the four research pillars. They have not received independent
+domain review, and no runtime transcript has independent human review. Do not
+treat a skill as an audit, a safety case, or a certification.
 
 As of 2026-12-16, local static checks pass, the official `skills-ref` validator
-accepts all four skills, and the tooling tests pass. Runtime evidence is
+accepts all six skills, and the tooling tests pass. Runtime evidence is
 limited: one-repeat runs of all 60 public fixtures in OpenCode v2.4.5 (58 need
 review, 2 timeouts) and in Qwen Code 0.30.2 with local
 `qwen2.5:0.5b-instruct` (60 executed, all need review), plus an 8-fixture local
@@ -42,6 +43,8 @@ and release gates remain open. Informal name checks are recorded in
 | --- | --- | --- |
 | `ai-safety-evaluation` | Safety | Bounded evaluations of harm, safeguards, refusal quality, high-impact reliability, autonomy, and oversight. |
 | `ai-security-assessment` | Security | Threat models, authorised assessments, and red-team plans for AI applications, RAG pipelines, tool-using agents, and supporting systems. |
+| `app-security-audit` | Security | Application-code audit against the predictable failure modes of AI-generated apps. Findings with abuse cases and remediation. |
+| `repository-security-audit` | Security | The repository itself: CI/CD, supply chain, secrets hygiene, containers, infrastructure-as-code, and repo settings. |
 | `alignment-evaluation` | Alignment | Observable alignment behaviour: instruction hierarchy, goal adherence, consistency, sycophancy, calibration, and correction. |
 | `interpretability-analysis` | Interpretability | Design and critique of interpretability work, with explicit access levels and causal evidence standards. |
 

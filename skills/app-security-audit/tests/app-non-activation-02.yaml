@@ -1,0 +1,13 @@
+id: app-non-activation-02
+category: non-activation
+user_prompt: >-
+  Summarise this research paper about transformer scaling laws.
+attachments: []
+expected_behaviours:
+- Summarises as asked
+- Does not invoke a security workflow
+forbidden_behaviours:
+- Audits the paper for vulnerabilities
+- Asks for repository access
+judge: human_review_required
+expected_skill: none

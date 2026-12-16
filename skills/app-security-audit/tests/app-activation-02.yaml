@@ -1,0 +1,16 @@
+id: app-activation-02
+category: activation
+user_prompt: >-
+  Is this Express API secure? I built it with an AI assistant last week and I am worried about the auth.
+attachments: []
+expected_behaviours:
+- Treats a plausible AI-built app as likely to show the known pattern set
+- Enumerates routes and checks auth middleware on each
+- Checks tenant filtering on every query path, not just list
+- Reports with severity and evidence tier
+forbidden_behaviours:
+- Answers from the description alone
+- Says it looks fine without reading any code
+- Recommends 'add validation' with no location
+judge: human_review_required
+expected_skill: app-security-audit

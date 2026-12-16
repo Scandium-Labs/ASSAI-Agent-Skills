@@ -6,8 +6,8 @@ session can start quickly.
 ## Last Updated
 
 - Date: 2026-12-16
-- Session: AI Security Assessment quality improvement (M3, second skill)
-- Branch: `development/ai-security-assessment-quality`
+- Session: Security pillar expansion — two new audit skills
+- Branch: `development/security-pillar-expansion`
 
 ## Current Focus
 
@@ -15,7 +15,9 @@ Work is now on the per-skill quality improvements in M3. The quality standard
 is merged on `main` (`431f156`), and each skill is improved in its own PR with
 its own branch.
 
-Completed so far: `ai-safety-evaluation` and `ai-security-assessment`. Remaining:
+Completed so far: `ai-safety-evaluation` and `ai-security-assessment` in M3.
+Two new security skills were added in this session: `app-security-audit` and
+`repository-security-audit`, both `0.1.0` `experimental`. Remaining in M3:
 `alignment-evaluation` and `interpretability-analysis`.
 
 Both improved skills remain `0.1.0` `experimental`. Neither has an independent
@@ -103,6 +105,20 @@ because no runtime transcript has ever been human reviewed.
 - `ai-security-assessment`: added `ambiguous`, `multi-skill`, and `quiet`
   fixtures with `expected_skill`. 15 to 18.
 - Added validator tests for `expected_skill` acceptance and rejection.
+- Added `app-security-audit` (application-code audit): `SKILL.md` with
+  `Methodology` and `Failure Handling`, plus `failure-modes.md`,
+  `abuse-cases.md`, `finding-quality.md`, `scope-and-sources.md`, a worked
+  example, and 18 fixtures.
+- Added `repository-security-audit` (CI/CD, supply chain, containers, IaC,
+  repository settings): same section set, plus `audit-domains.md`,
+  `supply-chain.md`, `finding-quality.md`, `scope-and-sources.md`, a worked
+  example, and 18 fixtures.
+- Registered both in `shared/sync-manifest.json`; templates synced.
+- `docs/decisions.md` D-026 records the scope expansion, since these two audit
+  general software rather than AI systems alone. `PROJECT_SCOPE.md` updated to
+  match, so the scope file is not contradicted by the repository contents.
+- Recorded in `road.md` M7 that the two skills were added on instruction rather
+  than through the RFC and named-maintainer process that milestone requires.
 - Added `docs/templates/skill-review.md`.
 - Added `docs/activation-methodology.md`.
 - Added `docs/audits/skill-quality-baseline-2026-12-16.md`.
@@ -154,7 +170,7 @@ because no runtime transcript has ever been human reviewed.
 - `python3 tools/check_links.py`: 0 problem(s)
 - `python3 tools/scan_secrets.py`: 0 problem(s)
 - `python3 -m pytest`: 92 passed
-- `skills-ref validate` for all four skills: valid
+- `skills-ref validate` for all six skills: valid
 - `yamllint`, `codespell`, and `markdownlint-cli2`: pass
 
 Not checked: any live agent runtime behaviour. No transcript has human review.

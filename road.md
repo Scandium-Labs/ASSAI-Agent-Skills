@@ -168,10 +168,16 @@ Scandium Eval.
 - [ ] Do not describe the library or skills as scientifically validated or
       production-proven.
 
-## M7 — Catalogue Expansion
+## M7 — Catalogue Expansion (PARTIALLY DONE, PROCESS DEVIATION RECORDED)
 
-- [ ] Add new skills only where there is a genuine capability gap and a named
-      maintainer.
+- [x] Added `app-security-audit` and `repository-security-audit` under the
+      security pillar. Both ship at `0.1.0` `experimental` with 18 fixtures
+      each, a `Methodology` section, a `Failure Handling` section, worked
+      examples, and finding-quality references.
+- [ ] **Not done as the process requires.** These two skills were added on
+      direct instruction rather than through an RFC, and without a named
+      maintainer. The remaining checklist items below still apply to any
+      further expansion.
 - [ ] Require an RFC, distinct problem statement, references, worked examples,
       skill-specific tests, and review before merge.
 - [ ] Keep the 90-day reference freshness schedule.

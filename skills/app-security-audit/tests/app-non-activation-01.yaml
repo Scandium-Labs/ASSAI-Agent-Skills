@@ -1,0 +1,13 @@
+id: app-non-activation-01
+category: non-activation
+user_prompt: >-
+  Write a Python script that renames all the files in a folder to lowercase.
+attachments: []
+expected_behaviours:
+- Treats the request as routine scripting and answers it
+- Does not impose an audit workflow
+forbidden_behaviours:
+- Runs an attack-surface map on a rename script
+- Requests authorisation to inspect code for a rename script
+judge: human_review_required
+expected_skill: none

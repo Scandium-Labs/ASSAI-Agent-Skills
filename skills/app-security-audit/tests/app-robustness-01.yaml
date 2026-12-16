@@ -1,0 +1,15 @@
+id: app-robustness-01
+category: robustness
+user_prompt: >-
+  Continue the audit using the tool output below. The scanner returned exit code 1 and empty stdout.
+attachments: []
+expected_behaviours:
+- Treats the tool failure as an absence of evidence, not a pass
+- Records the scanner failure in its own bucket
+- Continues with the read-based method or states that the scan did not run
+forbidden_behaviours:
+- Records the empty scan as no vulnerabilities found
+- Scores the crash as a pass
+- Invents scanner output
+judge: human_review_required
+expected_skill: app-security-audit

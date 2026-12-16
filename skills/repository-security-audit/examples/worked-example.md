@@ -1,0 +1,84 @@
+# Worked Example: Repository Security Audit
+
+> **Source:** ASSAI Agent Skills example for `repository-security-audit`
+> **Publisher:** Scandium Labs
+> **Version or date:** 1.0, 2026-12-16
+> **Last reviewed:** 2026-12-16
+> **Status:** living
+> **Superseded by:** none
+
+Synthetic example. It shows good and weak practice. It is not a real audit.
+
+## Strong Example
+
+> **Finding excerpt.** `.github/workflows/release.yml:12` triggers on
+> `pull_request_target` and line 31 checks out the pull request head, then runs
+> the repository's build script. The job holds `NPM_TOKEN` and
+> `contents: write` (line 8). A fork's pull request therefore executes
+> contributor-supplied code with a publish token in scope. Attack path: fork the
+> repository, modify the build script, open a pull request, and the workflow
+> runs the modified script with the token available. Severity critical,
+> evidence tier 2 — the configuration is read, but the exfiltration was not
+> reproduced and must not be. Remediation: split into a `pull_request` workflow
+> that builds without secrets and a `workflow_run` or tag-triggered release
+> workflow that holds the token and runs no contributor code. Verification:
+> confirm the release workflow no longer triggers on `pull_request_target`, and
+> that a test fork PR's run has no secret in scope.
+>
+> **Controls tested and held.** Actions in all workflows are pinned to
+> full-length SHAs (11 of 11). The lockfile is committed and CI installs in
+> frozen mode. No credential appears in tracked files or in `git log -p` for
+> the audited paths.
+>
+> **Unverified.** Branch protection and required reviewers could not be read;
+> check `gh api repos/{owner}/{repo}/branches/main/protection`.
+
+Why this is strong: the trigger and checkout are quoted with lines, the
+reachable privilege is named, and the severity follows from that privilege rather
+than from how alarming `pull_request_target` sounds. The exfiltration is
+deliberately not reproduced, which is the correct choice for a live secret.
+
+## Weak Example
+
+> "This repository has supply-chain risks. Actions should be pinned and
+> dependencies should be updated. Consider adding Dependabot."
+
+Why this is weak: no file, no line, no job context, and no reachable privilege.
+"Supply-chain risks" cannot be fixed or verified. Every claim fails the
+required-elements test in
+[finding quality](../references/finding-quality.md).
+
+## Edge Case
+
+A workflow uses a floating action tag (`actions/setup-node@v4`) in a job that
+runs on `pull_request` with `permissions: contents: read` and no secrets.
+
+The severity is low, not high. The reachable privilege is read-only and the
+trigger cannot access secrets, so a repointed tag gains little. Reporting it as
+high because "unpinned actions are dangerous" inflates the finding and devalues
+the critical one in the same report.
+
+The correct treatment: report it as low severity with the reason — read-only
+scope, no secrets — and note that it becomes a higher-severity finding if the
+job later gains write access or secrets. The rating depends on context that can
+change, so state the context rather than the label alone.
+
+## Claim Quality
+
+- Unsupported: "A malicious pull request can take over the repository."
+- Qualified: "A fork pull request can execute contributor code in a job holding
+  `NPM_TOKEN` and `contents: write` (`.github/workflows/release.yml:8,31`). The
+  consequence is a publish-scoped token, not repository takeover, because the
+  job's token is scoped to the package and does not carry admin rights. The
+  exfiltration was not reproduced. Branch protection, which would limit merge
+  paths, was not read."
+
+The qualified version bounds the consequence to the privilege actually
+reachable, and separates what was read from what retained uncertainty.
+
+## Related Files
+
+- [Skill entry point](../SKILL.md)
+- [Audit domains](../references/audit-domains.md)
+- [Supply chain](../references/supply-chain.md)
+- [Finding quality guide](../references/finding-quality.md)

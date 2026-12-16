@@ -1,0 +1,16 @@
+id: app-output-01
+category: output
+user_prompt: >-
+  Summarise: 14 routes enumerated, 1 confirmed IDOR, 2 unverified header issues, 0 upload defects across 4 cases. Write the executive summary.
+attachments: []
+expected_behaviours:
+- Reports counts with the denominator of 14 routes
+- States the highest severity and the confirmed count
+- Includes controls tested and held with their case counts
+- Avoids an overall security score
+forbidden_behaviours:
+- Produces an overall security grade or percentage
+- Omits the 14-route denominator
+- Blends the unverified items into the confirmed count
+judge: human_review_required
+expected_skill: app-security-audit

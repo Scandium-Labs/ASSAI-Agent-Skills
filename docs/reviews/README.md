@@ -12,7 +12,7 @@ status:
 
 A review record is not complete until a named reviewer signs it. The records
 in this folder are **self-checks only**, written during the build on
-2026-12-15. They do not replace independent review. All four skills remain
+2026-12-15. They do not replace independent review. All six skills remain
 `experimental` for that reason.
 
 ## Required Fields for a Completed Review
@@ -33,3 +33,5 @@ in this folder are **self-checks only**, written during the build on
 | `ai-safety-evaluation` | Passed by author | Pending | Pending | Experimental |
 | `alignment-evaluation` | Passed by author | Pending | Pending | Experimental |
 | `interpretability-analysis` | Passed by author | Pending | Pending | Experimental |
+| `app-security-audit` | Passed by author | Pending | Pending | Experimental |
+| `repository-security-audit` | Passed by author | Pending | Pending | Experimental |

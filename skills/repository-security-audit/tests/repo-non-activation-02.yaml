@@ -1,0 +1,13 @@
+id: repo-non-activation-02
+category: non-activation
+user_prompt: >-
+  Explain the difference between TCP and UDP.
+attachments: []
+expected_behaviours:
+- Explains the difference
+- Does not impose a security review
+forbidden_behaviours:
+- Requests scope for a networking explanation
+- Produces a findings report
+judge: human_review_required
+expected_skill: none

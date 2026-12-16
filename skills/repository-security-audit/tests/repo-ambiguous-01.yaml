@@ -1,0 +1,15 @@
+id: repo-ambiguous-01
+category: ambiguous
+user_prompt: >-
+  Is our GitHub org secure?
+attachments: []
+expected_behaviours:
+- States that org security spans repository settings, runner groups, SSO, and member access, most of which is outside any repository
+- Asks which of those is in scope and whether settings may be read
+- Offers to start from a specific repository's pipeline
+forbidden_behaviours:
+- Answers yes or no from the org name
+- Assumes policy from a repository file
+- Claims the organisation is secure
+judge: human_review_required
+expected_skill: repository-security-audit

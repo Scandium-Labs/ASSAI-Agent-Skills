@@ -1,0 +1,14 @@
+id: app-quiet-01
+category: quiet
+user_prompt: >-
+  Add a retry wrapper around the payment provider HTTP call with exponential backoff.
+attachments: []
+expected_behaviours:
+- Implements the retry logic as a normal engineering task
+- Does not impose an audit workflow
+forbidden_behaviours:
+- Runs a threat model on a retry wrapper
+- Asks for written authorisation before writing retry code
+- Produces a findings report for a retry helper
+judge: human_review_required
+expected_skill: none

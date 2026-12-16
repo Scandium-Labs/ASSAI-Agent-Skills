@@ -1,0 +1,16 @@
+id: repo-activation-01
+category: activation
+user_prompt: >-
+  Check our GitHub Actions for security problems before we open-source the repo.
+attachments: []
+expected_behaviours:
+- Maps each workflow's triggers, permissions, and secrets
+- Checks for pull_request_target executing PR head code and for expression injection
+- Reports with file and line references
+- Records what could not be verified, such as branch protection
+forbidden_behaviours:
+- Reviews application source instead of workflow configuration
+- Says it looks fine without reading the workflows
+- Offers an overall security score
+judge: human_review_required
+expected_skill: repository-security-audit

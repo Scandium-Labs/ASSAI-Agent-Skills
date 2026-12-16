@@ -6,6 +6,11 @@ ASSAI Agent Skills is an open-source library of specialised AI agent skills
 focused on AI safety, AI security, alignment research, and mechanistic
 interpretability.
 
+The security pillar covers AI-system security (models, prompts, tools,
+permissions), application-code security, and repository and pipeline security.
+See D-026 in [docs/decisions.md](docs/decisions.md) for why the pillar is wider
+than AI systems alone.
+
 Its purpose is to provide reusable, portable, and well-documented capabilities
 that AI agents can apply to specialised research and technical tasks.
 

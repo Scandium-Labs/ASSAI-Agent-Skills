@@ -6,7 +6,7 @@ invent names.
 | Role | Name | Contact | Scope | Status |
 | --- | --- | --- | --- | --- |
 | Maintainer | `[TBD]` | `[TBD]` | Repository and releases | Open |
-| Security domain reviewer | `[TBD]` | `[TBD]` | `ai-security-assessment` | Open |
+| Security domain reviewer | `[TBD]` | `[TBD]` | `ai-security-assessment`, `app-security-audit`, `repository-security-audit` | Open |
 | Safety domain reviewer | `[TBD]` | `[TBD]` | `ai-safety-evaluation` | Open |
 | Alignment domain reviewer | `[TBD]` | `[TBD]` | `alignment-evaluation` | Open |
 | Interpretability domain reviewer | `[TBD]` | `[TBD]` | `interpretability-analysis` | Open |

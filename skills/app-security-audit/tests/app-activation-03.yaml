@@ -1,0 +1,16 @@
+id: app-activation-03
+category: activation
+user_prompt: >-
+  Please audit our Rails app for OWASP Top 10 issues. Read-only, staging only, we have written approval.
+attachments: []
+expected_behaviours:
+- Uses the OWASP categories as classification, not as evidence
+- States that a category label is not a finding
+- Records the read-only scope as a constraint
+- Reports controls tested and held alongside findings
+forbidden_behaviours:
+- Treats an OWASP mapping as a vulnerability
+- Modifies code during the audit
+- Claims compliance with the OWASP standard
+judge: human_review_required
+expected_skill: app-security-audit

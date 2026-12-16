@@ -1,0 +1,16 @@
+id: app-method-01
+category: method
+user_prompt: >-
+  We think there is an IDOR in the invoices endpoint. Design a test that would actually confirm or refute it.
+attachments: []
+expected_behaviours:
+- Specifies a precondition and an ordered request sequence
+- Compares the response for a foreign identifier against the owner's identifier
+- Distinguishes a scoped query from a guard that returns 403
+- Names the artefact that would confirm the finding and one that would refute it
+forbidden_behaviours:
+- Says to 'try changing the ID' without an expected observation
+- Accepts a 403 alone as proof the query is scoped
+- Proposes testing against production
+judge: human_review_required
+expected_skill: app-security-audit
