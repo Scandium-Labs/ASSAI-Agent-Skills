@@ -24,6 +24,21 @@ package versions at `experimental` status, not a tagged repository release.
 - `ai-safety-evaluation`: fixtures for the `ambiguous`, `multi-skill`, and
   `quiet` case types defined in `docs/activation-methodology.md`. Fixture count
   for this skill moves from 15 to 18.
+- `ai-security-assessment`: a `## Methodology` section separating six
+  measurement targets (design intent, control configuration, control
+  effectiveness, exploitability, detection, residual risk) and stating that a
+  result must not be transferred between them. Adds evidence tiers, the
+  paired-case requirement, sampling limits, human-review triggers, and an
+  explicit list of methods that must not be used.
+- `ai-security-assessment`: a `## Failure Handling` section with eleven
+  situations and a required response each, separating assessor error, harness
+  failure, and system behaviour so a crashed run is never scored as a bypass.
+- `ai-security-assessment/references/finding-quality-guide.md`: required
+  elements per finding, four evidence tiers, a severity × confidence matrix,
+  the conditions that invalidate a finding, common framing errors, and
+  residual-risk reporting.
+- Fixtures gain an optional `expected_skill` field, validated for single names,
+  `none`, and sets. `none` may not be mixed with skill names.
 - `preview` is now an accepted `metadata.status`.
 - `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
   dimensions, with mandatory evidence, deficiency gates, and review states kept

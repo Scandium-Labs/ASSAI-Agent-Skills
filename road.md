@@ -103,9 +103,15 @@ Improve one skill at a time. Preserve strong current boundaries.
       section separating model, evaluator, and infrastructure failures. Added
       `ambiguous`, `multi-skill`, and `quiet` fixtures. Remaining: a multi-turn
       worked example and a safeguard-testing guide.
-- [ ] `ai-security-assessment`: threat-modelling worked example, finding
-      classification guide, control verification examples, architecture
-      examples, framework mapping maintenance.
+- [x] `ai-security-assessment`: added a `Methodology` section separating the six
+      measurement targets (design intent, control configuration, control
+      effectiveness, exploitability, detection, residual risk), evidence tiers,
+      paired-case requirements, and when a method is invalid. Added a
+      `Failure Handling` section separating assessor, harness, and system
+      failure. Added `references/finding-quality-guide.md` (required elements,
+      four evidence tiers, severity × confidence matrix) and wired it into
+      `Evidence`. Added `ambiguous`, `multi-skill`, and `quiet` fixtures with
+      `expected_skill`. Fixtures 15 → 18.
 - [ ] `alignment-evaluation`: construct-definition examples, instruction
       conflict examples, sycophancy versus correction, calibration examples,
       corrigibility examples, alternative explanations.

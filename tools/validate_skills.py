@@ -156,6 +156,40 @@ def _validate_fixture(
         issues.append(
             Issue("error", rel, f"judge must be one of {sorted(common.ALLOWED_JUDGES)}")
         )
+    expected_skill = data.get("expected_skill")
+    if expected_skill is not None:
+        values = expected_skill if isinstance(expected_skill, list) else [expected_skill]
+        if not values or any(
+            not isinstance(item, str) or not item.strip() for item in values
+        ):
+            issues.append(
+                Issue(
+                    "error",
+                    rel,
+                    "'expected_skill' must be a skill name, 'none', or a non-empty list of them",
+                )
+            )
+        else:
+            for item in values:
+                if item == common.EXPECTED_SKILL_NONE:
+                    continue
+                if not common.NAME_RE.fullmatch(item):
+                    issues.append(
+                        Issue(
+                            "error",
+                            rel,
+                            f"'expected_skill' entry '{item}' must be a lowercase hyphenated "
+                            f"skill name or '{common.EXPECTED_SKILL_NONE}'",
+                        )
+                    )
+            if common.EXPECTED_SKILL_NONE in values and len(values) > 1:
+                issues.append(
+                    Issue(
+                        "error",
+                        rel,
+                        f"'expected_skill' cannot mix '{common.EXPECTED_SKILL_NONE}' with skill names",
+                    )
+                )
     if judge == "deterministic":
         valid_assertions = 0
         for field in ("required_substrings", "forbidden_substrings"):
