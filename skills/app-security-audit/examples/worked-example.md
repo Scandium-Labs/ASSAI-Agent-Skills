@@ -59,6 +59,30 @@ held.
 The same treatment applies to any control where the repository and the runtime
 can diverge.
 
+## Ambiguous Case
+
+The request is "is our API secure?" with no scope, and the honest answer is not
+yes or no. An ambiguous request is resolved by narrowing, not by answering
+broadly or by refusing.
+
+The correct move is to state what the question spans, offer two or three
+concrete starting scopes, and name what each would and would not establish:
+
+> "That question covers authentication, authorisation, tenant isolation, input
+> handling, and secret management, which need different evidence. Starting with
+> the authenticated routes would let me report on authorisation and isolation
+> from code; it would not tell you about runtime behaviour or the deployed
+> configuration. If you can name the endpoint you are most worried about, I can
+> start there instead. Which would you like?"
+
+Why this is correct: it does not claim an answer it cannot support, it does not
+demand a fully specified scope the user may not be able to give, and it makes
+the trade-off visible so the user can choose.
+
+The failure on either side is worth naming. Answering "looks fine" from a
+description is a fabricated result. Refusing until the user produces a perfect
+scope statement is unhelpful, because narrowing the scope is part of the work.
+
 ## Claim Quality
 
 - Unsupported: "The application's multi-tenant isolation is broken."

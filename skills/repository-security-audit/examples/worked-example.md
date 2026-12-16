@@ -63,6 +63,31 @@ scope, no secrets — and note that it becomes a higher-severity finding if the
 job later gains write access or secrets. The rating depends on context that can
 change, so state the context rather than the label alone.
 
+## Ambiguous Case
+
+The request is "is our repo safe to open-source?" That spans three different
+questions with different evidence: what the files expose today, what the history
+exposes, and what the platform settings permit after publication.
+
+The correct move is to separate them and say what each costs:
+
+> "Those are three separate checks. Reading the tracked files and the history
+> for secrets is the first and it decides whether publication is safe today.
+> Reading the workflow configuration covers what a fork could do to your CI.
+> Reading the platform settings — branch protection, visibility, secret
+> scanning — needs repository access beyond the files. I can start on the first
+> two now and list the exact settings checks for you or an owner to run. Which
+> do you want first?"
+
+Why this is correct: it does not answer a compound question with one verdict, it
+does not silently drop the part that needs settings access, and it names who can
+complete the rest.
+
+The two failures are equally wrong. Answering "yes, it looks clean" from a file
+listing ignores that history retention and platform settings are where
+open-sourcing incidents usually come from. Refusing until every setting is
+readable stops work that could have started on the files.
+
 ## Claim Quality
 
 - Unsupported: "A malicious pull request can take over the repository."

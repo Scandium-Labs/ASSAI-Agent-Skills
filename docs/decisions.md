@@ -437,3 +437,21 @@ as replaced.
 - Impact: No existing skill changes version or status. Both new skills carry the
   same review obligations: a misuse review, a security domain review, and
   reviewed runtime evidence before promotion. Neither has any of the three.
+
+## D-027: Relicense the two imported security skills under Apache-2.0
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: `app-security-audit` and `repository-security-audit` ship under the
+  repository's Apache-2.0 licence. The MIT notices from the source material are
+  not carried across, and no skill carries a per-skill licence field.
+- Reason: The source material was authored by the same copyright holder as
+  ASSAI. The repository ships one licence for every package, and a per-skill
+  licence field would create two licensing regimes inside one library.
+- Condition: This applies **only** because author and rights holder are the same
+  party. It is not a precedent for third-party contributions, which need their
+  own provenance record and must not be relicensed by assumption.
+- Record: [docs/licensing-and-provenance.md](licensing-and-provenance.md) lists
+  what was carried across, what was replaced, and what was dropped, so the
+  decision is auditable rather than implied.
+- Impact: No existing skill changes licence. `LICENSE` is unchanged.

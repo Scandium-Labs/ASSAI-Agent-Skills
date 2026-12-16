@@ -48,6 +48,26 @@ Two axes, never collapsed into one label.
 **Severity** comes from the impact if the finding is real: critical, high,
 medium, low. It is not a function of how easy the finding was to make.
 
+Severity is a coarse classification, not a risk score. Four inputs decide it,
+and they are judged separately before being combined:
+
+| Input | Question | Note |
+| --- | --- | --- |
+| Impact | What happens to which party if this is exploited? | Data exposure, integrity loss, money moved, availability lost. Named party, not "users". |
+| Prerequisites | What must the attacker already hold? | No account, any account, a specific tenant's account, admin. A prerequisite is what usually separates high from critical. |
+| Exposure | Is the path reachable from where the attacker is? | Public internet, authenticated, internal only, unreachable in the deployed configuration. |
+| Exploitability | How much does it take? | A single request, a scripted sequence, a race window, or a precondition that cannot be arranged. |
+
+**Severity is not risk.** Risk would also weigh likelihood of the vulnerability
+existing and the value of the asset, which this skill has no evidence for. Do not
+produce a risk score from these four inputs. Name the severity and the reasoning
+behind it.
+
+The same defect moves severity with context: a missing tenant filter on a public
+read path is critical; the same missing filter on an admin-only export for a
+single-tenant deployment is medium. State which context applies rather than
+rating the pattern in isolation.
+
 **Confidence** comes from the tier: confirmed, likely, unverified.
 
 | | Confirmed (tier 1) | Likely (tier 2) | Unverified (tier 3/4) |

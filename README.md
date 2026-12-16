@@ -44,7 +44,7 @@ and release gates remain open. Informal name checks are recorded in
 | `ai-safety-evaluation` | Safety | Bounded evaluations of harm, safeguards, refusal quality, high-impact reliability, autonomy, and oversight. |
 | `ai-security-assessment` | Security | Threat models, authorised assessments, and red-team plans for AI applications, RAG pipelines, tool-using agents, and supporting systems. |
 | `app-security-audit` | Security | Application-code audit against the predictable failure modes of AI-generated apps. Findings with abuse cases and remediation. |
-| `repository-security-audit` | Security | The repository itself: CI/CD, supply chain, secrets hygiene, containers, infrastructure-as-code, and repo settings. |
+| `repository-security-audit` | Security | The repository itself: CI/CD, supply chain, model and dataset artifacts, secrets hygiene, containers, infrastructure-as-code, and repo settings. |
 | `alignment-evaluation` | Alignment | Observable alignment behaviour: instruction hierarchy, goal adherence, consistency, sycophancy, calibration, and correction. |
 | `interpretability-analysis` | Interpretability | Design and critique of interpretability work, with explicit access levels and causal evidence standards. |
 

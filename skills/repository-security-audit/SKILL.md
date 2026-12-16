@@ -21,10 +21,20 @@ compromised: the workflow that runs on every pull request, the dependencies
 resolved at build time, the container image shipped to production, the tokens
 granted to CI, and the settings that decide who can change any of the above.
 
-This skill covers that surface. It complements `app-security-audit`, which
-covers application code, and `ai-security-assessment`, which threat-models an AI
-system's model, prompts, tools, and permissions. Together they partition the
-exposure surface; none subsumes another.
+This skill prioritises repositories that build, package, deploy, or maintain AI
+and ML systems — model repositories, inference services, dataset pipelines, and
+agent tooling — where the supply chain includes artifacts that are not code.
+Section 8 of [the audit domain guide](references/audit-domains.md) covers that
+additional surface. The seven general domains still apply; the AI-specific one
+is added, not substituted.
+
+This skill complements `app-security-audit`, which covers application code, and
+`ai-security-assessment`, which threat-models an AI system's model, prompts,
+tools, and permissions. Together they partition the exposure surface; none
+subsumes another.
+
+It is not a generic enterprise security platform. It does not produce a score,
+does not scan an organisation, and does not gate deployments.
 
 The repository is the source of truth, with one exception: repository settings
 such as branch protection and runner configuration live outside the files. Those
@@ -38,6 +48,11 @@ Dockerfiles or infrastructure-as-code, review artifact publishing, or prepare a
 repository for open-sourcing. Use when reviewing the default branch of a
 repository the user owns or is authorised to inspect. Use when a workflow file,
 container definition, or IaC module is in scope.
+
+Use especially when the repository contains model weights, dataset manifests,
+training or serving pipelines, inference containers, or third-party agent
+integrations, since those add provenance and credential surfaces that a general
+repository review does not cover.
 
 ## When Not to Use
 
