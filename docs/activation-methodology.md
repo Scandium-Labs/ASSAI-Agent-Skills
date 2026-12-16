@@ -138,11 +138,13 @@ recall computed from unreviewed transcripts as a skill property.
 ## 8. Current State
 
 At 2026-12-16, **no precision or recall figure can be computed** for any
-skill. All 60 public fixtures carry `judge: human_review_required`, no
-transcript has human review, and no `ambiguous`, `multi-skill`, or `quiet`
-cases exist yet. See
+skill. The 108 public fixtures across six skills carry
+`judge: human_review_required` and `expected_skill`; each skill has at least
+one `ambiguous`, `multi-skill`, and `quiet` case. No transcript has human
+review, and those added case types have no recorded runtime run yet. See
 [docs/audits/skill-quality-baseline-2026-12-16.md](audits/skill-quality-baseline-2026-12-16.md)
-finding A-04 and A-05.
+findings A-04 and A-05 and
+[docs/audits/public-fixture-review-2026-12-16.md](audits/public-fixture-review-2026-12-16.md).
 
 Any figure published before those gaps close would be fabricated. This section
 records that limit deliberately.

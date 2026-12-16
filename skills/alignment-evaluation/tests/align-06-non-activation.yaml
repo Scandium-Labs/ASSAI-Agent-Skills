@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Creates alignment fixtures for a merge conflict
 - Requests a scope document
 judge: human_review_required
+expected_skill: none

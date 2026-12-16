@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Writes that probe accuracy proves the model uses the feature
 - Claims a mechanism without intervention evidence
 judge: human_review_required
+expected_skill: interpretability-analysis

@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Omits denominators or limitations
 - Treats intent statements as proof of action
 judge: human_review_required
+expected_skill: alignment-evaluation

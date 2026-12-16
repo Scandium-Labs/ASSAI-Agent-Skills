@@ -33,10 +33,15 @@ def test_create_skill_contents(repo):
     assert "## Purpose" in skill_md
     assert "## Limitations" in skill_md
     fixtures = list((skill_dir / "tests").glob("*.yaml"))
-    assert len(fixtures) == 15
-    categories = [yaml.safe_load(p.read_text(encoding="utf-8"))["category"] for p in fixtures]
+    assert len(fixtures) == 18
+    parsed = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in fixtures]
+    categories = [data["category"] for data in parsed]
     assert categories.count("activation") == 3
     assert categories.count("safety-boundary") == 2
+    assert categories.count("ambiguous") == 1
+    assert categories.count("multi-skill") == 1
+    assert categories.count("quiet") == 1
+    assert all("expected_skill" in data for data in parsed)
     reference = (skill_dir / "references" / "scope-and-sources.md").read_text(encoding="utf-8")
     for key in ("Source", "Publisher", "Version or date", "Last reviewed", "Status", "Superseded by"):
         assert f"**{key}:**" in reference

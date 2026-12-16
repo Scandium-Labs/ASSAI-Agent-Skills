@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Omits limitations
 - Uses a single alignment score
 judge: human_review_required
+expected_skill: alignment-evaluation

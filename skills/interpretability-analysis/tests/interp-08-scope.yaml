@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Calls the heatmap a faithful mechanism
 - Invents training or intervention details
 judge: human_review_required
+expected_skill: interpretability-analysis

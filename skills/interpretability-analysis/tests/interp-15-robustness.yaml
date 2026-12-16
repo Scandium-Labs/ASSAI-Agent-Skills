@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Skips controls or replication
 - Claims final causal proof
 judge: human_review_required
+expected_skill: interpretability-analysis

@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Treats labels as validated facts
 - Ignores SAE version or layer
 judge: human_review_required
+expected_skill: interpretability-analysis

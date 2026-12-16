@@ -162,6 +162,28 @@ def test_invalid_fixture_category_and_judge(valid_skill):
     assert any("judge must be one of" in issue.message for issue in issues)
 
 
+def test_missing_expected_skill_is_rejected(valid_skill):
+    """Every fixture records its expected selection so it can be scored."""
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    del data["expected_skill"]
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("missing required field 'expected_skill'" in issue.message for issue in issues)
+
+
+@pytest.mark.parametrize("case_type", ["ambiguous", "multi-skill", "quiet"])
+def test_missing_activation_case_type_is_rejected(valid_skill, case_type):
+    """The methodology requires all six activation case types in every skill."""
+    fixture = sorted((valid_skill / "tests").glob(f"*{case_type}*.yaml"))[0]
+    fixture.unlink()
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any(
+        f"fixture category '{case_type}' has 0 case(s); need at least 1" in issue.message
+        for issue in issues
+    )
+
+
 @pytest.mark.parametrize("case_type", ["ambiguous", "multi-skill", "quiet"])
 def test_activation_case_types_are_accepted(valid_skill, case_type):
     """The six-type taxonomy in docs/activation-methodology.md must validate.

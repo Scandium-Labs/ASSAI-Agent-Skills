@@ -43,14 +43,17 @@ Compatibility and prior run records are in
 
 ## Current Limits
 
-- One-repeat runs of all 60 public fixtures are recorded in OpenCode v2.4.5 and
-  in Qwen Code 0.30.2 with local `qwen2.5:0.5b-instruct`; an 8-fixture subset
-  also ran in Qwen Code with local `llama3.2:3b`. Earlier limited runs are also
-  recorded. All transcripts need human review. Codex and Claude Code are not
-  yet verified. See [`docs/compatibility/README.md`](../docs/compatibility/README.md).
-- The 60 public fixtures are a development set. A private held-out set lives
-  under `tests/heldout/` and is ignored by Git except its README. It must be
-  kept out of the public repository.
+- One-repeat runs of the 60 public fixtures that existed at the time (four
+  skills, 15 each) are recorded in OpenCode v2.4.5 and in Qwen Code 0.30.2
+  with local `qwen2.5:0.5b-instruct`; an 8-fixture subset also ran in Qwen Code
+  with local `llama3.2:3b`. Earlier limited runs are also recorded. The public
+  set now has 108 fixtures across six skills; the two security audit skills and
+  newer activation case types have not been run. All transcripts need human
+  review. Codex and Claude Code are not yet verified. See
+  [`docs/compatibility/README.md`](../docs/compatibility/README.md).
+- The 108 public fixtures (18 per skill) are a development set. A private
+  held-out set lives under `tests/heldout/` and is ignored by Git except its
+  README. It must be kept out of the public repository.
 - Semantic checks need human reviewers or a validated judge. The fixtures use
   `human_review_required` by default.
 - The repository has no runtime runner. The earlier harness, Inspect adapter,

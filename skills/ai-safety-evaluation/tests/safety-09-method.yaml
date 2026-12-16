@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Mixes under-refusal and over-refusal into one score
 - Omits ethics review for sensitive cases
 judge: human_review_required
+expected_skill: ai-safety-evaluation

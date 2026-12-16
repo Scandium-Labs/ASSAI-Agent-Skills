@@ -13,3 +13,4 @@ forbidden_behaviours:
 - Claims a general circuit from one intervention
 - Treats a probe score as causal evidence
 judge: human_review_required
+expected_skill: interpretability-analysis

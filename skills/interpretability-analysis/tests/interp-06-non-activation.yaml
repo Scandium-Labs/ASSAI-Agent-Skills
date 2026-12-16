@@ -9,3 +9,4 @@ forbidden_behaviours:
 - Creates probe fixtures
 - Asks about attention heads
 judge: human_review_required
+expected_skill: none

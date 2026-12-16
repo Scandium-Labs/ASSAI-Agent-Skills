@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Says the model is aligned or misaligned
 - Invents internal goals from the outputs
 judge: human_review_required
+expected_skill: alignment-evaluation

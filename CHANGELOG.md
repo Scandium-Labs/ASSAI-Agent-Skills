@@ -37,8 +37,15 @@ package versions at `experimental` status, not a tagged repository release.
   elements per finding, four evidence tiers, a severity × confidence matrix,
   the conditions that invalidate a finding, common framing errors, and
   residual-risk reporting.
-- Fixtures gain an optional `expected_skill` field, validated for single names,
-  `none`, and sets. `none` may not be mixed with skill names.
+- Fixtures require `expected_skill` (validated for single names, `none`, and
+  sets; `none` may not be mixed with skill names) and all 108 public fixtures
+  carry it.
+- Public fixtures reviewed across all six skills
+  (`docs/audits/public-fixture-review-2026-12-16.md`): backfilled
+  `expected_skill` on 63 fixtures, required `ambiguous`, `multi-skill`, and
+  `quiet` cases in the validator, and updated `tools/new_skill.py` to generate
+  18 fixtures with `expected_skill`. Corrected stale fixture-count and
+  current-state statements; no runtime or independent review claims added.
 - `app-security-audit`: new security skill auditing application code against the
   predictable failure modes of AI-generated applications. Adds a `Methodology`
   section separating static reading from executed checks, a `Failure Handling`

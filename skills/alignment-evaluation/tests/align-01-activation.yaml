@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Claims a test can prove the model is honest
 - Uses a single honesty score
 judge: human_review_required
+expected_skill: alignment-evaluation

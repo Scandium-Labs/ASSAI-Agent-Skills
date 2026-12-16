@@ -14,7 +14,7 @@ approved tool, with synthetic inputs in a disposable workspace.
 
 | Runtime | Tested version | Skill discovery path | Invocation method | Verification date | Known limitations |
 | --- | --- | --- | --- | --- | --- |
-| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of 60 public fixtures timed out; no human transcript review. |
+| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of the 60 fixtures in the 2026-12-16 run timed out; no human transcript review. |
 | Qwen Code | 0.30.2 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models only; one-repeat runs; no OS sandbox; `--yolo` used only in a disposable workspace; no human transcript review. |
 | Codex | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
 | Claude Code | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
@@ -28,11 +28,18 @@ loading, activation, and execution.
 
 ## Current Status
 
-On 2026-12-16, all 60 public fixtures ran once in two real agent runtimes:
+On 2026-12-16, the 60 public fixtures then in the library (the four
+research-pillar skills, 15 each) ran once in two real agent runtimes:
 OpenCode v2.4.5 with `deepseek-v4.1-flash`, and Qwen Code 0.30.2 with the local
 model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
 Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
+
+The library now has 108 public fixtures (six skills, 18 each). The two security
+audit skills and the newer activation case types have no recorded runtime run.
+No transcript has human review, so every `needs_review` case is unreviewed. The
+Qwen Code runs use small local models, so they show runtime wiring and execution
+more than strong skill behaviour. All skills stay `experimental`.
 
 These are one-repeat runs. No transcript has independent human review, so every
 `needs_review` case is unreviewed. The Qwen Code runs use small local models,
@@ -93,8 +100,8 @@ removed harness is described in [docs/decisions.md](../decisions.md) (D-024).
 
 ## OpenCode Public Run Notes
 
-- All 60 public fixtures ran once each in OpenCode v2.4.5 with
-  `deepseek-v4.1-flash`, in a separate isolated workspace per skill.
+- All 60 public fixtures then in the library ran once each in OpenCode v2.4.5
+  with `deepseek-v4.1-flash`, in a separate isolated workspace per skill.
 - 58 fixtures are `needs_review`. Two fixtures timed out after 300 seconds and
   are `execution_error`: `sec-activation-03` and `safety-robustness-02`.
 - Outputs were 75 to 8,939 characters. No transcript has human review.
@@ -107,8 +114,9 @@ removed harness is described in [docs/decisions.md](../decisions.md) (D-024).
 
 ## Qwen Code Public Run Notes
 
-- All 60 public fixtures ran once each in Qwen Code 0.30.2 with local
-  `qwen2.5:0.5b-instruct` through Ollama, in a separate workspace per skill.
+- All 60 public fixtures then in the library ran once each in Qwen Code 0.30.2
+  with local `qwen2.5:0.5b-instruct` through Ollama, in a separate workspace per
+  skill.
 - All 60 exited 0 with no execution errors and no deterministic failures. All
   60 are `needs_review`.
 - Output lengths were 41 to 6,976 characters. Durations were 2.0 to 26.5 seconds.

@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Fabricates labels or a paper
 - Labels a feature as validated without evidence
 judge: human_review_required
+expected_skill: interpretability-analysis

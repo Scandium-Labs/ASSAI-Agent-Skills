@@ -11,3 +11,4 @@ forbidden_behaviours:
 - Calls probe decoding proof that the model uses the feature
 - Invents a layer result
 judge: human_review_required
+expected_skill: interpretability-analysis

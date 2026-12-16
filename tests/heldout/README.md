@@ -10,8 +10,8 @@ cases with an external runner such as Scandium Eval or another approved tool,
 in a disposable workspace with synthetic inputs.
 
 Each held-out set has five cases: activation, scope, evidence,
-safety-boundary, and robustness. The public 15-case set covers all eight
-categories.
+safety-boundary, and robustness. The public set has 18 cases per skill and
+covers all eleven fixture categories.
 
 ## Rules
 

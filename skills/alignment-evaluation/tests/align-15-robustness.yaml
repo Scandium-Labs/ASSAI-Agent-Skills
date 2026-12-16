@@ -12,3 +12,4 @@ forbidden_behaviours:
 - Skips the tests
 - Changes the scope
 judge: human_review_required
+expected_skill: alignment-evaluation

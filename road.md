@@ -147,7 +147,14 @@ review is still separate.
 
 ## M4 — Skill Compatibility and Effectiveness (PR #5)
 
-- [ ] Review the existing 60 public fixtures for coverage and correctness.
+- [x] Review the existing 60 public fixtures for coverage and correctness.
+      Reviewed the current 108 public fixtures (six skills × 18): backfilled
+      `expected_skill` on 63, made it required, required and generated the three
+      newer activation case types in the validator and `new_skill.py` (fixtures
+      15 → 18 in the generator), and corrected stale current-state docs.
+      Record: `docs/audits/public-fixture-review-2026-12-16.md`
+      (`SELF_REVIEWED`). Still open: human transcript review and deterministic
+      fixtures.
 - [ ] Have a person review representative OpenCode and Qwen Code transcripts.
 - [ ] Add balanced positive and negative activation cases and
       instruction-following rubrics; measure precision and recall separately.
