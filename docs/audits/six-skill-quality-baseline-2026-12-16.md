@@ -204,7 +204,8 @@ records, not runtime evidence.
 - No mapping is presented as proof of compliance, security, or endorsement.
 - Runtime evidence covers the four research-pillar skills from the earlier
   60-fixture runs, one repeat, with local models. No transcript has human
-  review. The two security audit skills have no recorded runtime run.
+  review. The two security audit skills have one unreviewed OpenCode smoke run
+  each; their full fixture suites have not been run.
 - No activation precision, recall, or instruction-following score is available.
 
 ## 8. Initial Human-Review Sample
@@ -230,7 +231,7 @@ This batch has not been run or reviewed. Selecting it does not create evidence.
 | ID | Finding | Priority | Required correction |
 | --- | --- | --- | --- |
 | Q-01 | No human-reviewed transcript exists for any skill. | High | Run and review the 30-case sample; keep `UNREVIEWED` distinct from pass. |
-| Q-02 | `app-security-audit` and `repository-security-audit` have no recorded runtime run. | High | Test installation, activation, and output in at least two runtimes. |
+| Q-02 | `app-security-audit` and `repository-security-audit` have one unreviewed smoke run each but no full runtime suite. | High | Run the fixture suites in at least two runtimes. |
 | Q-03 | Every fixture category sits at the validator minimum. | Medium | Add weakness-driven cases, starting with `method` and `evidence`. |
 | Q-04 | Worked examples for safety and alignment are contrast-oriented, not complete end-to-end deliverables. | Fixed | Complete safety and alignment evaluation reports added in this branch. |
 | Q-05 | No independent domain review exists for any pillar. | High | Recruit one named reviewer per discipline. |

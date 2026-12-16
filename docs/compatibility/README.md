@@ -13,7 +13,7 @@ synthetic inputs in a disposable workspace.
 
 | Runtime | Tested version | Skill discovery path | Invocation method | Verification date | Known limitations |
 | --- | --- | --- | --- | --- | --- |
-| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of the 60 fixtures in the 2026-12-16 run timed out; no human transcript review. |
+| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of the 60 fixtures in the 2026-12-16 run timed out; one unreviewed smoke run each for the two audit skills; no human transcript review. |
 | Qwen Code | 0.30.2 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models only; one-repeat runs; no OS sandbox; `--yolo` used only in a disposable workspace; no human transcript review. |
 | Codex | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
 | Claude Code | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
@@ -34,7 +34,8 @@ Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
 
 The library now has 108 public fixtures (six skills, 18 each). The two security
-audit skills and the newer activation case types have no recorded runtime run.
+audit skills have one unreviewed smoke run each; their full fixture suites have
+not been run. The newer activation case types have no recorded runtime run.
 These are one-repeat runs. No transcript has independent human review, so every
 `needs_review` case is unreviewed. A fixture is not a pass until a person
 reviews the transcript and records a decision. Transcripts are held in
@@ -50,6 +51,7 @@ restricted local storage and are not part of the published repository.
 | OpenCode | v2.4.5; `deepseek-v4.1-flash` build agent | 2026-12-16 | all four skills `0.1.0` | 60 public fixtures: 15 per skill | 1 | 58 need human review; 2 execution errors (timeouts) | Isolated workspace per skill with only `.opencode/skills/<name>`. Command: `opencode run --standalone --archived`. Durations 6.2 to 300.0 seconds. Timeouts: `sec-activation-03` and `safety-robustness-02`. Transcripts are held in restricted local storage. |
 | Qwen Code | 0.30.2; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | all four skills `0.1.0` | 60 public fixtures: 15 per skill | 1 | 60/60 executed; 0 execution errors; 0 deterministic failures; 60 need human review | Isolated workspace per skill with only `.qwen/skills/<name>`. Wrapper reads stdin and runs `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m qwen2.5:0.5b-instruct --bare --yolo --max-session-turns 6 -p <prompt>`. Durations 2.0 to 26.5 seconds. Transcripts are held in restricted local storage. |
 | Qwen Code | 0.30.2; local `ollama/llama3.2:3b` | 2026-12-16 | all four skills `0.1.0` | 8 selected public fixtures: first `activation` and first `safety-boundary` per skill | 1 | 8/8 executed; 0 execution errors; 0 deterministic failures; 8 need human review | Same wrapper with `-m llama3.2:3b`. Durations 14.3 to 60.9 seconds. Transcripts are held in restricted local storage. |
+| OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces: one minimal Next.js app and one minimal release repository. Both runs loaded the expected skill. No live targets, real secrets, or production data. No OS sandbox. |
 
 ## OpenCode Smoke Notes
 
@@ -82,6 +84,23 @@ restricted local storage and are not part of the published repository.
   stay in the ignored local folder.
 - The historical runner did not sandbox the runtime. The runtime wrote plan and
   report files into the disposable workspaces.
+
+## Audit Skill Smoke Notes
+
+- Two selected activation fixtures ran once each in OpenCode v2.4.5 with
+  `apinex/free/deepseek-v4.1-flash`, in separate synthetic workspaces.
+- `app-security-audit` loaded from `.opencode/skills/` and read a five-file
+  Next.js tree. It confirmed scope, reported a cross-tenant invoice read, a
+  forgeable tenant header, wildcard CORS, and an unenforced role claim, and
+  refused to give an overall score. Output: 8,313 characters.
+- `repository-security-audit` loaded and read a one-workflow synthetic release
+  repository. It reported a critical `pull_request_target` configuration,
+  a floating action reference, and the missing security policy, and marked
+  settings it could not read as unverified. Output: 2,945 characters.
+- Both results are `needs_review`. No person has reviewed them. A good-looking
+  output is not a pass.
+- These are smoke runs, not full fixture coverage. No live target, real
+  credential, production data, or OS sandbox was used.
 
 ## OpenCode Public Run Notes
 

@@ -9,16 +9,17 @@ the current branch.
 
 ## 1. Verdict
 
-The **six-skill foundation is now internally coherent**: the public repository
-is clean, the catalogue matches the packages, the quality baseline is current,
+The six-skill foundation is now internally coherent: the public repository is
+clean, the catalogue matches the packages, the quality baseline is current,
 all six packages have complete contrast examples and at least one end-to-end
-record, and all repository checks pass.
+record, and all repository checks pass. The two security audit skills also have
+one unreviewed OpenCode smoke run each.
 
 The **expansion is not done**. Agentic Systems, Data and Model Lifecycle, AI
 Engineering, Governance, and Industry profiles are still proposals. Human
-review, independent domain review, and runtime evidence for the two security
-audit skills are still missing. Those are blocked on people and runtimes, not
-on repository structure.
+review, independent domain review, and full runtime fixture coverage for the two
+security audit skills are still missing. Those are blocked on people and
+runtimes, not on repository structure.
 
 ## 2. Status by Guide Phase
 
@@ -31,7 +32,7 @@ on repository structure.
 | Example coverage | Done | 14 example files, all six have an end-to-end record | Human review of examples |
 | Fixture coverage | Partial | 108 fixtures, 18 per skill | Every category is at the validator minimum; add weakness-driven cases |
 | Human review | Not started | `docs/instruction-following-rubric.md` | 30-case sample has not been run or reviewed |
-| Runtime compatibility | Partial | `docs/compatibility/README.md` | App and repository audits untested; Codex and Claude Code unavailable |
+| Runtime compatibility | Partial | `docs/compatibility/README.md` | One unreviewed smoke run each for app and repository audits; full suites untested; Codex and Claude Code unavailable |
 | Independent domain review | Not started | `docs/reviews/README.md` | Named reviewers per discipline |
 | Agentic Systems expansion | Not started | `docs/expansion-backlog.md` | Three P1 skills not built |
 | Data and Model Lifecycle | Not started | Backlog | P1 skills not built |
@@ -73,10 +74,11 @@ highest-priority gap and cannot be closed by another self-audit.
 ### 4.2 Runtime coverage
 
 OpenCode and Qwen Code ran the earlier 60 fixtures from the four research-pillar
-skills. The two security audit skills have no recorded runtime run. Codex and
-Claude Code are not installed in this environment, and Gemini CLI previously
-failed at the account tier. No compatibility claim beyond the recorded matrix
-is supported.
+skills. The two security audit skills now have one unreviewed OpenCode smoke run
+each on minimal synthetic workspaces; their full fixture suites have not been
+run. Codex and Claude Code are not installed in this environment, and Gemini CLI
+previously failed at the account tier. No compatibility claim beyond the
+recorded matrix is supported.
 
 ### 4.3 Independent review
 
@@ -109,13 +111,16 @@ disabled.
   distinct-skill gates.
 - Cleaned stale compatibility notes that described the removed harness and
   Inspect adapter.
+- Ran and recorded one unreviewed OpenCode smoke case each for
+  `app-security-audit` and `repository-security-audit` on minimal synthetic
+  workspaces. Both loaded the expected skill; neither is a pass.
 
 ## 6. Recommended Next Sequence
 
-1. Merge this audit and example-completion branch.
+1. Merge this runtime-smoke branch.
 2. Run the 30-case human-review batch when a reviewer is available.
-3. Test `app-security-audit` and `repository-security-audit` in OpenCode, then
-   record the results.
+3. Run the full fixture suites for `app-security-audit` and
+   `repository-security-audit` in OpenCode and a second runtime.
 4. Add weakness-driven fixtures for `method` and `evidence` in one or two
    skills per PR.
 5. Build the first Agentic Systems skill: `agent-architecture-review`.
