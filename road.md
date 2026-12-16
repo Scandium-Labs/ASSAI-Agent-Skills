@@ -21,7 +21,7 @@ New skills wait until the four existing skills meet the common quality standard.
 | ID | Milestone | Status | Date | Notes |
 | --- | --- | --- | --- | --- |
 | M0 | Scope and engineering foundation | DONE | 2026-12-16 | Project boundaries, core validation tooling, four experimental skills, and merged PR #1 (`28294f6`). |
-| M1 | Library architecture cleanup | IN PROGRESS | 2026-12-16 | PR #2 opened on `development/skill-library-scope`: https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2. Aligns docs, branding, component ownership, compatibility records, and GitHub metadata. Review and merge pending. |
+| M1 | Library architecture cleanup | IN PROGRESS | 2026-12-16 | PR #2 opened on `development/skill-library-scope`: <https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2>. Aligns docs, branding, component ownership, compatibility records, and GitHub metadata. Review and merge pending. |
 | M2 | Skill Quality Standard | TODO | TBD | Formalise package requirements, references, examples, metadata, activation, and quality checks in `docs/authoring-standard.md`. |
 | M3 | Four flagship skill improvements | TODO | TBD | Improve safety, security, alignment, and interpretability independently, one skill at a time. |
 | M4 | Skill compatibility and effectiveness | TODO | TBD | Verify multiple agent environments and run reviewed skill-versus-baseline experiments through an external runner. |

@@ -72,7 +72,7 @@ Quality Standard, then deepen the four flagship skills.
 - Updated `CHANGELOG.md` with PR #2 entries.
 - Updated GitHub repository metadata with the approved description and topics.
 - Committed and pushed branch `development/skill-library-scope` and opened PR #2:
-  https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2.
+  <https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2>.
 
 ## Open Questions and Blockers
 
@@ -108,4 +108,4 @@ Quality Standard, then deepen the four flagship skills.
 - `skills-ref validate` for all four skills: valid
 - `yamllint`, `codespell`, and `markdownlint-cli2`: pass
 - GitHub repository metadata update: complete
-- GitHub PR #2: https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2 (opened; review and merge pending)
+- GitHub PR #2: <https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2> (opened; review and merge pending)
