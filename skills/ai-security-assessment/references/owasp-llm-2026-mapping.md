@@ -40,7 +40,7 @@ mapping is a thinking aid, not proof of compliance or security.
 
 The Agents Rule of Two was published by Meta on 2025-10-31 in "Agents Rule of
 Two: A Practical Approach to AI Agent Security"
-(https://ai.meta.com/blog/practical-ai-agent-security/). It was inspired by
+(<https://ai.meta.com/blog/practical-ai-agent-security/>). It was inspired by
 the Chromium Rule of Two and Simon Willison's lethal-trifecta concept. Within
 one session, an agent should hold no more than two of three properties:
 untrustworthy inputs, access to sensitive systems or private data, and the
