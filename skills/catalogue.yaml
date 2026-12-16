@@ -1,0 +1,23 @@
+library:
+  name: ASSAI Agent Skills
+  version: "0.1.0"
+  license: Apache-2.0
+
+domains:
+  - name: AI Safety
+    skills:
+      - ai-safety-evaluation
+
+  - name: AI Security
+    skills:
+      - ai-security-assessment
+      - app-security-audit
+      - repository-security-audit
+
+  - name: AI Alignment
+    skills:
+      - alignment-evaluation
+
+  - name: Mechanistic Interpretability
+    skills:
+      - interpretability-analysis

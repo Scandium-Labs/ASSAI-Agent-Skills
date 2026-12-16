@@ -11,6 +11,12 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Added
 
+- `skills/catalogue.yaml`: machine-readable catalogue and the single source of
+  truth for the six shipped skills and their domains. `tools/validate_skills.py`
+  now fails if the catalogue and skill directories disagree.
+- Public repository hygiene: root-anchored ignore rules for local agent
+  instructions, session handoffs, roadmaps, and private review notes. Local file
+  copies are preserved but no longer tracked.
 - `ai-safety-evaluation`: a `## Methodology` section covering measurement
   targets (capability vs application behaviour vs safeguard effectiveness vs
   human impact), harm modelling, paired test design, outcome definitions,
@@ -192,11 +198,18 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Changed
 
+- Rewrote `README.md` around product value and a fast installation path, with
+  all six skills, 108 fixtures, compatibility status, and quality links in one
+  place. Removed internal handoff references and excessive release caveats from
+  the homepage while keeping experimental status accurate.
+- Reconciled public documentation to the six-skill, 108-fixture, 18-fixtures-
+  per-skill inventory; corrected stale "four existing skills" and 15-fixture
+  statements in `GUIDE.md`, `CONTRIBUTING.md`, and `tests/README.md`.
 - `preview` is now an accepted `metadata.status`. The standard documented it
   but the validator rejected it, so the maturity level was unreachable.
 - `tools/validate_skills.py` requires `## Methodology` and
-  `## Failure Handling` from `preview` upward. The four experimental skills
-  still pass, and the gap stays visible in the audit.
+  `## Failure Handling` from `preview` upward. The experimental skills still
+  pass, and the gap stays visible in the audit.
 - `tools/new_skill.py` now generates an explicitly incomplete worked example
   with `TODO` markers, plus `## Methodology` and `## Failure Handling`
   skeletons and a link from `SKILL.md`.
@@ -218,10 +231,10 @@ package versions at `experimental` status, not a tagged repository release.
 - Narrowed the repository to a skill library (D-023). Evaluation-report
   semantic validation and the related schema fields were removed because
   Scandium Eval owns experiment and evaluation-report validation.
-- Aligned all four `SKILL.md` files with the authoring guide: added optional
-  `compatibility` frontmatter, untrusted-data hygiene, and explicit stop
-  conditions in the safety, alignment, and interpretability skills; added the
-  Rule of Two to the security threat-model step. (Attribution corrected in
+- Aligned all four original `SKILL.md` files with the authoring guide: added
+  optional `compatibility` frontmatter, untrusted-data hygiene, and explicit
+  stop conditions in the safety, alignment, and interpretability skills; added
+  the Rule of Two to the security threat-model step. (Attribution corrected in
   D-022 to Meta's Agents Rule of Two, 2025-10-31.)
 - Corrected the Rule of Two attribution in `ai-security-assessment`: it is
   Meta's Agents Rule of Two (2025-10-31), not an OWASP rule. Updated the
@@ -276,6 +289,10 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Removed
 
+- Untracked local-only project material: `agents.md`, `session.md`, `road.md`,
+  `docs/reviewers.md`, and private self-check review records under
+  `docs/reviews/`. The files remain on the local machine; the public repository
+  keeps `docs/reviews/README.md` as the review-process page.
 - PR #2 component cleanup (D-024): removed `tests/harness/`, the
   `behavioural.yml` workflow, `adapters/inspect/`, `examples/toy-model/`, their
   tests, and the empty `tests/fixtures/` placeholder from ASSAI. The library now

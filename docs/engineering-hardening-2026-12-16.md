@@ -80,15 +80,16 @@ Commands executed after the changes:
 | `python3 tools/validate_examples.py` | `schema examples: 0 problem(s)` (after D-023 removal) |
 | `python3 tools/check_links.py` | `link check: 0 problem(s)` |
 | `python3 tools/scan_secrets.py` | `secret scan: 0 problem(s)` |
-| `python3 -m pytest -o addopts="" -q` | see `session.md` for the current count |
+| `python3 -m pytest -o addopts="" -q` | see the current test output for the count |
 | `python3 tests/harness/run_fixtures.py --dry-run --output out/harness-dry-check` | 15 dry-run fixtures per skill (60 total); temp output removed |
 | `codespell` on all changed docs, schema, workflow, and code files | no findings |
 | Held-out fixture load check via `load_fixtures` | 5 fixtures per skill, 20 total, all IDs valid |
 
-Checks were re-run after D-023 and the CI cache fix; `session.md` records the
-current results. Markdownlint was run later with `npx markdownlint-cli2` and
-fixed two issues. No new real-runtime behavioural runs were started, and no OS
-sandbox wrapper was executed against a real agent runtime.
+Checks were re-run after D-023 and the CI cache fix; the project status record
+at the time held the current results. Markdownlint was run later with
+`npx markdownlint-cli2` and fixed two issues. No new real-runtime behavioural
+runs were started, and no OS sandbox wrapper was executed against a real agent
+runtime.
 
 ### Other correction (audit S-01)
 
@@ -103,7 +104,6 @@ sandbox wrapper was executed against a real agent runtime.
 - `.github/workflows/behavioural.yml`, `.github/workflows/ci.yml`
 - `CHANGELOG.md`, `PROJECT_SCOPE.md` (new)
 - `docs/decisions.md`, `docs/references-freshness.md`
-- `road.md`
 - `skills/ai-security-assessment/SKILL.md`
 - `skills/ai-security-assessment/references/owasp-llm-2026-mapping.md`
 - `tests/README.md`, `tests/compat.md`, `tests/harness/README.md`

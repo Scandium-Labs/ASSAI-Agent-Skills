@@ -64,10 +64,9 @@ Compatibility and prior run records are in
   README. It must be kept out of the public repository.
 - Semantic checks need human reviewers or a validated judge. The fixtures use
   `human_review_required` by default.
-- The repository has no runtime runner. The earlier harness, Inspect adapter,
-  and toy model were removed under D-024.
-- The 2026-12-16 OpenCode and Qwen Code runs used the earlier harness and
-  disposable workspaces, not an OS sandbox.
+- Runtime execution is external to this repository. Historical run notes and
+  verified discovery paths are in
+  [`docs/compatibility/README.md`](../docs/compatibility/README.md).
 - Fixture results do not establish that an evaluation method is scientifically
   sound for every deployment.
 
@@ -76,6 +75,7 @@ Compatibility and prior run records are in
 The test suite includes checks that the real repository passes:
 
 - `tools/validate_skills.py` reports no errors or warnings.
+- `skills/catalogue.yaml` matches the skill directories exactly.
 - `tools/sync_shared.py --check` reports no drift.
 - `tools/check_links.py` reports no broken links.
 - Schema examples validate as expected.

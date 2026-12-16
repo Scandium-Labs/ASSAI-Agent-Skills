@@ -10,10 +10,9 @@ status:
 2. **Domain review:** is the method sound for the pillar, are references
    current and cited with editions, and does the skill avoid overclaiming?
 
-A review record is not complete until a named reviewer signs it. The records
-in this folder are **self-checks only**, written during the build on
-2026-12-15. They do not replace independent review. All six skills remain
-`experimental` for that reason.
+A review is not complete until a named reviewer signs it. Working review notes
+are kept in the project's ignored local review directory. A record is published
+in this folder only when the reviewer agrees and the record is final.
 
 ## Required Fields for a Completed Review
 
@@ -25,13 +24,21 @@ in this folder are **self-checks only**, written during the build on
 - Required changes and the date they were checked.
 - Whether any fixture or reference must be updated.
 
-## Current Status
+## Review State
 
-| Skill | Self content-gate check | Independent misuse review | Domain review | Release status |
-| --- | --- | --- | --- | --- |
-| `ai-security-assessment` | Passed by author | Pending | Pending | Experimental |
-| `ai-safety-evaluation` | Passed by author | Pending | Pending | Experimental |
-| `alignment-evaluation` | Passed by author | Pending | Pending | Experimental |
-| `interpretability-analysis` | Passed by author | Pending | Pending | Experimental |
-| `app-security-audit` | Passed by author | Pending | Pending | Experimental |
-| `repository-security-audit` | Passed by author | Pending | Pending | Experimental |
+Use the states defined in
+[docs/skill-quality-rubric.md](../skill-quality-rubric.md):
+
+- `NOT_ASSESSED`: no review record.
+- `SELF_REVIEWED`: author or maintainer review; not independent.
+- `INDEPENDENTLY_REVIEWED`: a named reviewer with no author role signed it.
+
+An AI-generated review is `SELF_REVIEWED` at best. It is not independent domain
+review.
+
+## Current Release Gate
+
+All six skills remain `experimental`. No independent misuse or domain review
+has been published for any package. Named reviewer appointments and working
+records stay in the project's internal governance record until a reviewer
+agrees to publication.

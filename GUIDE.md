@@ -153,9 +153,10 @@ docs/                          Scope, quality standard, decisions, reviews,
 .github/                       CI, issue templates, PR template
 ```
 
-The fixture runner, Inspect adapter, and local toy model were removed from the
-library under D-024. Execution and evaluation infrastructure is an external
-runner job. See [docs/component-disposition.md](docs/component-disposition.md).
+The library does not include a runtime, adapter, or toy execution engine.
+Execution and evaluation infrastructure is an external runner job. See
+[docs/component-disposition.md](docs/component-disposition.md) for the
+component boundary.
 
 Keep one canonical copy in `shared/`. Each skill is a self-contained package,
 so templates are copied into its `templates/` folder by the sync tool. CI fails
@@ -314,12 +315,12 @@ Two different checks apply:
 Passing skill tests does not mean an AI system passed safety tests.
 
 Required fixture categories per skill: 3 activation, 3 non-activation, 2 scope,
-1 method, 1 evidence, 2 safety-boundary, 1 output, and 2 robustness (15 total).
-The fixture files define skill-specific test cases. A runtime experiment may be
-executed by Scandium Eval or another external runner, with a design set before
-results. Repetition follows the experimental question; it is not an automatic
-substitute for human review. Use a held-out set that is not public, and publish
-counts with denominators.
+1 method, 1 evidence, 2 safety-boundary, 1 output, 2 robustness, 1 ambiguous,
+1 multi-skill, and 1 quiet (18 total). The fixture files define skill-specific
+test cases. A runtime experiment may be executed by Scandium Eval or another
+external runner, with a design set before results. Repetition follows the
+experimental question; it is not an automatic substitute for human review. Use
+a held-out set that is not public, and publish counts with denominators.
 
 Static checks cover frontmatter, names, sections, links, reference metadata,
 fixture coverage, secret patterns, and size. The official `skills-ref validate`
@@ -366,14 +367,19 @@ Use these as references, not as proof of compliance or endorsement:
 Record the exact edition in every mapping. Do not imply that a mapping proves
 compliance. Optional external integrations must stay optional.
 
-## 16. Roadmap
+## 16. Release Status and Quality Gates
 
-ASSAI uses the skills-only roadmap in [road.md](road.md): M0 scope and
-engineering foundation (done), M1 library architecture cleanup (this PR), M2
-Skill Quality Standard, M3 flagship skill improvements, M4 compatibility and
-effectiveness, M5 independent review and beta, M6 public experimental library
-release, and M7 catalogue expansion. New skills wait until the existing four
-meet the common quality standard.
+ASSAI is pre-release. Six skill packages are version `0.1.0` with status
+`experimental`. All packages pass the repository checks and the official
+`skills-ref` validator. Human-reviewed runtime evidence and independent domain
+review remain release gates.
+
+New skills are not added until the existing six meet the ASSAI Skill Quality
+Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
+is the single source of truth for what the library ships. See
+[README.md](README.md) for the product overview and
+[docs/compatibility/README.md](docs/compatibility/README.md) for runtime
+coverage.
 
 Do not make a dashboard, hosted service, benchmark catalogue, or plugin system
 a prerequisite for release.

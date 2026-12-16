@@ -50,12 +50,14 @@ as replaced.
 
 - Date: 2026-12-15
 - Status: Replaced by D-002
-- Decision: Start with `agents.md`, `session.md`, `road.md`, `README.md`,
-  `CHANGELOG.md`, and `docs/decisions.md`.
+- Decision: Start with a small starter documentation set: `README.md`,
+  `CHANGELOG.md`, `docs/decisions.md`, and local working notes for agent
+  handoffs.
 - Reason: The folder was empty. These files defined how to work without
   assuming a stack.
-- Impact: Superseded when the project scope was supplied. The working files
-  remain and now use the ASSAI structure.
+- Impact: Superseded when the project scope was supplied. Public docs retain
+  the README, changelog, and decision log; internal handoff notes remain
+  local-only.
 
 ## D-002: Adopt the ASSAI Agent Skills guide and build plan
 

@@ -1,7 +1,8 @@
 # Skill Quality Review: [skill-name]
 
-> Complete this template for one skill at one version. Copy it to
-> `docs/reviews/<skill-name>.md`. Do not leave a section blank: write
+> Complete this template for one skill at one version. Copy it to the review
+> record location agreed with the maintainers. Working records are local-only
+> until the reviewer agrees to publication. Do not leave a section blank: write
 > `NOT_ASSESSED` and say why.
 
 ## 1. Identification

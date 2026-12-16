@@ -21,4 +21,5 @@ commercial launch.
 - No package-name check has been done on npm, PyPI, or other registries.
 - The repository name is not reserved because no remote repository exists.
 - Treat the name as unverified until a person with legal responsibility signs
-  off. Record the sign-off in `docs/reviewers.md` or a new decision entry.
+  off. Record the sign-off in the project's internal governance record or a
+  new decision entry.

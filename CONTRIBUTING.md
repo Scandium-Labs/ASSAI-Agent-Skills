@@ -93,11 +93,13 @@ hand.
 
 ## New Skill Proposals
 
-New skills are not added until the four existing skills meet the ASSAI Skill
+New skills are not added until the six existing skills meet the ASSAI Skill
 Quality Standard. After that, a new skill needs a distinct problem, a named
 maintainer, references, a worked example, skill-specific test cases for all
-required categories, a misuse review, and a domain review. Use the
-`tools/new_skill.py` generator to create a skeleton, then complete it against
+required categories, a misuse review, and a domain review. Add the skill to
+[`skills/catalogue.yaml`](skills/catalogue.yaml) in the same pull request, or
+the repository validator will fail. Use the `tools/new_skill.py` generator to
+create a skeleton, then complete it against
 [docs/authoring-standard.md](docs/authoring-standard.md). See
 [GOVERNANCE.md](GOVERNANCE.md) for the RFC path.
 

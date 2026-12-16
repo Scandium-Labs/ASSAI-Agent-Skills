@@ -153,8 +153,9 @@ statement about the safety of any model or system.
 
 ## 9. Review Procedure
 
-1. Copy [templates/skill-review.md](templates/skill-review.md) to
-   `docs/reviews/<skill-name>.md`.
+1. Copy [templates/skill-review.md](templates/skill-review.md) to the review
+   record location agreed with the maintainers. Working records are local-only
+   until the reviewer agrees to publication.
 2. Record skill name, version, commit, and date.
 3. Score the ten mandatory components for presence and executability. Presence
    is not sufficiency: a heading with no usable content scores as absent.
