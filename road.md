@@ -21,8 +21,8 @@ New skills wait until the four existing skills meet the common quality standard.
 | ID | Milestone | Status | Date | Notes |
 | --- | --- | --- | --- | --- |
 | M0 | Scope and engineering foundation | DONE | 2026-12-16 | Project boundaries, core validation tooling, four experimental skills, and merged PR #1 (`28294f6`). |
-| M1 | Library architecture cleanup | IN PROGRESS | 2026-12-16 | PR #2 opened on `development/skill-library-scope`: <https://github.com/Scandium-Labs/ASSAI-Agent-Skills/pull/2>. Aligns docs, branding, component ownership, compatibility records, and GitHub metadata. Review and merge pending. |
-| M2 | Skill Quality Standard | TODO | TBD | Formalise package requirements, references, examples, metadata, activation, and quality checks in `docs/authoring-standard.md`. |
+| M1 | Library architecture cleanup | DONE | 2026-12-16 | Scope-alignment work merged as `e714b9c`. Removed the fixture runner, behavioural workflow, Inspect adapter, toy model, and placeholder; recorded component ownership and the compatibility matrix. The original PR #2 record was destroyed when the repository was recreated to purge an unwanted co-author trailer. No independent reviewer is recorded. |
+| M2 | Skill Quality Standard | IN PROGRESS | 2026-12-16 | PR #3 on `development/skill-quality-standard`: rubric, review template, activation methodology, and four-skill baseline audit. |
 | M3 | Four flagship skill improvements | TODO | TBD | Improve safety, security, alignment, and interpretability independently, one skill at a time. |
 | M4 | Skill compatibility and effectiveness | TODO | TBD | Verify multiple agent environments and run reviewed skill-versus-baseline experiments through an external runner. |
 | M5 | Independent review and beta | TODO | TBD | Obtain four domain reviews, revise skill packages, and publish permitted reviewer comments. |
@@ -42,7 +42,7 @@ New skills wait until the four existing skills meet the common quality standard.
 - [x] Add `PROJECT_SCOPE.md` and record D-023.
 - [x] Merge PR #1 (`28294f6`) with CI passing.
 
-## M1 — Library Architecture Cleanup (PR #2)
+## M1 — Library Architecture Cleanup (DONE)
 
 - [x] Align `README.md`, `GUIDE.md`, `agents.md`, `road.md`, `CONTRIBUTING.md`,
       `session.md`, and the authoring standard with `PROJECT_SCOPE.md`.
@@ -58,7 +58,27 @@ New skills wait until the four existing skills meet the common quality standard.
       add the required compatibility matrix.
 - [x] Document verified installation paths and invocation methods only.
 - [x] Update GitHub repository description and topics.
-- [ ] Get PR #2 reviewed and merged. Do not merge without review.
+- [x] Merge the scope-alignment work. Merge commit `e714b9c`; content commit
+      `5d171bf`. No independent reviewer is recorded, and the original pull
+      request record no longer exists because the repository was recreated.
+
+## M2 — Skill Quality Standard (PR #3, IN PROGRESS)
+
+- [x] Operationalise the standard as a scoring rubric with a 0–3 scale,
+      evidence requirements, and review states in
+      `docs/skill-quality-rubric.md`.
+- [x] Add a reusable skill review record in `docs/templates/skill-review.md`.
+- [x] Define activation and non-activation cases, the confusion matrix,
+      precision and recall, and undefined-denominator rules in
+      `docs/activation-methodology.md`.
+- [x] Assess all four skills against the ten mandatory components and the five
+      quality dimensions in
+      `docs/audits/skill-quality-baseline-2026-12-16.md`.
+- [x] Make the new-skill generator produce a worked-example skeleton and
+      preview-gated sections, and fail clearly when content is incomplete.
+- [x] Fix the `preview` status so the documented maturity level is reachable.
+- [x] Confirm all four experimental skills still pass the strict validator.
+- [ ] Review and merge PR #3. Do not merge without review.
 
 ## M2 — Skill Quality Standard (PR #3)
 

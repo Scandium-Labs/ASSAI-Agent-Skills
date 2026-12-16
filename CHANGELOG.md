@@ -11,6 +11,14 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Added
 
+- `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five
+  quality dimensions, with mandatory evidence, deficiency gates, and review
+  states kept separate from scores.
+- `docs/templates/skill-review.md`: reusable per-skill review record.
+- `docs/activation-methodology.md`: activation and non-activation case types,
+  the confusion matrix, precision and recall, and undefined-denominator rules.
+- `docs/audits/skill-quality-baseline-2026-12-16.md`: author self-audit of all
+  four skills against the ten mandatory components and five dimensions.
 - Full project guide in `GUIDE.md`, with four-pillar scope, lifecycle,
   evidence rules, safety policy, and release definition of done.
 - Governance and community files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
@@ -90,6 +98,14 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Changed
 
+- `preview` is now an accepted `metadata.status`. The standard documented it
+  but the validator rejected it, so the maturity level was unreachable.
+- `tools/validate_skills.py` requires `## Methodology` and
+  `## Failure Handling` from `preview` upward. The four experimental skills
+  still pass, and the gap stays visible in the audit.
+- `tools/new_skill.py` now generates an explicitly incomplete worked example
+  with `TODO` markers, plus `## Methodology` and `## Failure Handling`
+  skeletons and a link from `SKILL.md`.
 - Aligned the whole repository with the skill-library scope (D-024): docs,
   architecture, install guidance, contribution rules, roadmap, and authoring
   standard. Removed platform-specific tooling and recorded ownership in
@@ -151,6 +167,10 @@ package versions at `experimental` status, not a tagged repository release.
 
 ### Fixed
 
+- `docs/references-freshness.md`: a blank line broke the Markdown table so the
+  Meta "Rule of Two" row rendered outside it.
+- Stale PR #2 status in `road.md` and `session.md`, including dead pull request
+  URLs left by the repository recreation.
 - Fixture harness: a timed-out runtime returned `bytes` for `stdout`/`stderr`,
   which crashed JSON transcript writing. The harness now decodes them to text,
   records `execution_error`, and continues with the next fixture. Added a

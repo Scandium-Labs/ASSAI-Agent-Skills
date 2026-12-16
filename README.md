@@ -100,6 +100,12 @@ Key project files:
 - [agents.md](agents.md) — how agents and contributors work here.
 - [docs/authoring-standard.md](docs/authoring-standard.md) — ASSAI Skill Quality
   Standard.
+- [docs/skill-quality-rubric.md](docs/skill-quality-rubric.md) — measurable
+  scoring rubric and review states.
+- [docs/activation-methodology.md](docs/activation-methodology.md) — activation
+  cases, precision, and recall.
+- [docs/audits/skill-quality-baseline-2026-12-16.md](docs/audits/skill-quality-baseline-2026-12-16.md)
+  — four-skill baseline self-audit.
 - [docs/component-disposition.md](docs/component-disposition.md) — component
   ownership decisions.
 - [road.md](road.md) — skills-only milestones and status.

@@ -10,7 +10,37 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
-ALLOWED_STATUSES = {"experimental", "beta", "stable", "deprecated"}
+ALLOWED_STATUSES = {"experimental", "preview", "beta", "stable", "deprecated"}
+
+# Maturity order for the status ladder in docs/authoring-standard.md section 8.
+STATUS_ORDER = ("experimental", "preview", "beta", "stable", "deprecated")
+
+# Review states are orthogonal to numeric quality scores. They record who
+# produced the assessment, never how good the skill is.
+ALLOWED_REVIEW_STATES = {"NOT_ASSESSED", "SELF_REVIEWED", "INDEPENDENTLY_REVIEWED"}
+
+QUALITY_DIMENSIONS = (
+    "scientific_correctness",
+    "operational_completeness",
+    "context_efficiency",
+    "agent_interoperability",
+    "practical_usefulness",
+)
+
+MANDATORY_COMPONENTS = (
+    "Purpose",
+    "Activation",
+    "Non-activation",
+    "Context",
+    "Workflow",
+    "Methodology",
+    "Evidence",
+    "Limitations",
+    "Output",
+    "Failure handling",
+)
+
+RUBRIC_SCORES = (0, 1, 2, 3)
 ALLOWED_PILLARS = {"safety", "security", "alignment", "interpretability"}
 ALLOWED_FIXTURE_CATEGORIES = {
     "activation",
@@ -41,6 +71,14 @@ REQUIRED_SECTIONS = (
     "Evidence",
     "Output",
     "Limitations",
+)
+
+# Components that the standard requires but which the experimental packages do
+# not yet carry as discrete sections. They are enforced from `preview` upward so
+# the existing experimental skills keep passing while the gap stays visible.
+SECTIONS_REQUIRED_FROM_PREVIEW = (
+    "Methodology",
+    "Failure Handling",
 )
 REQUIRED_FIXTURE_FIELDS = (
     "id",

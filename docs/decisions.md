@@ -44,6 +44,7 @@ as replaced.
 | D-022 | Harden the fixture harness and fixture validation | Partially replaced by D-023 and D-024 | 2026-12-16 |
 | D-023 | Narrow ASSAI to a skill library and remove report validation | Accepted | 2026-12-16 |
 | D-024 | Align the repository to skill-library scope, remove platform tooling, and correct ASSAI branding | Accepted | 2026-12-16 |
+| D-025 | Operationalise skill quality as a scored rubric with separate review states | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -391,3 +392,24 @@ as replaced.
   harness controls as developer tooling. The harness is not a production
   execution sandbox. No skill status, version, fixture, or review claim
   changes. Skill quality work becomes the next priority.
+
+## D-025: Operationalise skill quality as a scored rubric with separate review states
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Measure skill quality with a 0-3 rubric over five dimensions
+  (`docs/skill-quality-rubric.md`). Require a reason, evidence reference, known
+  limitation, and required improvement for every score. Record review state
+  (`NOT_ASSESSED`, `SELF_REVIEWED`, `INDEPENDENTLY_REVIEWED`) separately from
+  scores and never aggregate them into one number. Add `preview` to the
+  permitted statuses and enforce `## Methodology` and `## Failure Handling`
+  from `preview` upward.
+- Reason: The authoring standard stated requirements but gave no acceptance
+  criteria, so requirements could be marked complete because a heading
+  existed. The baseline audit found that no skill had a `## Methodology`
+  section, which two merged pull requests had not caught. A separate review
+  state prevents an author self-audit from being read as independent review.
+- Impact: All four skills stay `0.1.0` `experimental`. The audit
+  (`docs/audits/skill-quality-baseline-2026-12-16.md`) is `SELF_REVIEWED` and
+  blocks promotion past `experimental` until independent review exists.
+  `preview` is now reachable, which it was not before.
