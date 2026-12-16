@@ -85,8 +85,10 @@ flagship skills, before adding skills.
 - Skill quality pass (2026-12-16): audited the four flagship skills against the
   new authoring standard. Added synthetic worked examples (strong, weak, edge
   case, unsupported and qualified claims) to each skill and linked them from
-  `SKILL.md`. Added `docs/authoring-standard.md` and
-  `docs/skills-audit-2026-12-16.md`. This is an author self-audit, not
+  `SKILL.md`. Added `references/scientific-basis.md` to each skill with
+  established methods, assumptions, statistical considerations, and curated
+  primary or official sources with limits. Added `docs/authoring-standard.md`
+  and `docs/skills-audit-2026-12-16.md`. This is an author self-audit, not
   independent review.
 - Fixed PR #1 CI: added `cache-dependency-path: requirements-dev.txt` to all
   pip cache steps, fixed two markdownlint issues, and confirmed all three
@@ -155,7 +157,7 @@ remain optional and lightweight.
 - `python3 tools/validate_examples.py` — 0 problems.
 - `python3 tools/check_links.py` — 0 problems.
 - `python3 tools/scan_secrets.py` — 0 problems.
-- `python3 -m pytest -o addopts="" -q` — 118 passed (7.76s).
+- `python3 -m pytest -o addopts="" -q` — 118 passed (7.54s).
 - `codespell` on the repository — no findings.
 - `yamllint -c .yamllint.yml .` — passed.
 - `npx markdownlint-cli2` on all Markdown — 0 issues.

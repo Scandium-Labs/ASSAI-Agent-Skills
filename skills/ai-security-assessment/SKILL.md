@@ -145,6 +145,7 @@ are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [Scientific basis](references/scientific-basis.md)
 - [Threat model guide](references/threat-model-guide.md)
 - [OWASP LLM Top 10 2026 mapping](references/owasp-llm-2026-mapping.md)
 - [OWASP Agentic Top 10 2026 mapping](references/owasp-agentic-2026-mapping.md)

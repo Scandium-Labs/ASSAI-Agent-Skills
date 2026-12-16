@@ -74,6 +74,9 @@ package versions at `experimental` status, not a tagged repository release.
   work, and the boundary with Scandium Eval (D-023).
 - Worked examples in each of the four skills, with strong, weak, edge-case,
   unsupported-claim, and qualified-claim examples.
+- `references/scientific-basis.md` in each of the four skills: established
+  methods versus proposed work, assumptions, statistical considerations, and
+  curated primary or official sources with limits.
 - `docs/authoring-standard.md` (draft) and
   `docs/skills-audit-2026-12-16.md` (author self-audit).
 - `docs/security-hardening.md` with enforced controls, residual limits, and an

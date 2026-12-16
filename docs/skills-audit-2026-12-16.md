@@ -21,6 +21,15 @@ sync check, link check, secret scan, and test suite were run after changes.
 | `alignment-evaluation` | Behavioural scope limit, instruction priority, controls, claim language, limitations. | No worked example inside the skill. | Added `examples/worked-example.md` with strong, weak, edge, and claim-quality examples. Linked from `SKILL.md`. |
 | `interpretability-analysis` | Access-level gate, causal evidence rules, controls, feature label limits, limitations. | No worked example inside the skill. | Added `examples/worked-example.md` with strong, weak, edge, and claim-quality examples. Linked from `SKILL.md`. |
 
+### Follow-up: scientific depth
+
+A second pass found that most references cited internal guidance, not primary
+literature, and did not explain statistical considerations. Added
+`references/scientific-basis.md` to all four skills with: established methods
+versus proposed work, method assumptions, statistical considerations, and a
+short table of primary or official sources with limits. Sources were selected
+and links checked on 2026-12-16; this is not independent review.
+
 All four skills already had the 10 required `SKILL.md` sections, five or more
 references, synced templates, and 15 fixtures across the required categories.
 All four reference `schemas/evaluation-report.schema.json` as an optional
@@ -33,8 +42,9 @@ Scandium Eval, not this library.
   `docs/authoring-standard.md` as a draft internal standard.
 - Examples are synthetic. They show expected reasoning and wording; they are
   not empirical evidence that an agent will follow them.
-- Reference metadata is present, but every reference is self-reviewed only.
-  No domain expert has signed a review.
+- Reference metadata is present and each skill now records a primary-source
+  basis, but every reference is self-reviewed only. No domain expert has
+  signed a review.
 - Runtime evidence is still one repeat per fixture in each recorded runtime,
   and no transcript has independent human review.
 - Compatibility is recorded for OpenCode, Qwen Code, and Inspect at a limited
