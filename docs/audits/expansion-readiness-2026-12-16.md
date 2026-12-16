@@ -130,8 +130,9 @@ disabled.
   fixtures.
 - Added two weakness-driven `method` and two `evidence` fixtures to each of the
   six original skills, raising public fixtures from 108 to 174 with the three
-  Agentic Systems packages, to 210 with the two AI Engineering packages, and to
-  246 with the two Phase 1 specialist skills.
+  Agentic Systems packages, to 210 with the two AI Engineering packages, to
+  246 with the two Phase 1 specialist skills, and to 516 with the remaining
+  fifteen Phase 2, Phase 3, and harness engineering skills.
 - Recorded one Qwen Code smoke run per audit skill, a bwrap-launched OpenCode
   wiring check, and the failed full-suite attempt due to provider quota.
 - Added all remaining Phase 2 and Phase 3 skills and `ai-harness-engineering`,
