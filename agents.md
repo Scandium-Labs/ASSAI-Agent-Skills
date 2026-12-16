@@ -35,7 +35,7 @@ git status --short
 ├── GUIDE.md           # Method and repository rules
 ├── README.md          # Overview, install, and local checks
 ├── LICENSE            # Apache-2.0
-├── skills/            # Four self-contained Agent Skills packages
+├── skills/            # Six self-contained Agent Skills packages
 ├── shared/            # Canonical templates, glossary, severity scale, manifest
 ├── schemas/           # Lightweight illustrative output contracts
 ├── tools/             # Library checks, sync, generator, release builder

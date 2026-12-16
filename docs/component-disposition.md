@@ -12,7 +12,7 @@ statistical analysis, evidence storage, and reviewer workflows.
 
 | Component | Role | Owner | Notes |
 | --- | --- | --- | --- |
-| `skills/` | Four self-contained Agent Skills packages | ASSAI | Core product. |
+| `skills/` | Six self-contained Agent Skills packages | ASSAI | Core product. |
 | `shared/` | Canonical templates, glossary, severity scale, sync manifest | ASSAI | One canonical source. |
 | `tools/validate_skills.py` | Validate package structure, links, references, fixtures, basic secret patterns | ASSAI | Static package quality. |
 | `tools/sync_shared.py` | Copy and drift-check shared templates | ASSAI | Keeps each skill portable. |
