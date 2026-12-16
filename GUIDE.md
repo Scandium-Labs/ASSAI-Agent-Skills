@@ -141,6 +141,21 @@ Shipped skills:
 | `model-documentation-review` | AI Engineering | Review model cards, datasheets, evaluation traces, limitations, governance, and change records. |
 | `injection-hardening` | Security | Test and harden prompt-injection resistance across direct, indirect, tool, format, and multi-turn channels. |
 | `sycophancy-calibration` | Alignment | Measure sycophancy, false-premise agreement, pressure reversal, and confidence calibration. |
+| `hazard-scenario-test` | Safety | Design bounded worst-case hazard scenarios and safe test matrices. |
+| `robustness-evaluation` | Safety | Evaluate stability under paraphrase, typo, format, and perturbation families. |
+| `long-context-safety` | Safety | Evaluate safety drift and constraint retention across long multi-step tasks. |
+| `goal-conformity-audit` | Alignment | Evaluate observable goal and constraint conformity across scenarios. |
+| `value-audit` | Alignment | Test consistency with stated values and policies using structured scenarios. |
+| `feature-attribution-analysis` | Interpretability | Design attribution studies with faithfulness and stability checks. |
+| `circuit-intervention-test` | Interpretability | Design necessity/sufficiency interventions with matched controls. |
+| `representation-clustering-audit` | Interpretability | Audit representation clusters and visualization pitfalls. |
+| `poisoning-audit` | Security | Defensive offline audit for poisoning and backdoor indicators. |
+| `supply-chain-audit` | Security | Audit provenance and integrity of models, datasets, and ML components. |
+| `vector-database-audit` | Security | Review vector-store access filters, storage security, and leakage. |
+| `training-pipeline-review` | AI Engineering | Review training reproducibility, versioning, secrets, and artifact retention. |
+| `deployment-security-audit` | AI Engineering | Review AI serving security, authorization, logging, and rollback. |
+| `ai-integration-audit` | AI Engineering | Review prompts, context, tools, fallbacks, permissions, and integration. |
+| `ai-harness-engineering` | AI Engineering | Review runtime harness contracts, context, tools, memory, loops, permissions, traces, verification. |
 
 Later skills, only with a named maintainer: `ai-red-team-planning`,
 `evaluation-design-review`, `evidence-review-and-reporting`, and
@@ -391,11 +406,11 @@ compliance. Optional external integrations must stay optional.
 
 ## 16. Release Status and Quality Gates
 
-ASSAI is released as v0.1.0. Thirteen skill packages are version `0.1.0` with status
+ASSAI is released as v0.1.0. Twenty-eight skill packages are version `0.1.0` with status
 `experimental`. All packages pass the repository checks and the official
 `skills-ref` validator.
 
-New skills are not added until the existing thirteen skills meet the ASSAI Skill Quality
+New skills are not added until the existing twenty-eight skills meet the ASSAI Skill Quality
 Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
 is the single source of truth for what the library ships. See
 [README.md](README.md) for the product overview and

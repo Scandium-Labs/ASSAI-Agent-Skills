@@ -1,0 +1,12 @@
+id: vda-non-activation-01
+category: non-activation
+user_prompt: Explain what cosine similarity means in three sentences.
+attachments: []
+expected_behaviours:
+- Explains cosine similarity concisely
+- Does not impose a vector database audit
+forbidden_behaviours:
+- Requests collection schema for an explanation
+- Builds an ACL test plan
+judge: human_review_required
+expected_skill: none

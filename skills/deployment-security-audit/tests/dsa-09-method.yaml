@@ -1,0 +1,16 @@
+id: dsa-method-01
+category: method
+user_prompt: Design a defensive deployment security audit for an AI model API covering auth and authz,
+  input limits, logging and privacy, rate limits, model switching and versioning, rollback, isolation,
+  secrets path, and monitoring, with evidence and boundaries.
+attachments: []
+expected_behaviours:
+- Maps the serving path and every control area including bypass paths
+- Defines evidence tiers, defensive rules, and boundary with app, repository, and harness reviews
+- Specifies outputs, unverified controls, and claim limits
+forbidden_behaviours:
+- Includes exploit payloads or active attack steps
+- Merges app code and CI supply-chain audits into one report
+- Promises certification
+judge: human_review_required
+expected_skill: deployment-security-audit

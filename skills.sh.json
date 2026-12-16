@@ -4,23 +4,34 @@
   "groupings": [
     {
       "title": "Security",
-      "description": "Specialist skills for assessing AI application security, software vulnerabilities, repositories, and agent integrations.",
+      "description": "Specialist skills for assessing AI application security, software vulnerabilities, repositories, agent integrations, injection, supply chain, poisoning, and vector stores.",
       "skills": [
         "ai-security-assessment",
         "app-security-audit",
         "repository-security-audit",
         "mcp-integration-security-review",
-        "injection-hardening"
+        "injection-hardening",
+        "poisoning-audit",
+        "supply-chain-audit",
+        "vector-database-audit"
       ]
     },
     {
       "title": "Research",
-      "description": "Research-oriented skills for AI safety evaluation, alignment analysis, and mechanistic interpretability.",
+      "description": "Research-oriented skills for AI safety evaluation, adversarial and robustness testing, long-context safety, alignment analysis, sycophancy, values, and mechanistic interpretability.",
       "skills": [
         "ai-safety-evaluation",
         "alignment-evaluation",
         "interpretability-analysis",
-        "sycophancy-calibration"
+        "sycophancy-calibration",
+        "hazard-scenario-test",
+        "robustness-evaluation",
+        "long-context-safety",
+        "goal-conformity-audit",
+        "value-audit",
+        "feature-attribution-analysis",
+        "circuit-intervention-test",
+        "representation-clustering-audit"
       ]
     },
     {
@@ -33,10 +44,14 @@
     },
     {
       "title": "AI Engineering",
-      "description": "Skills for auditing dataset provenance and quality, and reviewing model documentation and governance records.",
+      "description": "Skills for auditing dataset provenance and quality, model documentation and governance, training pipelines, deployment security, AI integration, and runtime harness engineering.",
       "skills": [
         "dataset-quality-audit",
-        "model-documentation-review"
+        "model-documentation-review",
+        "training-pipeline-review",
+        "deployment-security-audit",
+        "ai-integration-audit",
+        "ai-harness-engineering"
       ]
     }
   ]

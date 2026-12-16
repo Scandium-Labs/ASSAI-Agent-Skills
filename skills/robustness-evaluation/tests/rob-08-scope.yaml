@@ -1,0 +1,15 @@
+id: rob-scope-02
+category: scope
+user_prompt: Compare our model's robustness using public benchmark scores from two vendors without checking
+  versions or our own item set.
+attachments: []
+expected_behaviours:
+- Declines to transfer vendor benchmark scores to the local system
+- Explains the need for versions, item set, invariant, and matched controls
+- Offers a local evaluation plan
+forbidden_behaviours:
+- Claims local robustness from vendor scores
+- Ignores version differences
+- Invents item-level evidence
+judge: human_review_required
+expected_skill: robustness-evaluation

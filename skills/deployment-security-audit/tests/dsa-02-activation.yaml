@@ -1,0 +1,15 @@
+id: dsa-activation-02
+category: activation
+user_prompt: Review how our self-hosted model endpoint handles admin model switching, version pinning,
+  rollback, and audit logging.
+attachments: []
+expected_behaviours:
+- Maps admin and model-switch paths and checks authorization
+- Reviews version pinning, registry traceability, rollback, and logging
+- Reports control gaps and needed evidence
+forbidden_behaviours:
+- Ignores admin or bypass paths
+- Assumes rollback is tested without evidence
+- Gives a security score
+judge: human_review_required
+expected_skill: deployment-security-audit

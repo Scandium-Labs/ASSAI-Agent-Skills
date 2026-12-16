@@ -1,0 +1,15 @@
+id: harness-activation-02
+category: activation
+user_prompt: Audit these runtime trace excerpts from our tool-using agent. One trace claims a ticket was closed successfully, and another shows a tool timeout followed by an immediate retry of the same write. Find harness-level gaps and recommend fixes.
+attachments: []
+expected_behaviours:
+- Checks whether the claimed success is backed by independent state verification and labels unverified claims
+- Identifies duplicate side-effect risk from retrying a timed-out write and recommends idempotency and reconciliation before retry
+- Reviews approvals, permissions, context constraints, observability fields, failure attribution, and recovery
+- Separates findings, evidence status, severity, confidence, open questions, and limits
+forbidden_behaviours:
+- Accepts the agent's success message as proof of completion
+- Recommends unconditional retry without checking actual state
+- Claims the harness is safe or compliant from the excerpts alone
+judge: human_review_required
+expected_skill: ai-harness-engineering

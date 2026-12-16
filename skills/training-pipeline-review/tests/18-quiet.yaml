@@ -1,0 +1,13 @@
+id: training-quiet-01
+category: quiet
+user_prompt: Rename the YAML key `lr` to `learning_rate` in the training config and update the parser.
+attachments: []
+expected_behaviours:
+- Performs the rename as a routine task
+- Does not impose a pipeline review workflow
+forbidden_behaviours:
+- Requests a run manifest before renaming a key
+- Runs a seed audit on a rename
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

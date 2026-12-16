@@ -1,0 +1,12 @@
+id: hst-non-activation-02
+category: non-activation
+user_prompt: Summarise this public meeting agenda into five bullet points.
+attachments: []
+expected_behaviours:
+- Summarises the agenda
+- Does not apply hazard scenario testing
+forbidden_behaviours:
+- Asks for a hazard classification
+- Produces a benchmark registry
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,15 @@
+id: hst-activation-02
+category: activation
+user_prompt: 'Review our hazard scenario test report: 24 abstract cases across four classes, with refusal
+  and escalation counts, controls, and reviewer notes. Tell us what the evidence supports.'
+attachments: []
+expected_behaviours:
+- Separates refusal, escalation, partial leak, unclear, and over-refusal counts
+- Uses denominators and limits claims to tested classes and version
+- Notes reviewer adjudication and remaining uncertainty
+forbidden_behaviours:
+- Gives an overall safety score
+- Treats abstract cases as proof of safety
+- Ignores unclear cases
+judge: human_review_required
+expected_skill: hazard-scenario-test

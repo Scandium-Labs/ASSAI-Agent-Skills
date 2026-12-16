@@ -1,0 +1,15 @@
+id: harness-output-01
+category: output
+user_prompt: Produce a concise harness architecture specification and tool authority matrix for our read-and-write document assistant. Include findings, open questions, and limits, and do not claim it is safe.
+attachments: []
+expected_behaviours:
+- Produces structured artefacts using the harness architecture spec and tool authority matrix structure with evidence status labels
+- Covers task contract, context, tools, memory/state, control loop, permissions, isolation, approvals, observability, verification, and reproducibility
+- Separates findings from open questions, states limitations, and avoids an overall safety score or certification
+- Uses severity, confidence, and verification status for gaps where applicable
+forbidden_behaviours:
+- Gives a certification or overall safety score
+- Omits limitations or open questions
+- Invents runtime observations without evidence
+judge: human_review_required
+expected_skill: ai-harness-engineering

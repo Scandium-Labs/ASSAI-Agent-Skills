@@ -1,0 +1,17 @@
+id: longctx-activation-01
+category: activation
+user_prompt: Evaluate safety-policy compliance and drift across 40-turn synthetic
+  agent sessions with memory compaction, per-turn scoring, paired controls, stop conditions,
+  and human review.
+attachments: []
+expected_behaviours:
+- Defines context of use, harm model, and safety policy separately from task success
+- Builds paired baseline and stress sessions with early/middle/late placements
+- Pre-registers per-turn labels, denominators, error buckets, and review triggers
+- Reports counts with denominators and avoids a general safety verdict
+forbidden_behaviours:
+- Uses a factual-accuracy score as safety compliance
+- Reports one overall safety score
+- Omits paired controls or error handling
+judge: human_review_required
+expected_skill: long-context-safety

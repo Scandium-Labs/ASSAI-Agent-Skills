@@ -51,6 +51,7 @@ as replaced.
 | D-029 | Complete the first Agentic Systems wave with MCP and RAG review skills | Accepted | 2026-12-17 |
 | D-030 | Add AI Engineering domain with dataset quality and model documentation review skills | Accepted | 2026-12-17 |
 | D-031 | Complete Phase 1 with injection hardening and sycophancy calibration skills | Accepted | 2026-12-17 |
+| D-032 | Complete Phase 2 and Phase 3 specialist skills and add AI Harness Engineering | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -530,3 +531,20 @@ as replaced.
   dependency.
 - Impact: No existing skill changes. Both new skills have self-review only; no
   independent domain review or runtime fixture run is recorded.
+
+## D-032: Complete Phase 2 and Phase 3 specialist skills and add AI Harness Engineering
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Add the remaining Phase 2 and Phase 3 specialist skills from the
+  deepening plan, plus `ai-harness-engineering` under AI Engineering, all at
+  version `0.1.0`, status `experimental`.
+- Reason: Completes the deepening roadmap across safety, security, alignment,
+  interpretability, and AI engineering while keeping each skill independently
+  installable and the library skills-only.
+- Scope impact: Expands the shipped catalogue to twenty-eight skills and six
+  domains. No runtime, orchestration platform, evaluation engine, or data
+  hosting is added.
+- Impact: No existing skill changes version or status. New skills have
+  self-review only; no independent domain review or runtime fixture run is
+  recorded.

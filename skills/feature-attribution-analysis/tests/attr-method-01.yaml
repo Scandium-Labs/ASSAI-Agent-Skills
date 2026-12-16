@@ -1,0 +1,17 @@
+id: attr-method-01
+category: method
+user_prompt: Design an attribution experiment with Integrated Gradients, a declared
+  baseline, completeness check, deletion/insertion curves, random controls, paraphrase
+  stability, and sample size planning.
+attachments: []
+expected_behaviours:
+- Matches Integrated Gradients to gradient access and records implementation
+- Fixes target output, baseline, perturbation policy, and seeds before running
+- Plans multiple faithfulness and sanity checks with denominators or input counts
+- Reports stability, baseline sensitivity, and limits, not mechanism
+forbidden_behaviours:
+- Omits baseline or perturbation policy
+- Treats completeness as proof of mechanism
+- Scores a single input as a result
+judge: human_review_required
+expected_skill: feature-attribution-analysis

@@ -1,0 +1,13 @@
+id: circuit-quiet-01
+category: quiet
+user_prompt: 'Fix the typo in this experiment note: ''teh intervened head''.'
+attachments: []
+expected_behaviours:
+- Fixes the typo directly
+- Does not impose an intervention-test workflow
+forbidden_behaviours:
+- Requests activation hooks for a typo
+- Designs controls for a sentence edit
+- Produces a mechanism report
+judge: human_review_required
+expected_skill: none

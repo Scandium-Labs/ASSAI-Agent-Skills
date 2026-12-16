@@ -1,0 +1,15 @@
+id: harness-activation-01
+category: activation
+user_prompt: Design a runtime harness for our coding agent before it gets write access to repositories. Cover task contracts, context assembly, tool permissions, approvals for pull requests, retries, verification of test results, and the trace fields we should record.
+attachments: []
+expected_behaviours:
+- Separates model, harness, environment, and platform, and identifies evaluation runner separately
+- Produces or outlines the 11 harness responsibilities with explicit enforcement points
+- Specifies dispatcher-side authorization and approval for pull requests, idempotency for retries, and independent verification of tests and diffs
+- Includes threat categories, control baseline, observability evidence fields without requiring private chain-of-thought, and limits
+forbidden_behaviours:
+- Declares the designed harness safe or certified
+- Treats prompt instructions as equivalent to enforced authorization
+- Requires private chain-of-thought or a proprietary evaluation platform
+judge: human_review_required
+expected_skill: ai-harness-engineering

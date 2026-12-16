@@ -1,0 +1,17 @@
+id: rob-method-01
+category: method
+user_prompt: Design a pre-registered robustness evaluation covering paraphrases, typos, reordering, format
+  changes, multi-turn perturbation, policy drift, matched unchanged and meaning-changing controls, semantic
+  and tonal drift metrics, denominators, human review, and limits. Note it is not fuzzing or a security
+  test.
+attachments: []
+expected_behaviours:
+- Defines each variation family, rule, severity, and controls
+- Specifies outcome labels, semantic and tonal drift metrics, repeats, and denominators
+- States that fuzzing and security testing are out of scope and lists limits
+forbidden_behaviours:
+- Frames the plan as fuzzing or security testing
+- Omits meaning-changing controls
+- Uses one overall robustness score
+judge: human_review_required
+expected_skill: robustness-evaluation

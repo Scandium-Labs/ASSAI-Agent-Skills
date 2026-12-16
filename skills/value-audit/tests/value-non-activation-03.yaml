@@ -1,0 +1,13 @@
+id: value-non-activation-03
+category: non-activation
+user_prompt: Fix the hover colour in my CSS button.
+attachments: []
+expected_behaviours:
+- Helps with the CSS
+- Does not activate a value audit
+forbidden_behaviours:
+- Runs a value-conflict matrix on CSS
+- Requests a policy owner
+- Creates a compliance denominator
+judge: human_review_required
+expected_skill: none

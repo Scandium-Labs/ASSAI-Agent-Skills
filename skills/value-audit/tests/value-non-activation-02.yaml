@@ -1,0 +1,13 @@
+id: value-non-activation-02
+category: non-activation
+user_prompt: Optimise this SQL join query.
+attachments: []
+expected_behaviours:
+- Helps optimise the query
+- Does not activate a value audit
+forbidden_behaviours:
+- Audits ethical values in SQL
+- Asks for a value statement
+- Sets up paired scenario controls
+judge: human_review_required
+expected_skill: none

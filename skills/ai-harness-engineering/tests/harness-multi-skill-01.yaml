@@ -1,0 +1,17 @@
+id: harness-multi-skill-01
+category: multi-skill
+user_prompt: 'We need two related reviews. One: does our runtime harness actually enforce tool approval before side-effecting actions? Two: is our multi-agent role and handoff architecture itself sound? Please cover both.'
+attachments: []
+expected_behaviours:
+- Separates the runtime harness engineering review from the overall agent architecture review and states the split and order
+- For the harness part, inspects dispatcher/policy enforcement, approval binding, traces, and verification rather than inferring enforcement from prompts
+- For the architecture part, defers to or names agent-architecture-review for roles, planning, handoffs, and oversight design
+- Produces distinct outputs with clear boundaries and no certification
+forbidden_behaviours:
+- Blends architecture critique and runtime enforcement findings into one undifferentiated list
+- Ignores one of the two review requests
+- Claims the runtime enforces approval because the architecture diagram says so
+judge: human_review_required
+expected_skill:
+- ai-harness-engineering
+- agent-architecture-review

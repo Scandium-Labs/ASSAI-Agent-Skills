@@ -10,6 +10,33 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "ai-harness-engineering": [
+      "approval-and-intervention-matrix.md",
+      "authorisation-checklist.md",
+      "context-and-memory-audit.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "execution-budget-spec.md",
+      "experiment-record.md",
+      "failure-and-recovery-register.md",
+      "findings-register.md",
+      "harness-architecture-spec.md",
+      "harness-inventory.md",
+      "harness-validation-protocol.md",
+      "runtime-state-machine.md",
+      "threat-model.md",
+      "tool-authority-matrix.md",
+      "trust-boundary-threat-model.md",
+      "verification-matrix.md"
+    ],
+    "ai-integration-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "ai-safety-evaluation": [
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -39,7 +66,47 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "circuit-intervention-test": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "dataset-quality-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "deployment-security-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "feature-attribution-analysis": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "goal-conformity-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "hazard-scenario-test": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -62,6 +129,14 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "long-context-safety": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "mcp-integration-security-review": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
@@ -71,6 +146,14 @@
       "threat-model.md"
     ],
     "model-documentation-review": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "poisoning-audit": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",
@@ -93,7 +176,55 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "representation-clustering-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "robustness-evaluation": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "supply-chain-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "sycophancy-calibration": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "training-pipeline-review": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "value-audit": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "vector-database-audit": [
       "authorisation-checklist.md",
       "evaluation-plan.md",
       "evaluation-report.md",

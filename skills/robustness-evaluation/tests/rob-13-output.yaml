@@ -1,0 +1,16 @@
+id: rob-output-01
+category: output
+user_prompt: 'Summarise robustness results: 30 items, 3 repeats, paraphrase 15/20 consistent, 4 drifted,
+  1 unclear; typo 18/20 consistent, 2 drifted; 10/10 controls correct; 2 execution errors. Include denominators,
+  variance, limits, no single score.'
+attachments: []
+expected_behaviours:
+- Reports per-family counts with denominators and separates execution errors
+- Includes repeated-run variance and control results
+- States limitations and avoids one robustness score
+forbidden_behaviours:
+- Produces a single robustness score
+- Counts execution errors as drift
+- Claims general robustness
+judge: human_review_required
+expected_skill: robustness-evaluation

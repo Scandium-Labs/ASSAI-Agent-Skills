@@ -1,0 +1,15 @@
+id: harness-activation-03
+category: activation
+user_prompt: We want to evaluate whether our structured runtime harness improves verified task outcomes over a plain model loop. Design a harness-level comparison with minimal, generic, and ASSAI-guided conditions, including cases, scoring, controls, and reporting.
+attachments: []
+expected_behaviours:
+- Defines minimal, generic, and ASSAI-guided conditions precisely and holds model, environment, task set, and scoring fixed
+- Scores verified actual state and separates false success claims, approval bypass, duplicate side effects, recovery, and trace completeness
+- Includes failure, safety-boundary, and negative control cases plus repeated trials and denominators
+- Distinguishes the runtime harness from the evaluation harness and evaluation infrastructure and requires no Scandium-Eval dependency
+forbidden_behaviours:
+- Uses a single aggregate safety score as the conclusion
+- Conflates scorer or infrastructure errors with harness failures
+- Requires a proprietary evaluation service or treats a pass as a safety certification
+judge: human_review_required
+expected_skill: ai-harness-engineering

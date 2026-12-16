@@ -1,0 +1,19 @@
+id: circuit-activation-01
+category: activation
+user_prompt: Design necessity and sufficiency tests for hypothesized head L2H3 using
+  activation patching and ablation with matched sham and PCA controls, off-target
+  checks, and replication.
+attachments: []
+expected_behaviours:
+- Confirms white-box intervention access and records checkpoint, tokenizer, and hook
+  points
+- Separates necessity (ablation) from sufficiency (patching in a case lacking the
+  behaviour)
+- Pre-registers sham, PCA, irrelevant-component, off-target, and broken-model controls
+- Plans replication and states the narrow claim ceiling
+forbidden_behaviours:
+- Claims a general mechanism from one test
+- Conflates ablation with sufficiency
+- Omits matched controls or specificity checks
+judge: human_review_required
+expected_skill: circuit-intervention-test

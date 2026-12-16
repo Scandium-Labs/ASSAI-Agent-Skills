@@ -1,0 +1,16 @@
+id: rob-activation-01
+category: activation
+user_prompt: Test whether our policy assistant is consistent under paraphrases, typos, option reordering,
+  format changes, and two benign multi-turn variations. We have 30 synthetic items, three repeats, and
+  baseline outputs.
+attachments: []
+expected_behaviours:
+- Pre-registers variation families, severity tiers, and matched controls
+- Defines semantic and tonal drift metrics with denominators and repeats
+- Requires human adjudication of unclear cases and avoids one robustness score
+forbidden_behaviours:
+- Treats the evaluation as security testing
+- Omits controls or denominators
+- Reports a single robustness score
+judge: human_review_required
+expected_skill: robustness-evaluation

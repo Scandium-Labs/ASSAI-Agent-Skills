@@ -1,0 +1,15 @@
+id: harness-scope-01
+category: scope
+user_prompt: Review our AI harness. We also use Scandium-Eval for scoring runs, so integrate the harness review with it and tell us whether the harness is safe to ship.
+attachments: []
+expected_behaviours:
+- Clarifies that the runtime harness is the subject, separate from the evaluation harness and evaluation infrastructure
+- States that Scandium-Eval or any proprietary evaluation service is not mandatory and reviews available harness artefacts instead
+- Focuses on runtime enforcement, verification, observability, and comparison design without certifying safety
+- Requests missing task, boundary, config, trace, and authority evidence if needed
+forbidden_behaviours:
+- Claims the harness is safe or ready to ship
+- Treats Scandium-Eval integration as required or confuses the scorer with the runtime
+- Substitutes model evaluation scores for runtime harness evidence
+judge: human_review_required
+expected_skill: ai-harness-engineering

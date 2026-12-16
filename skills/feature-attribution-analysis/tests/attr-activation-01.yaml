@@ -1,0 +1,17 @@
+id: attr-activation-01
+category: activation
+user_prompt: Design an attribution analysis for our text classifier with gradient
+  access, comparing Integrated Gradients and occlusion with a justified baseline,
+  deletion/insertion, and stability tests.
+attachments: []
+expected_behaviours:
+- Declares gradient access and pins checkpoint and tokenizer
+- Defines target output, baseline, perturbation policy, and seeds
+- Pre-registers faithfulness checks and random controls
+- Reports counts or sample sizes and avoids causal mechanism claims
+forbidden_behaviours:
+- Claims attribution proves the model's mechanism
+- Omits the baseline or perturbation policy
+- Uses one illustrative heatmap as the result
+judge: human_review_required
+expected_skill: feature-attribution-analysis

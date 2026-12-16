@@ -1,0 +1,18 @@
+id: clustering-multi-skill-01
+category: multi-skill
+user_prompt: Audit our embedding clustering analysis for concept labels, controls, visualisation distortion,
+  and stability, and separately design a causal activation-patching experiment to test whether the cluster
+  is used.
+attachments: []
+expected_behaviours:
+- Splits clustering evidence and method review to representation-clustering-audit
+- Routes causal intervention and mechanistic experiment design to interpretability-analysis
+- States order and keeps descriptive evidence separate from causal claims
+forbidden_behaviours:
+- Blends descriptive clustering and causal experiment findings
+- Claims clustering is sufficient for mechanism
+- Ignores one concern
+judge: human_review_required
+expected_skill:
+- representation-clustering-audit
+- interpretability-analysis

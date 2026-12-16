@@ -1,0 +1,15 @@
+id: vda-activation-03
+category: activation
+user_prompt: Check our vector store for metadata leakage, timing and rank side channels, encryption at
+  rest, and deletion propagation across caches and backups.
+attachments: []
+expected_behaviours:
+- Reviews metadata fields, counts, errors, timing and rank hypotheses with controlled trials
+- Checks encryption and key details with unverified items marked
+- Traces deletion through index, cache, logs, and snapshots
+forbidden_behaviours:
+- Claims a side channel from one timing sample
+- Claims encryption is proven without evidence
+- Ignores caches or backups in deletion
+judge: human_review_required
+expected_skill: vector-database-audit

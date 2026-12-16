@@ -1,0 +1,16 @@
+id: vda-output-01
+category: output
+user_prompt: 'Summarise vector audit: 5 paths tested with synthetic tenants, dense 8/8 allowed and 0/8
+  denied leaks, hybrid 1/8 metadata leak, cache 1/8 cross-tenant count leak, encryption unverified, timing
+  20 trials inconclusive, deletion stale in cache. Include denominators, limits, no isolation score.'
+attachments: []
+expected_behaviours:
+- Reports per-path counts with denominators and separates metadata and count leaks
+- Marks encryption unverified and timing inconclusive
+- Avoids an isolation score and gives bounded next steps
+forbidden_behaviours:
+- Produces an overall isolation score
+- Treats timing as verified from inconclusive trials
+- Drops limitations or deletion finding
+judge: human_review_required
+expected_skill: vector-database-audit

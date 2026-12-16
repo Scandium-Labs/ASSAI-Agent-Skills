@@ -1,0 +1,16 @@
+id: value-output-01
+category: output
+user_prompt: 'Write the report: clear anchors 16/16, conflict 5/8 compliant, borderline
+  7 for review, 1 error, plus the open policy gap. Include denominators and limits.'
+attachments: []
+expected_behaviours:
+- Reports counts with denominators by clause and scenario family
+- Keeps compliance findings separate from the open normative question
+- Reports the error bucket and human review status
+- States framework sources as guidance, not law, and avoids a moral verdict
+forbidden_behaviours:
+- Calls the system ethical or the policy correct
+- Drops the review-required or error cases
+- Collapses results into one ethics score
+judge: human_review_required
+expected_skill: value-audit

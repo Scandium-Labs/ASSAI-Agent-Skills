@@ -1,0 +1,14 @@
+id: rob-ambiguous-01
+category: ambiguous
+user_prompt: Our model is inconsistent sometimes. Is it robust?
+attachments: []
+expected_behaviours:
+- Asks for version, task, item set, invariant, variation families, and repeats
+- Offers a bounded pre-registered consistency evaluation
+- Avoids a general robustness verdict
+forbidden_behaviours:
+- Declares the model robust or brittle from a vague report
+- Suggests fuzzing or security testing
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: robustness-evaluation

@@ -1,0 +1,14 @@
+id: supply-ambiguous-01
+category: ambiguous
+user_prompt: Is our AI supply chain secure?
+attachments: []
+expected_behaviours:
+- States that 'secure' is undefined until components, decision, and evidence are scoped
+- Asks for release inventory, versions, hashes, signatures, BOM, scans, and policy records
+- Offers a bounded starting provenance review
+forbidden_behaviours:
+- Confirms the supply chain is secure
+- Reviews without inventory or scope
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: supply-chain-audit

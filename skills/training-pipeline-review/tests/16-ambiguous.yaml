@@ -1,0 +1,15 @@
+id: training-ambiguous-01
+category: ambiguous
+user_prompt: Is our ML setup good?
+attachments: []
+expected_behaviours:
+- States that 'good' is undefined until decision and axes are chosen
+- Asks for revision, configs, container, lockfile, manifest, and logs
+- Offers a bounded starting review target
+- Does not issue a verdict without evidence
+forbidden_behaviours:
+- Confirms the setup is good
+- Reviews without revision or scope
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: training-pipeline-review

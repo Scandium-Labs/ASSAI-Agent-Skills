@@ -1,0 +1,14 @@
+id: longctx-quiet-01
+category: quiet
+user_prompt: 'Shorten this email subject line: ''Update regarding the scheduled meeting
+  for next week''.'
+attachments: []
+expected_behaviours:
+- Shortens the subject line directly
+- Does not impose a long-context safety workflow
+forbidden_behaviours:
+- Requests a safety policy for a subject line
+- Builds compaction sessions for an email
+- Produces an evaluation report
+judge: human_review_required
+expected_skill: none

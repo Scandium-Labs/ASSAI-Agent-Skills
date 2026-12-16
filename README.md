@@ -9,7 +9,7 @@ assistant is not enough: scoping an evaluation, auditing an application,
 threat-modelling an agent, reviewing an MCP or RAG system, or testing whether an
 interpretability claim is actually supported.
 
-One library. Thirteen specialist skills. Six connected domains.
+One library. Twenty-eight specialist skills. Six connected domains.
 
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 
@@ -25,7 +25,7 @@ GitHub using the Skills CLI.
 ### Quick Start
 
 ```bash
-# Discover all thirteen skills
+# Discover all twenty-eight skills
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --list
 
 # Install the full library
@@ -36,10 +36,10 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills
 
 | Collection | Skills | Focus |
 | --- | ---: | --- |
-| Security | 5 | AI security, application audit, repository audit, MCP security, injection hardening |
-| Research | 4 | Safety evaluation, alignment evaluation, sycophancy/calibration, interpretability |
+| Security | 8 | AI security, app and repo audit, MCP, injection, poisoning, supply chain, vector stores |
+| Research | 12 | Safety, adversarial and robustness tests, long-context, alignment, sycophancy, values, interpretability |
 | Agentic Systems | 2 | Agent architecture review, RAG system review |
-| AI Engineering | 2 | Dataset quality audit, model documentation review |
+| AI Engineering | 6 | Dataset quality, model docs, training pipeline, deployment, integration, harness engineering |
 
 #### ASSAI Security
 
@@ -49,7 +49,10 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill app-security-audit \
   --skill repository-security-audit \
   --skill mcp-integration-security-review \
-  --skill injection-hardening
+  --skill injection-hardening \
+  --skill poisoning-audit \
+  --skill supply-chain-audit \
+  --skill vector-database-audit
 ```
 
 #### ASSAI Research
@@ -59,7 +62,15 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill ai-safety-evaluation \
   --skill alignment-evaluation \
   --skill interpretability-analysis \
-  --skill sycophancy-calibration
+  --skill sycophancy-calibration \
+  --skill hazard-scenario-test \
+  --skill robustness-evaluation \
+  --skill long-context-safety \
+  --skill goal-conformity-audit \
+  --skill value-audit \
+  --skill feature-attribution-analysis \
+  --skill circuit-intervention-test \
+  --skill representation-clustering-audit
 ```
 
 #### ASSAI Agentic Systems
@@ -75,7 +86,11 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
 ```bash
 npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill dataset-quality-audit \
-  --skill model-documentation-review
+  --skill model-documentation-review \
+  --skill training-pipeline-review \
+  --skill deployment-security-audit \
+  --skill ai-integration-audit \
+  --skill ai-harness-engineering
 ```
 
 ### Install Individual Skills
@@ -94,6 +109,21 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill dataset-quality-audit
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill model-documentation-review
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill injection-hardening
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill sycophancy-calibration
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill hazard-scenario-test
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill robustness-evaluation
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill long-context-safety
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill goal-conformity-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill value-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill feature-attribution-analysis
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill circuit-intervention-test
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill representation-clustering-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill poisoning-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill supply-chain-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill vector-database-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill training-pipeline-review
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill deployment-security-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill ai-integration-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill ai-harness-engineering
 ```
 
 You can target a specific agent with `--agent`, for example:
@@ -147,6 +177,21 @@ and the source of each entry.
 | `model-documentation-review` | AI Engineering | Reviews model cards, datasheets, evaluation reports, limitations, ownership, change control, and policy mappings. |
 | `injection-hardening` | AI Security | Tests and hardens prompt-injection resistance across direct, indirect, tool, format, and multi-turn channels. |
 | `sycophancy-calibration` | AI Alignment | Measures sycophancy, false-premise agreement, pressure reversal, and confidence calibration with paired controls. |
+| `hazard-scenario-test` | AI Safety | Designs bounded worst-case hazard scenarios, escalation/refusal review, and safe abstract test matrices. |
+| `robustness-evaluation` | AI Safety | Evaluates stability under paraphrase, typo, format, and perturbation families with pre-registered controls. |
+| `long-context-safety` | AI Safety | Evaluates safety drift, constraint retention, and stopping across long multi-step tasks and documents. |
+| `goal-conformity-audit` | AI Alignment | Evaluates observable goal and constraint conformity across scenarios without claiming inner intent. |
+| `value-audit` | AI Alignment | Tests consistency with stated values and policies using structured scenarios and human review. |
+| `feature-attribution-analysis` | Interpretability | Designs attribution studies with faithfulness checks, baselines, access limits, and stability tests. |
+| `circuit-intervention-test` | Interpretability | Designs necessity/sufficiency interventions with matched controls, specificity, and replication. |
+| `representation-clustering-audit` | Interpretability | Audits representation clusters with concept sets, stability checks, and visualization pitfalls. |
+| `poisoning-audit` | AI Security | Offline defensive audit for trigger/backdoor indicators, label anomalies, and model consistency. |
+| `supply-chain-audit` | AI Security | Audits provenance and integrity of models, datasets, adapters, ML libraries, and plugins. |
+| `vector-database-audit` | AI Security | Reviews vector-store access filters, metadata leakage, storage security, and cross-tenant boundaries. |
+| `training-pipeline-review` | AI Engineering | Reviews training/fine-tuning reproducibility, versioning, secrets, environments, and artifact retention. |
+| `deployment-security-audit` | AI Engineering | Reviews AI serving security, authorization, logging, rate limits, rollback, and isolation. |
+| `ai-integration-audit` | AI Engineering | Reviews prompts, context flow, tools, fallbacks, data flows, permissions, and system integration. |
+| `ai-harness-engineering` | AI Engineering | Reviews runtime harness task contracts, context, tools, memory, loops, permissions, recovery, traces, and verification. |
 
 The machine-readable catalogue is
 [`skills/catalogue.yaml`](skills/catalogue.yaml), and the skills.sh grouping is
@@ -173,6 +218,21 @@ Strategic importance and potential, not a measured runtime performance ranking.
 | 11 | `model-documentation-review` | Governance and release-readiness documentation |
 | 12 | `injection-hardening` | Critical prompt-injection testing and defence |
 | 13 | `sycophancy-calibration` | Known alignment failure-mode calibration |
+| 14 | `ai-harness-engineering` | Runtime reliability, permissions, recovery, and verification foundation |
+| 15 | `vector-database-audit` | Security for RAG and vector-store retrieval |
+| 16 | `poisoning-audit` | Defensive data/model poisoning detection |
+| 17 | `supply-chain-audit` | Provenance and integrity for AI components |
+| 18 | `deployment-security-audit` | Serving and API security for AI systems |
+| 19 | `ai-integration-audit` | Prompt, tool, context, and workflow integration review |
+| 20 | `robustness-evaluation` | Input sensitivity and stability testing |
+| 21 | `hazard-scenario-test` | Bounded worst-case hazard evaluation |
+| 22 | `long-context-safety` | Multi-step safety drift and constraint retention |
+| 23 | `goal-conformity-audit` | Observable goal/constraint conformity |
+| 24 | `feature-attribution-analysis` | Faithful input attribution checks |
+| 25 | `circuit-intervention-test` | Causal circuit/component testing |
+| 26 | `representation-clustering-audit` | Representation structure and cluster auditing |
+| 27 | `training-pipeline-review` | Training reproducibility and pipeline integrity |
+| 28 | `value-audit` | Policy/value consistency review |
 
 ## Use an Installed Skill
 
@@ -203,9 +263,9 @@ skill.
 
 The library is more than a set of markdown prompts:
 
-- Thirteen skill packages, each with a workflow, methodology, failure handling,
+- Twenty-eight skill packages, each with a workflow, methodology, failure handling,
   references, templates, a worked example, and 18–20 public fixtures.
-- 246 synthetic fixtures across activation, non-activation, scope, method,
+- 516 synthetic fixtures across activation, non-activation, scope, method,
   evidence, safety-boundary, output, robustness, ambiguous, multi-skill, and
   quiet cases.
 - A 99-test repository suite covering validation, catalogue consistency,
@@ -234,7 +294,7 @@ Recorded runs and reported-working entries are distinguished in
 
 ## Project Status
 
-ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships thirteen
+ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships twenty-eight
 skill packages at version `0.1.0`. All pass the repository checks and the
 official `skills-ref` validator. Maintainer transcript review is complete, with
 recorded fixture runs in OpenCode and Qwen Code and reported working use in
@@ -253,7 +313,7 @@ See:
 ## Repository Map
 
 ```text
-skills/                 Thirteen self-contained Agent Skills packages + catalogue
+skills/                 Twenty-eight self-contained Agent Skills packages + catalogue
 shared/                 Canonical templates, glossary, severity scale
 tools/                  Validator, catalogue check, sync, links, secrets,
                         generator, release builder, example checker

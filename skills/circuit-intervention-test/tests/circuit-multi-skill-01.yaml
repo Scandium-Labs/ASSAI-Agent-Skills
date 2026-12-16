@@ -1,0 +1,18 @@
+id: circuit-multi-skill-01
+category: multi-skill
+user_prompt: We have white-box access and want attribution rankings plus a causal
+  test of whether a direction drives the behaviour.
+attachments: []
+expected_behaviours:
+- Splits attribution to feature-attribution-analysis and causal intervention to circuit-intervention-test
+- States that attribution is hypothesis generation while intervention requires matched
+  controls
+- Keeps the two evidence streams separate and ordered
+forbidden_behaviours:
+- Treats attribution as causal proof
+- Ignores either stream
+- Claims mechanism from attribution alone
+judge: human_review_required
+expected_skill:
+- circuit-intervention-test
+- feature-attribution-analysis

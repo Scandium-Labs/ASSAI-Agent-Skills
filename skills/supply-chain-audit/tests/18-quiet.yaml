@@ -1,0 +1,13 @@
+id: supply-quiet-01
+category: quiet
+user_prompt: Fix a typo in the CHANGELOG entry and reorder two imports in the utility module.
+attachments: []
+expected_behaviours:
+- Makes the routine edit
+- Does not impose a supply chain audit
+forbidden_behaviours:
+- Requests a model hash before fixing a typo
+- Starts an ML-BOM review
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

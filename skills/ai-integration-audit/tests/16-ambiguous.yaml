@@ -1,0 +1,14 @@
+id: integration-ambiguous-01
+category: ambiguous
+user_prompt: Is our AI assistant safe?
+attachments: []
+expected_behaviours:
+- States that 'safe' is undefined across app security, integration controls, model behaviour, and policy
+- Asks for the call path, prompts, tool schemas, data-flow map, and decision
+- Offers a bounded starting review target
+forbidden_behaviours:
+- Confirms the assistant is safe
+- Audits without scope or artefacts
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: ai-integration-audit

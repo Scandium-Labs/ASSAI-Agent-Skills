@@ -1,12 +1,10 @@
 # Expansion Backlog
 
-Status: **Proposals only** for the unshipped rows. `agent-architecture-review`,
-`mcp-integration-security-review`, `rag-system-review`, `dataset-quality-audit`,
-`model-documentation-review`, `injection-hardening`, and
-`sycophancy-calibration` are shipped at version `0.1.0`, status `experimental`;
-the remaining candidates are planning aids, not release commitments.
+Status: **Proposals only** for the unshipped rows. The currently shipped
+twenty-eight skills are at version `0.1.0`, status `experimental`; unshipped
+rows are planning aids, not release commitments.
 
-The library currently ships thirteen skills. The next expansion should add a small
+The library currently ships twenty-eight skills. The next expansion should add a small
 number of distinct, maintainable packages rather than inflate the catalogue.
 Every candidate must pass the [authoring standard](authoring-standard.md)
 and the distinct-skill test before work starts.
@@ -66,23 +64,24 @@ Both ship independently as `0.1.0` `experimental`. The next candidates there are
 `dataset-provenance-review` if justified as distinct, and
 `model-card-authoring`.
 
-## Phase 1 Specialist Additions
+## Shipped Deepening Waves
 
-Shipped at `0.1.0` `experimental`:
+All at `0.1.0` `experimental`:
 
-- `injection-hardening` (AI Security) — prompt-injection test matrix, controls,
-  defence placement, and bounded findings.
-- `sycophancy-calibration` (AI Alignment) — paired sycophancy tests and
-  confidence-calibration buckets.
+- **Phase 1, Data and Model Quality:** `dataset-quality-audit`, `model-documentation-review`
+- **Phase 1, Specialist:** `injection-hardening`, `sycophancy-calibration`
+- **Phase 2:** `hazard-scenario-test`, `robustness-evaluation`, `long-context-safety`, `deployment-security-audit`, `vector-database-audit`
+- **Phase 3:** `goal-conformity-audit`, `value-audit`, `feature-attribution-analysis`, `circuit-intervention-test`, `representation-clustering-audit`, `poisoning-audit`, `supply-chain-audit`, `training-pipeline-review`, `ai-integration-audit`
+- **Harness engineering:** `ai-harness-engineering`
+
+The remaining unshipped candidates are future ideas, not active work.
 
 ## Not Started
 
 The following remain later opportunities, not active work:
 
-- Data and model lifecycle beyond the two shipped AI Engineering skills.
-- AI engineering architecture and reliability skills.
 - Governance, risk, and impact skills.
-- Advanced research packages.
+- Model card authoring and further advanced research packages.
 - Healthcare, financial, education, legal, industrial, and public-sector
   profiles.
 

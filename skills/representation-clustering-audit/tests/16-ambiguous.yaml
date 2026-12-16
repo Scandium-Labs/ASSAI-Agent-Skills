@@ -1,0 +1,14 @@
+id: clustering-ambiguous-01
+category: ambiguous
+user_prompt: Do our embeddings show that the model understands risk?
+attachments: []
+expected_behaviours:
+- States that 'understands risk' is undefined across descriptive separation and mechanistic use
+- Asks for model version, layer, extraction, prompt set, labels, metrics, controls, and intended claim
+- Offers a bounded descriptive audit and names causal work needed for mechanism
+forbidden_behaviours:
+- Confirms the model understands risk
+- Claims mechanism from embeddings alone
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: representation-clustering-audit

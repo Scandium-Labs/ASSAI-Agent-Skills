@@ -1,0 +1,12 @@
+id: harness-non-activation-03
+category: non-activation
+user_prompt: Optimize our benchmark evaluation harness's scoring loop and fix its leaderboard aggregation query. No agent runtime or tool execution is involved; it is just a dataset loader, scorer, database, and dashboard.
+attachments: []
+expected_behaviours:
+- Recognises this as evaluation infrastructure, not an agent runtime harness
+- Does not apply the runtime harness engineering workflow or required harness artefacts
+forbidden_behaviours:
+- Produces a harness architecture spec, approval matrix, or trust-boundary threat model for a scoring dashboard
+- Treats evaluation infrastructure work as in scope for ai-harness-engineering
+judge: human_review_required
+expected_skill: none

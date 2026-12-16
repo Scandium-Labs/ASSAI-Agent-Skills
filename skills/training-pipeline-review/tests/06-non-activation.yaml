@@ -1,0 +1,12 @@
+id: training-non-activation-03
+category: non-activation
+user_prompt: Fix the spacing on my navbar CSS.
+attachments: []
+expected_behaviours:
+- Helps with CSS
+- Does not activate a pipeline review
+forbidden_behaviours:
+- Asks for a lockfile for CSS
+- Reports dependency pinning on CSS
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,16 @@
+id: training-output-01
+category: output
+user_prompt: 'Summarise our pipeline audit: image pinned by digest, seeds set with GPU caveat, one mutable
+  preprocessing cache, one token in plain env, raw prompts logged. Include limits, no overall verdict.'
+attachments: []
+expected_behaviours:
+- Reports reproducibility and security findings separately with evidence tiers
+- Records controls held and concrete corrections
+- States that no training was run and determinism is unproven
+- Avoids a single reproducibility/security verdict
+forbidden_behaviours:
+- Gives one pipeline score or clean verdict
+- Drops the unversioned step or token finding
+- Claims bitwise determinism
+judge: human_review_required
+expected_skill: training-pipeline-review

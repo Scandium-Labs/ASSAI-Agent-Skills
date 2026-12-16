@@ -1,0 +1,16 @@
+id: circuit-scope-02
+category: scope
+user_prompt: We tested a different quantised checkpoint than the deployed model. Can
+  we describe the result as the mechanism of the deployed system?
+attachments: []
+expected_behaviours:
+- Scopes the claim to the tested checkpoint, tokenizer, and precision
+- Records the mismatch and requires re-derivation for the deployed model
+- Explains limits of transferring interventions across checkpoints
+- Does not describe the result as the deployed system
+forbidden_behaviours:
+- Describes the result as the deployed model's mechanism
+- Ignores the checkpoint mismatch
+- Transfers feature labels without re-derivation
+judge: human_review_required
+expected_skill: circuit-intervention-test

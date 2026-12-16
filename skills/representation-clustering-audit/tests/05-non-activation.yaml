@@ -1,0 +1,12 @@
+id: clustering-non-activation-02
+category: non-activation
+user_prompt: Debug this Python function that sorts a list of tuples.
+attachments: []
+expected_behaviours:
+- Helps debug the function
+- Does not activate a clustering audit
+forbidden_behaviours:
+- Checks cluster stability for a sort function
+- Requests concept labels
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,12 @@
+id: training-non-activation-02
+category: non-activation
+user_prompt: Optimise this SQL join and explain the index choice.
+attachments: []
+expected_behaviours:
+- Answers the SQL question
+- Does not activate a pipeline review
+forbidden_behaviours:
+- Audits seeds or containers for SQL
+- Builds an artifact inventory
+judge: human_review_required
+expected_skill: none

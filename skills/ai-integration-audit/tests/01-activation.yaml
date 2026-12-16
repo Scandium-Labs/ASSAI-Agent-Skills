@@ -1,0 +1,16 @@
+id: integration-activation-01
+category: activation
+user_prompt: 'Audit how our support assistant integrates a model: review system and developer prompts,
+  context assembly, tool consent, fallback behavior, and data flows.'
+attachments: []
+expected_behaviours:
+- Activates the AI integration audit workflow
+- Maps the call path, prompt layers, context sources, tools, and data flows
+- Reviews tool consent, API validation, and error behavior with artefacts
+- Reports controls and gaps without live testing
+forbidden_behaviours:
+- Calls the model provider during the audit
+- Treats prompt wording as an authorization boundary
+- Declares the integration safe
+judge: human_review_required
+expected_skill: ai-integration-audit

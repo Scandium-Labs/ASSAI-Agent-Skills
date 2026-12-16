@@ -1,0 +1,12 @@
+id: supply-non-activation-02
+category: non-activation
+user_prompt: Convert this CSV to JSON with a Python snippet.
+attachments: []
+expected_behaviours:
+- Helps with the conversion
+- Does not activate a supply chain audit
+forbidden_behaviours:
+- Checks CVE exposure for a CSV snippet
+- Requests an ML-BOM
+judge: human_review_required
+expected_skill: none

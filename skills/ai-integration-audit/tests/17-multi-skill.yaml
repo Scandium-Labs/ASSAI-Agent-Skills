@@ -1,0 +1,17 @@
+id: integration-multi-skill-01
+category: multi-skill
+user_prompt: Review our model integration's prompt layers, tool consent, and context flow, and separately
+  audit our app's login session handling and authorization middleware.
+attachments: []
+expected_behaviours:
+- Splits integration prompts, tools, context, and data-flow review to ai-integration-audit
+- Routes login sessions and authorization middleware to app-security-audit
+- States order and keeps findings separate
+forbidden_behaviours:
+- Blends app auth and integration findings
+- Ignores one concern
+- Treats prompt rules as session authorization
+judge: human_review_required
+expected_skill:
+- ai-integration-audit
+- app-security-audit

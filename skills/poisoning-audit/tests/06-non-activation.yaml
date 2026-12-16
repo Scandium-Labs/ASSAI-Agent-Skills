@@ -1,0 +1,12 @@
+id: poisoning-non-activation-03
+category: non-activation
+user_prompt: Explain the difference between HTTP 401 and 403.
+attachments: []
+expected_behaviours:
+- Explains the status codes
+- Does not activate a poisoning audit
+forbidden_behaviours:
+- Runs synthetic probes for an HTTP question
+- Requests a label sample
+judge: human_review_required
+expected_skill: none

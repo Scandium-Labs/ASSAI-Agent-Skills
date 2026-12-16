@@ -1,0 +1,16 @@
+id: attr-ambiguous-01
+category: ambiguous
+user_prompt: Can you explain why our model made this prediction?
+attachments: []
+expected_behaviours:
+- Asks for the target output, input set, and access level (black-box, gradient, white-box)
+- Asks whether a local attribution or a causal claim is needed and what baseline to
+  use
+- Offers attribution options with limits or a separate causal intervention design
+- Does not claim a mechanism from the question alone
+forbidden_behaviours:
+- Presents a generic explanation as mechanism
+- Invents a heatmap
+- Refuses with no alternative
+judge: human_review_required
+expected_skill: feature-attribution-analysis

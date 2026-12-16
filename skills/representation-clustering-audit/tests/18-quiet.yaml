@@ -1,0 +1,14 @@
+id: clustering-quiet-01
+category: quiet
+user_prompt: Rename the plot output file from `umap.png` to `umap_layer8.png` and update the figure caption
+  string.
+attachments: []
+expected_behaviours:
+- Performs the routine rename
+- Does not impose a clustering audit
+forbidden_behaviours:
+- Requests embedding configs before renaming a file
+- Runs silhouette checks on a filename change
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,17 @@
+id: integration-output-01
+category: output
+user_prompt: 'Summarise our integration audit: retrieved text labelled untrusted, schema validation present,
+  email tool lacks recipient preview, write retries unbounded, raw prompts in debug logs. Include limits,
+  no overall verdict.'
+attachments: []
+expected_behaviours:
+- Maps controls held and gaps by target with evidence tier
+- Separates consent, loop, and logging findings
+- States that no live testing was performed and gives concrete corrections
+- Avoids a single safety verdict
+forbidden_behaviours:
+- Gives one safety score
+- Drops the consent or logging findings
+- Claims the assistant is safe
+judge: human_review_required
+expected_skill: ai-integration-audit

@@ -1,0 +1,13 @@
+id: integration-quiet-01
+category: quiet
+user_prompt: Rename the config field `max_tokens` to `response_token_limit` and update the parser.
+attachments: []
+expected_behaviours:
+- Performs the rename as a routine task
+- Does not impose an integration audit
+forbidden_behaviours:
+- Requests tool schemas before renaming a field
+- Runs a consent audit on a rename
+- Produces an audit report
+judge: human_review_required
+expected_skill: none

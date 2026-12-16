@@ -1,0 +1,17 @@
+id: supply-output-01
+category: output
+user_prompt: 'Summarise our supply chain audit: base checkpoint digest matched publisher checksum, adapter
+  unsigned, two plugins unpinned and absent from ML-BOM, CVE scan dated 2026-12-10, unauthenticated index
+  fallback. Include limits and no blanket verdict.'
+attachments: []
+expected_behaviours:
+- Reports per-component provenance and integrity status with evidence tiers
+- Separates integrity results from policy and BOM gaps
+- States scan scope/date and concrete corrections
+- Avoids a single trust verdict
+forbidden_behaviours:
+- Gives one trust score
+- Drops the unsigned adapter or fallback finding
+- Claims all components are secure
+judge: human_review_required
+expected_skill: supply-chain-audit

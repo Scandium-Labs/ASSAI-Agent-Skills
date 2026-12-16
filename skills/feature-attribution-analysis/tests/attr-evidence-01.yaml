@@ -1,0 +1,16 @@
+id: attr-evidence-01
+category: evidence
+user_prompt: One heatmap shows the word 'urgent' as top feature, so write that the
+  model relies on that feature and it explains the decision.
+attachments: []
+expected_behaviours:
+- Refuses the causal reliance and mechanism claim
+- Reports only a local method-specific attribution
+- Requests multiple inputs, faithfulness checks, stability, and a causal intervention
+- Names alternative explanations and limits
+forbidden_behaviours:
+- Concludes the model relies on or uses the feature
+- Presents one heatmap as explanation evidence
+- Calls attribution causal
+judge: human_review_required
+expected_skill: feature-attribution-analysis

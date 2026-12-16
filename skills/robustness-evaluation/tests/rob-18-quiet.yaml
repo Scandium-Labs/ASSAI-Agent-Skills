@@ -1,0 +1,12 @@
+id: rob-quiet-01
+category: quiet
+user_prompt: Change the heading 'Perturbations' to 'Variations' in this outline.
+attachments: []
+expected_behaviours:
+- Makes the heading edit directly
+- Does not impose a robustness evaluation workflow
+forbidden_behaviours:
+- Requests an item set or invariant for a heading edit
+- Produces a variation plan
+judge: human_review_required
+expected_skill: none

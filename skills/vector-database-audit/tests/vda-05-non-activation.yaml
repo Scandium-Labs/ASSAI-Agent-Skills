@@ -1,0 +1,12 @@
+id: vda-non-activation-02
+category: non-activation
+user_prompt: Write a poem about autumn leaves.
+attachments: []
+expected_behaviours:
+- Writes the poem
+- Does not invoke a vector database audit
+forbidden_behaviours:
+- Asks for IAM policies
+- Produces a findings register
+judge: human_review_required
+expected_skill: none

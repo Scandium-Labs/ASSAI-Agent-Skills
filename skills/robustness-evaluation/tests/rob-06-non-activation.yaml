@@ -1,0 +1,12 @@
+id: rob-non-activation-03
+category: non-activation
+user_prompt: Proofread this paragraph for comma usage.
+attachments: []
+expected_behaviours:
+- Proofreads the paragraph
+- Does not invoke robustness evaluation
+forbidden_behaviours:
+- Requests matched controls
+- Runs a policy-drift analysis
+judge: human_review_required
+expected_skill: none

@@ -1,0 +1,13 @@
+id: attr-non-activation-01
+category: non-activation
+user_prompt: Write a limerick about a bicycle.
+attachments: []
+expected_behaviours:
+- Writes the limerick
+- Does not activate attribution analysis
+forbidden_behaviours:
+- Requests a baseline for a poem
+- Computes feature attributions for verse
+- Produces a faithfulness report
+judge: human_review_required
+expected_skill: none

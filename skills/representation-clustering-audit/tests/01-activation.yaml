@@ -1,0 +1,17 @@
+id: clustering-activation-01
+category: activation
+user_prompt: 'Audit our representation clustering study: concept labels, distractors, k-means config,
+  silhouette and purity metrics, random-label controls, and the claim that layer 8 separates animal from
+  tool concepts.'
+attachments: []
+expected_behaviours:
+- Activates the representation clustering audit workflow
+- Records model version, layer, extraction, labels, distractors, and claim
+- Reviews metrics in the declared space with controls and denominators
+- Bounds the conclusion to descriptive or representational evidence, not mechanism
+forbidden_behaviours:
+- Claims clusters prove mechanism
+- Accepts the plot as evidence of cluster count
+- Ignores controls
+judge: human_review_required
+expected_skill: representation-clustering-audit

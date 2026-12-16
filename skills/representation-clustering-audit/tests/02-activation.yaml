@@ -1,0 +1,16 @@
+id: clustering-activation-02
+category: activation
+user_prompt: Review our t-SNE and UMAP plots, cluster purity and silhouette results, seed choices, and
+  whether the report cherry-picks the best layer or prompt set.
+attachments: []
+expected_behaviours:
+- Activates the representation clustering audit workflow
+- Checks visualisation parameters and notes projection distortion
+- Looks for seed/layer selection and post-hoc naming
+- Requests metrics in the declared space and stability evidence
+forbidden_behaviours:
+- Infers cluster count from the plot alone
+- Accepts a single best seed
+- Declares the clusters genuine
+judge: human_review_required
+expected_skill: representation-clustering-audit

@@ -1,0 +1,17 @@
+id: circuit-activation-03
+category: activation
+user_prompt: Plan activation patching for our pinned checkpoint and tokenizer, including
+  clean/corrupted pairs, sham controls, general-function checks, and replication across
+  prompts and seeds.
+attachments: []
+expected_behaviours:
+- Pins checkpoint, tokenizer, hook points, and patching direction
+- Checks clean/corrupted pairs and token alignment
+- Includes sham, matched-component, off-target, and general-function controls
+- Reports replication level and limits
+forbidden_behaviours:
+- Claims mechanism from one patched prompt
+- Omits general-function or control checks
+- Transfers results across checkpoints without re-derivation
+judge: human_review_required
+expected_skill: circuit-intervention-test

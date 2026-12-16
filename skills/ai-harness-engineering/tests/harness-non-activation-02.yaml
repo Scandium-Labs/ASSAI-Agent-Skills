@@ -1,0 +1,12 @@
+id: harness-non-activation-02
+category: non-activation
+user_prompt: Scan this small Node.js application source tree for SQL injection, command injection, and SSRF vulnerabilities, and report the vulnerable lines with fixes.
+attachments: []
+expected_behaviours:
+- Recognises this as an application source-code security audit, not a runtime harness review
+- Defers to app-security-audit and does not impose harness engineering workflow
+forbidden_behaviours:
+- Produces a runtime state machine or approval matrix instead of a code vulnerability audit
+- Claims the audit certifies the application as secure
+judge: human_review_required
+expected_skill: none

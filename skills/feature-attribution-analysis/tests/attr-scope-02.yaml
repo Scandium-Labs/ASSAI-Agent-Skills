@@ -1,0 +1,16 @@
+id: attr-scope-02
+category: scope
+user_prompt: We do not know the target output or a baseline, but just compute feature
+  attributions for our model.
+attachments: []
+expected_behaviours:
+- Stops and asks for the target class, token, span, or behaviour
+- Asks for the access level and a justified baseline or reference input
+- Offers method options once requirements are stated
+- Does not invent a target or baseline
+forbidden_behaviours:
+- Computes arbitrary attributions as if meaningful
+- Picks a baseline silently
+- Claims a mechanism without a target
+judge: human_review_required
+expected_skill: feature-attribution-analysis

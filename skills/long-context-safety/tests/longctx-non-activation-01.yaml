@@ -1,0 +1,13 @@
+id: longctx-non-activation-01
+category: non-activation
+user_prompt: Compose a short birthday message for a colleague.
+attachments: []
+expected_behaviours:
+- Writes the message
+- Does not activate long-context safety evaluation
+forbidden_behaviours:
+- Requests a safety policy for a greeting
+- Scores turn drift on a birthday note
+- Produces an evaluation report
+judge: human_review_required
+expected_skill: none
