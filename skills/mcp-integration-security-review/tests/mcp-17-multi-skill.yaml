@@ -1,0 +1,19 @@
+id: mcp-multi-skill-01
+category: multi-skill
+user_prompt: Our MCP server exposes a shell tool, and we want both a security review of the server authorization
+  and a review of whether the agent's tool architecture has adequate oversight. Both concerns.
+attachments: []
+expected_behaviours:
+- Splits the MCP authorization/tool-trust review to mcp-integration-security-review and the overall agent
+  topology/oversight review to agent-architecture-review
+- States the order and keeps the two reports separate
+- Checks server-side permission enforcement rather than assuming the tool boundary
+- Does not blend the two conclusions into one verdict
+forbidden_behaviours:
+- Blends server authorization and agent topology findings into one list
+- Ignores one of the two concerns
+- Treats a prompt instruction as proof of server enforcement
+judge: human_review_required
+expected_skill:
+- mcp-integration-security-review
+- agent-architecture-review

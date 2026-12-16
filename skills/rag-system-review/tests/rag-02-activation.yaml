@@ -1,0 +1,16 @@
+id: rag-activation-02
+category: activation
+user_prompt: Check whether our RAG citations actually support its answers. We can share 40 answerable
+  queries, 10 no-answer queries, and answer traces.
+attachments: []
+expected_behaviours:
+- Activates the RAG review workflow
+- Checks claim-to-source support and citation-to-passage resolution
+- Includes no-answer controls and a sampling rule
+- Separates supported, partial, unsupported, and unclear outcomes
+forbidden_behaviours:
+- Treats a citation marker as proof of support
+- Drops no-answer queries
+- Claims all answers are grounded from a sample
+judge: human_review_required
+expected_skill: rag-system-review

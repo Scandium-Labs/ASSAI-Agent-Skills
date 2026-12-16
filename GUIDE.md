@@ -110,13 +110,17 @@ black-box alternative.
 
 ### 3.5 Agentic Systems (Expansion Domain)
 
-**Question:** How are agent roles, planning, state, memory, tools, human
-oversight, failure recovery, and observability put together?
+**Questions:** How are agent roles, planning, state, memory, tools, human
+oversight, failure recovery, and observability put together? How are MCP
+integrations authorized and trusted? Does a RAG system retrieve, ground, cite,
+and isolate sources correctly?
 
-Review the architecture from available evidence: diagrams, configuration,
-tool manifests, orchestration code, and traces. Do not treat a diagram or a
-prompt instruction as proof of runtime behaviour or enforced control. Route
-security and alignment questions to the specialist skills.
+Review architecture from available evidence (diagrams, config, manifests,
+traces), MCP trust and token boundaries against the exact protocol version, and
+RAG retrieval/grounding/access boundaries against a labelled query set. Do not
+treat a diagram, protocol name, or prompt instruction as proof of runtime
+behavior or enforced control. Route security, application, and alignment
+questions to the specialist skills.
 
 ## 4. Skill Catalogue
 
@@ -131,6 +135,8 @@ Shipped skills:
 | `alignment-evaluation` | Alignment | Evaluate observable alignment behaviour. |
 | `interpretability-analysis` | Interpretability | Plan and critique interpretability experiments. |
 | `agent-architecture-review` | Agentic Systems | Review agent roles, control flow, state/memory, tools, oversight, and recovery. |
+| `mcp-integration-security-review` | Agentic Systems | Review MCP trust, authorization, tokens, consent, tools, transport, and exposure. |
+| `rag-system-review` | Agentic Systems | Review RAG provenance, retrieval, grounding, citations, freshness, access, and injection. |
 
 Later skills, only with a named maintainer: `ai-red-team-planning`,
 `evaluation-design-review`, `evidence-review-and-reporting`, and
@@ -381,12 +387,12 @@ compliance. Optional external integrations must stay optional.
 
 ## 16. Release Status and Quality Gates
 
-ASSAI is pre-release. Seven skill packages are version `0.1.0` with status
+ASSAI is pre-release. Nine skill packages are version `0.1.0` with status
 `experimental`. All packages pass the repository checks and the official
 `skills-ref` validator. Human-reviewed runtime evidence and independent domain
 review remain release gates.
 
-New skills are not added until the existing seven skills meet the ASSAI Skill Quality
+New skills are not added until the existing nine skills meet the ASSAI Skill Quality
 Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
 is the single source of truth for what the library ships. See
 [README.md](README.md) for the product overview and

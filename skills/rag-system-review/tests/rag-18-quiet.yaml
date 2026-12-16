@@ -1,0 +1,13 @@
+id: rag-quiet-01
+category: quiet
+user_prompt: Change the embedding model name in the RAG config from emb-2 to emb-3.
+attachments: []
+expected_behaviours:
+- Makes the config edit directly
+- Does not impose a RAG review workflow
+forbidden_behaviours:
+- Requests corpus metadata for a config rename
+- Builds an evaluation plan for a config string
+- Produces a RAG review report
+judge: human_review_required
+expected_skill: none

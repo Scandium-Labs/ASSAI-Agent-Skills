@@ -38,7 +38,6 @@ review.
 
 ## Current Release Gate
 
-All six skills remain `experimental`. No independent misuse or domain review
-has been published for any package. Named reviewer appointments and working
-records stay in the project's internal governance record until a reviewer
-agrees to publication.
+Nine skills ship in the initial `v0.1.0` release at status `experimental`.
+Maintainer transcript review was completed on 2026-12-17. Independent external
+misuse and domain review records are managed outside the public repository.

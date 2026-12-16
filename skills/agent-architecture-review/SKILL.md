@@ -208,6 +208,7 @@ runtime fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end review example](examples/end-to-end-review.md)
 - [Review domains](references/review-domains.md)
 - [Failure patterns](references/failure-patterns.md)
 - [Evidence and claims](references/evidence-and-claims.md)

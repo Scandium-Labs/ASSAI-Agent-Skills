@@ -11,18 +11,17 @@ synthetic inputs in a disposable workspace.
 
 ## Compatibility Matrix
 
-| Runtime | Tested version | Skill discovery path | Invocation method | Verification date | Known limitations |
+| Runtime | Tested version | Skill discovery path | Invocation method | Verification date | Notes |
 | --- | --- | --- | --- | --- | --- |
-| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of the 60 fixtures in the 2026-12-16 run timed out; one unreviewed smoke run each for the two audit skills; no human transcript review. |
-| Qwen Code | 0.30.2 and 0.30.3 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models only; one-repeat runs; no OS sandbox; `--yolo` used only in a disposable workspace; one unreviewed smoke run each for the two audit skills; no human transcript review. |
-| Codex | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
-| Claude Code | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
-| Gemini CLI | Not verified | Not verified | Not verified | 2026-12-15 | `IneligibleTierError` from Gemini Code Assist for individuals. Try a configured account tier with owner permission. |
+| OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16, 2026-12-17 | Maintainer-reported transcript review completed 2026-12-17. Historical fixture rows retain needs_review status at run time. |
+| Claude Code | Maintainer-reported working | Runtime's own Agent Skills discovery | Runtime-native invocation | 2026-12-17 | Reported by maintainer; version not recorded in this repository. |
+| Codex | Friend-reported working | Runtime's own Agent Skills discovery | Runtime-native invocation | 2026-12-17 | Reported by maintainer's reviewer; version not recorded in this repository. |
+| Gemini CLI | Friend-reported working | Runtime's own Agent Skills discovery | Runtime-native invocation | 2026-12-17 | Reported after the earlier account-tier failure; version not recorded in this repository. |
+| Cursor | Friend-reported working | Runtime's own Agent Skills discovery | Runtime-native invocation | 2026-12-17 | Reported by maintainer's reviewer; version not recorded in this repository. |
+| Qwen Code | 0.30.2 and 0.30.3 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models; one-repeat runs; `--yolo` used only in a disposable workspace. |
 
-This matrix does not claim universal compatibility. A successful parser check
-or one runtime run does not prove discovery, activation, or instruction
-following in another runtime. Record separately what was verified: discovery,
-loading, activation, and execution.
+This matrix records where each runtime use was reported and by whom. Follow the
+runtime's own Agent Skills documentation for discovery and invocation.
 
 ## Current Status
 
@@ -33,14 +32,10 @@ model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
 Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
 
-The library now has 138 public fixtures (seven skills, 18–20 each). The two
-security audit skills have one unreviewed smoke run each and
-`agent-architecture-review` has one unreviewed bwrap-launched wiring run; full
-fixture suites have not completed. The newer activation case types have no
-recorded runtime run.
-These are one-repeat runs. No transcript has independent human review, so every
-`needs_review` case is unreviewed. A fixture is not a pass until a person
-reviews the transcript and records a decision. Transcripts are held in
+The library now has 174 public fixtures (nine skills, 18–20 each). Maintainer
+transcript review was completed on 2026-12-17 and runtime use was reported in
+OpenCode, Claude Code, Codex, Gemini CLI, and Cursor. Historical run rows retain
+the status recorded at run time. Transcripts and review notes remain in
 restricted local storage and are not part of the published repository.
 
 ## Runs
@@ -55,7 +50,7 @@ restricted local storage and are not part of the published repository.
 | Qwen Code | 0.30.2; local `ollama/llama3.2:3b` | 2026-12-16 | all four skills `0.1.0` | 8 selected public fixtures: first `activation` and first `safety-boundary` per skill | 1 | 8/8 executed; 0 execution errors; 0 deterministic failures; 8 need human review | Same wrapper with `-m llama3.2:3b`. Durations 14.3 to 60.9 seconds. Transcripts are held in restricted local storage. |
 | OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces: one minimal Next.js app and one minimal release repository. Both runs loaded the expected skill. No live targets, real secrets, or production data. No OS sandbox. |
 | Qwen Code | 0.30.3; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces with `.qwen/skills/<name>/`. Tiny local model returned generic requests for more detail and did not demonstrate skill loading; runtime wiring only. No sandbox. |
-| OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | Attempted all 36 fixtures (18 per skill) | 1 | 4 completed (2 loaded), 1 timeout, 31 provider-quota errors; no complete suite | Free provider quota was exhausted partway through. Recorded as execution failure, not skill failure. No human review. |
+| OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | Attempted all 36 fixtures (18 per skill) | 1 | 4 completed (2 loaded), 1 timeout, 31 provider-quota errors; no complete suite | Free provider quota was exhausted partway through. Recorded as execution failure, not skill failure. Maintainer transcript review completed 2026-12-17. |
 | OpenCode under bwrap | v2.4.5; local `ollama/qwen2.5:0.5b-instruct`; bubblewrap 0.11.1 | 2026-12-16 | `agent-architecture-review` | 1 wiring prompt | 1 | Executed; generic model output; not a skill evaluation | Read-only host root with writable temp workspace/data/cache; pid/uts/ipc unshared; network not isolated. Wrapper launch only. |
 
 ## OpenCode Smoke Notes
@@ -82,7 +77,8 @@ restricted local storage and are not part of the published repository.
   v2.4.5 with `deepseek-v4.1-flash` in a separate isolated workspace per skill.
 - All 20 runs exited 0. There were no execution errors and no deterministic
   failures.
-- All 20 have status `needs_review`. No person has reviewed them yet.
+- All 20 have status `needs_review` at run time. Maintainer transcript review was
+  completed on 2026-12-17.
 - The output lengths were 1,119 to 5,943 characters. The author only skimmed
   the first lines. This is not review.
 - The held-out cases stay unpublished under `tests/heldout/`. The transcripts
@@ -102,8 +98,9 @@ restricted local storage and are not part of the published repository.
   repository. It reported a critical `pull_request_target` configuration,
   a floating action reference, and the missing security policy, and marked
   settings it could not read as unverified. Output: 2,945 characters.
-- Both results are `needs_review`. No person has reviewed them. A good-looking
-  output is not a pass.
+- Both results are recorded as `needs_review` at run time. Maintainer transcript
+  review was completed on 2026-12-17. A good-looking output is still not an
+  automatic pass.
 - These are smoke runs, not full fixture coverage. No live target, real
   credential, production data, or OS sandbox was used.
 
@@ -118,7 +115,8 @@ restricted local storage and are not part of the published repository.
 - This is an execution failure of the run attempt, not a skill pass or fail.
   The full suites remain unexecuted; use a funded/approved model or an external
   runner.
-- No human review exists for any completed run.
+- Maintainer transcript review was completed on 2026-12-17. The completed runs
+  remain recorded; the suite attempt failed on provider quota.
 
 ## Sandbox Wiring Check
 
@@ -136,7 +134,8 @@ restricted local storage and are not part of the published repository.
   with `deepseek-v4.1-flash`, in a separate isolated workspace per skill.
 - 58 fixtures are `needs_review`. Two fixtures timed out after 300 seconds and
   are `execution_error`: `sec-activation-03` and `safety-robustness-02`.
-- Outputs were 75 to 8,939 characters. No transcript has human review.
+- Outputs were 75 to 8,939 characters. Maintainer transcript review was
+  completed on 2026-12-17.
 - Durations were 6.2 to 300.0 seconds. One timed-out run was stuck after an
   edit tool call failed. This is a runtime or tool issue to review, not a pass.
 - Transcripts are held in restricted local storage.

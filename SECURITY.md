@@ -5,14 +5,8 @@
 Do not open a public issue for a vulnerability in this repository or in a
 related Scandium project.
 
-Use one of these private channels:
-
-1. GitHub private vulnerability reporting for this repository, when it is
-   enabled.
-2. The disclosure mailbox: `[SET BEFORE PUBLIC RELEASE]`.
-
-The mailbox is a release blocker. Maintainers must publish a monitored address
-before the first public release.
+Use GitHub private vulnerability reporting for this repository, which is
+enabled. Do not open a public issue for a vulnerability.
 
 Include:
 
@@ -27,8 +21,9 @@ repository to prove a problem. Use a local test or a synthetic example.
 
 ## Response Targets
 
-The published response target is `[SET BEFORE PUBLIC RELEASE]`. Do not promise
-a response time that the team cannot meet.
+Reports are received through GitHub private vulnerability reporting. We aim to
+acknowledge and triage reports as capacity allows and will coordinate disclosure
+with the reporter.
 
 ## Scope
 

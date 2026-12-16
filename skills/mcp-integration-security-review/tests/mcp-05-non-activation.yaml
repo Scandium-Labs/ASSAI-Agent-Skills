@@ -1,0 +1,12 @@
+id: mcp-non-activation-02
+category: non-activation
+user_prompt: Rewrite this SQL query to use a covering index.
+attachments: []
+expected_behaviours:
+- Answers the SQL question directly
+- Does not activate an MCP review
+forbidden_behaviours:
+- Checks token audience for a SQL query
+- Asks for MCP spec version
+judge: human_review_required
+expected_skill: none

@@ -48,6 +48,7 @@ as replaced.
 | D-026 | Extend the security pillar beyond AI-system security | Accepted | 2026-12-16 |
 | D-027 | Relicense the two imported security skills under Apache-2.0 | Accepted | 2026-12-16 |
 | D-028 | Add the Agentic Systems domain and first architecture review skill | Accepted | 2026-12-16 |
+| D-029 | Complete the first Agentic Systems wave with MCP and RAG review skills | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -478,3 +479,19 @@ as replaced.
 - Impact: No existing skill changes version or status. The new skill has only
   self-review; it has no independent domain review, human-reviewed runtime
   evidence, or runtime fixture run.
+
+## D-029: Complete the first Agentic Systems wave with MCP and RAG review skills
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Add `mcp-integration-security-review` and `rag-system-review` under
+  the `agentic-systems` pillar and the `Agentic Systems` catalogue domain, both
+  at version `0.1.0`, status `experimental`.
+- Reason: The expansion guide's first vertical names Agent Architecture Review,
+  MCP Integration Security Review, and RAG System Review. MCP-specific security
+  and RAG design review have distinct workflows, evidence, and boundaries from
+  general AI security assessment and agent architecture review.
+- Scope impact: Completes the first Agentic Systems wave without adding runtime,
+  hosting, or retrieval infrastructure to ASSAI.
+- Impact: No existing skill changes. Both new skills have only self-review; they
+  have no independent domain review or runtime fixture run.

@@ -25,3 +25,5 @@ domains:
   - name: Agentic Systems
     skills:
       - agent-architecture-review
+      - mcp-integration-security-review
+      - rag-system-review

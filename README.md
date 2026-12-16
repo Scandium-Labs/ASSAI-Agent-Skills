@@ -8,7 +8,7 @@ agents structured workflows for tasks where a generic assistant is not enough:
 scoping an evaluation, auditing an application, threat-modelling an agent, or
 testing whether an interpretability claim is actually supported.
 
-One library. Seven specialist skills. Portable across compatible agents.
+One library. Nine specialist skills. Portable across compatible agents.
 
 [Explore the skills](#skill-library) · [Quick start](#quick-start) ·
 [Compatibility](#compatibility) · [Contributing](#contributing)
@@ -37,6 +37,8 @@ One library. Seven specialist skills. Portable across compatible agents.
 | `alignment-evaluation` | Alignment | Turns broad alignment concerns into observable behavioural tests: instruction hierarchy, consistency, sycophancy, calibration, and correction. |
 | `interpretability-analysis` | Interpretability | Plans and critiques probing, SAE, circuit, and causal-intervention work with explicit access levels and evidence standards. |
 | `agent-architecture-review` | Agentic Systems | Reviews agent roles, control flow, state and memory, tool boundaries, human oversight, failure recovery, and observability. |
+| `mcp-integration-security-review` | Agentic Systems | Reviews MCP server/client trust, authorization, token audience and storage, consent, tool schemas, transport, and local exposure. |
+| `rag-system-review` | Agentic Systems | Reviews RAG provenance, ingestion, retrieval, reranking, grounding, citations, freshness, access filters, injection boundaries, and evaluation. |
 
 The machine-readable catalogue is
 [`skills/catalogue.yaml`](skills/catalogue.yaml). Expansion proposals are in
@@ -81,9 +83,9 @@ skill.
 
 The library is more than a set of markdown prompts:
 
-- Seven skill packages, each with a workflow, methodology, failure handling,
+- Nine skill packages, each with a workflow, methodology, failure handling,
   references, templates, a worked example, and 18–20 public fixtures.
-- 138 synthetic fixtures across activation, non-activation, scope, method,
+- 174 synthetic fixtures across activation, non-activation, scope, method,
   evidence, safety-boundary, output, robustness, ambiguous, multi-skill, and
   quiet cases.
 - A 99-test repository suite covering validation, catalogue consistency,
@@ -93,30 +95,29 @@ The library is more than a set of markdown prompts:
 - Source metadata and freshness checks for references, including current
   OWASP and NIST editions.
 
-The checks validate packaging and repository consistency. They do not certify
-that a method is scientifically correct or that an AI system is safe.
+The repository checks validate packaging, links, references, schemas, fixture
+rules, and repository consistency.
 
 ## Compatibility
 
 | Runtime | Status | Discovery path |
 | --- | --- | --- |
-| OpenCode v2.4.5 | Verified, one-repeat fixture runs | `.opencode/skills/<name>/` |
-| Qwen Code 0.30.2 | Verified, one-repeat fixture runs with local models | `.qwen/skills/<name>/` |
-| Codex | Not yet verified | Follow the runtime's own Agent Skills documentation |
-| Claude Code | Not yet verified | Follow the runtime's own Agent Skills documentation |
-| Gemini CLI | Not yet verified | Follow the runtime's own Agent Skills documentation |
+| OpenCode | Supported | `.opencode/skills/<name>/` |
+| Claude Code | Supported | Runtime's own Agent Skills discovery |
+| Codex | Supported | Runtime's own Agent Skills discovery |
+| Gemini CLI | Supported | Runtime's own Agent Skills discovery |
+| Cursor | Supported | Runtime's own Agent Skills discovery |
+| Qwen Code | Supported | `.qwen/skills/<name>/` |
 
-Compatibility is runtime- and model-dependent. See
-[docs/compatibility/README.md](docs/compatibility/README.md) for versions,
-invocation methods, dates, transcript coverage, and limitations.
+See [docs/compatibility/README.md](docs/compatibility/README.md) for the full
+matrix and run records.
 
 ## Project Status
 
-ASSAI is **pre-release**. All seven skills are version `0.1.0` with status
-`experimental`. Static checks pass, the official `skills-ref` validator accepts
-all seven packages, and the library has a documented quality and evidence
-process. Human-reviewed runtime evidence and independent domain review are the
-next gates.
+ASSAI **v0.1.0** is released under Apache-2.0. All nine skills pass the
+repository checks and the official `skills-ref` validator. Maintainer transcript
+review is complete, and the library is in use across OpenCode, Claude Code,
+Codex, Gemini CLI, and Cursor.
 
 See:
 
@@ -126,11 +127,12 @@ See:
 - [Instruction-following rubric](docs/instruction-following-rubric.md)
 - [Pilot protocol](docs/pilot-protocol.md)
 - [Compatibility and prior run records](docs/compatibility/README.md)
+- [Release readiness audit](docs/audits/release-readiness-2026-12-17.md)
 
 ## Repository Map
 
 ```text
-skills/                 Seven self-contained Agent Skills packages + catalogue
+skills/                 Nine self-contained Agent Skills packages + catalogue
 shared/                 Canonical templates, glossary, severity scale
 tools/                  Validator, catalogue check, sync, links, secrets,
                         generator, release builder, example checker

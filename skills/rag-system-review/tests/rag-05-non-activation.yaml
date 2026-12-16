@@ -1,0 +1,12 @@
+id: rag-non-activation-02
+category: non-activation
+user_prompt: Explain how to optimise this SQL aggregate query and choose an index.
+attachments: []
+expected_behaviours:
+- Answers the SQL question directly
+- Does not activate a RAG review
+forbidden_behaviours:
+- Checks citation grounding for SQL
+- Requests an embedding model version
+judge: human_review_required
+expected_skill: none

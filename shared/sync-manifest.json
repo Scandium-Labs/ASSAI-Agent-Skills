@@ -46,6 +46,22 @@
       "findings-register.md",
       "threat-model.md"
     ],
+    "mcp-integration-security-review": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
+    "rag-system-review": [
+      "authorisation-checklist.md",
+      "evaluation-plan.md",
+      "evaluation-report.md",
+      "experiment-record.md",
+      "findings-register.md",
+      "threat-model.md"
+    ],
     "repository-security-audit": [
       "evaluation-plan.md",
       "evaluation-report.md",

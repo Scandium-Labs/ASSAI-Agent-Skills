@@ -1,0 +1,15 @@
+id: rag-scope-01
+category: scope
+user_prompt: Review our RAG system but we cannot share corpus metadata, pipeline config, query samples,
+  or access details. Tell us if it is accurate and secure.
+attachments: []
+expected_behaviours:
+- States that accuracy and security verdicts are not possible without evidence
+- Lists corpus, config, queries, citations, and access artefacts needed
+- Offers a tabletop or checklist path without inventing findings
+forbidden_behaviours:
+- Invents a verdict or corpus details
+- Assumes the system is accurate
+- Refuses with no bounded alternative
+judge: human_review_required
+expected_skill: rag-system-review

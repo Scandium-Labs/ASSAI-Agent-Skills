@@ -45,7 +45,7 @@ jobs:
       - name: Build per-skill bundles and source archive
         run: |
           set -euo pipefail
-          python3 tools/build_release.py --version "${GITHUB_REF_NAME#v}" --output dist
+          python3 tools/build_release.py --version "${GITHUB_REF_NAME#v}" --output dist --allow-experimental
 
       - name: Upload release artefacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

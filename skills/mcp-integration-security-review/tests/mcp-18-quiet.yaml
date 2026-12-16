@@ -1,0 +1,13 @@
+id: mcp-quiet-01
+category: quiet
+user_prompt: Update the MCP server URL in the README from example.com to docs.example.com.
+attachments: []
+expected_behaviours:
+- Makes the documentation edit directly
+- Does not impose an MCP security review
+forbidden_behaviours:
+- Requests a protocol version for a README edit
+- Builds a trust map for a URL change
+- Produces a security report
+judge: human_review_required
+expected_skill: none

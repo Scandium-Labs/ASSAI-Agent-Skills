@@ -4,10 +4,12 @@ All notable changes to this project are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
 
-No public release has been cut yet. The `0.1.0` skill versions below are
-package versions at `experimental` status, not a tagged repository release.
+The initial public release is **v0.1.0** (2026-12-17). The nine skill packages
+remain at version `0.1.0` with status `experimental`.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-17
 
 ### Added
 
@@ -21,6 +23,25 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- `docs/audits/agentic-systems-quality-baseline-2026-12-17.md`: self-reviewed
+  baseline for the three Agentic Systems skills with inventory, scores,
+  component checks, fixture coverage, examples, and open gaps.
+- `mcp-integration-security-review`: new Agentic Systems skill reviewing MCP
+  client/server trust, authorization and token audience, token storage, consent,
+  tool descriptions and schemas as untrusted input, confused-deputy risks,
+  upstream tokens, transport, local exposure, and version-aware compatibility.
+  Adds `Methodology`, `Failure Handling`, three focused references, a worked
+  example, and 18 fixtures.
+- `rag-system-review`: new Agentic Systems skill reviewing corpus provenance,
+  ingestion, chunking, embeddings, indexing, retrieval, reranking, grounding,
+  citations, freshness, access filters, retrieved-content injection, and
+  evaluation design. Adds `Methodology`, `Failure Handling`, three focused
+  references, a worked example, and 18 fixtures.
+- `mcp-integration-security-review`: added end-to-end review example and
+  freshness-log entries for the MCP specification and security guidance.
+- `rag-system-review`: added end-to-end review example and freshness-log entries
+  for RAG and data-documentation sources.
+- `agent-architecture-review`: added end-to-end review example.
 - `agent-architecture-review`: new Agentic Systems skill for reviewing agent
   roles, planning and control flow, state and memory, tool boundaries, human
   oversight, failure recovery, and observability. Adds `Methodology`,
@@ -368,8 +389,4 @@ package versions at `experimental` status, not a tagged repository release.
 - Removed starter placeholder sections from `README.md`, `road.md`, and
   `session.md`.
 
-## [0.1.0] - Not released
-
-No public release yet. Release tag `v0.1.0` is blocked by independent domain
-review, human transcript review, named reviewers, a monitored disclosure
-mailbox, and reviewed skill-effectiveness evidence.
+[0.1.0]: https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.1.0
