@@ -342,6 +342,7 @@ review, and runtime fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [End-to-end experiment record](examples/end-to-end-experiment.md)
 - [Scientific basis](references/scientific-basis.md)
 - [Access levels](references/access-levels.md)
 - [Post-hoc vs mechanistic](references/post-hoc-vs-mechanistic.md)

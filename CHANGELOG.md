@@ -28,6 +28,11 @@ package versions at `experimental` status, not a tagged repository release.
   map, controls tested and held, one confirmed cross-tenant read, one
   unverified deployed-config item, evidence tiers, remediation, verification,
   and report excerpt.
+- `interpretability-analysis`: added a complete synthetic end-to-end
+  intervention record with access/checkpoint/tokenizer/SAE revisions, discovery
+  and held-out prompt splits, strength sweep, sham/PCA/irrelevant-feature and
+  off-target controls, specificity rule, negative result, replication level 2,
+  bounded causal claim, falsification conditions, and limits.
 - `repository-security-audit`: added a complete synthetic end-to-end audit with
   workflow/action inventory, controls tested and held, one critical CI finding,
   one Dockerfile finding, unverified settings, evidence tiers, remediation,
