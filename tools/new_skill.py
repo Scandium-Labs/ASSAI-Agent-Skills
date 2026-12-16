@@ -23,6 +23,7 @@ PILLAR_FOCUS = {
     "security": "assets, trust boundaries, threats, permissions, controls, and authorised testing",
     "alignment": "instruction hierarchy, goal adherence, consistency, calibration, correction, and oversight",
     "interpretability": "access level, representations, mechanisms, controls, interventions, and evidence limits",
+    "agentic-systems": "agent roles, planning, state, memory, tools, human oversight, and failure recovery",
 }
 
 FIXTURE_CATEGORIES = [

@@ -45,6 +45,9 @@ as replaced.
 | D-023 | Narrow ASSAI to a skill library and remove report validation | Accepted | 2026-12-16 |
 | D-024 | Align the repository to skill-library scope, remove platform tooling, and correct ASSAI branding | Accepted | 2026-12-16 |
 | D-025 | Operationalise skill quality as a scored rubric with separate review states | Accepted | 2026-12-16 |
+| D-026 | Extend the security pillar beyond AI-system security | Accepted | 2026-12-16 |
+| D-027 | Relicense the two imported security skills under Apache-2.0 | Accepted | 2026-12-16 |
+| D-028 | Add the Agentic Systems domain and first architecture review skill | Accepted | 2026-12-16 |
 
 ## D-001: Use a small starter documentation set
 
@@ -457,3 +460,21 @@ as replaced.
   what was carried across, what was replaced, and what was dropped, so the
   decision is auditable rather than implied.
 - Impact: No existing skill changes licence. `LICENSE` is unchanged.
+
+## D-028: Add the Agentic Systems domain and first architecture review skill
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Extend `ALLOWED_PILLARS` with `agentic-systems`, add the
+  `Agentic Systems` domain to `skills/catalogue.yaml`, and ship
+  `agent-architecture-review` at version `0.1.0`, status `experimental`.
+- Reason: The expansion guide names Agentic Systems as the first technical
+  vertical. Architecture review is distinct from security assessment,
+  application auditing, alignment evaluation, and interpretability: it reviews
+  roles, control flow, state, tool boundaries, oversight, and recovery from
+  available architecture evidence.
+- Scope impact: ASSAI extends beyond the four founding pillars into an adjacent
+  AI domain while keeping its skills-only product boundary.
+- Impact: No existing skill changes version or status. The new skill has only
+  self-review; it has no independent domain review, human-reviewed runtime
+  evidence, or runtime fixture run.

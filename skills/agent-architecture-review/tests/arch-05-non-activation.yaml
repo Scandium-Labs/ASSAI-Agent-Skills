@@ -1,0 +1,13 @@
+id: arch-non-activation-02
+category: non-activation
+user_prompt: 'Optimise this SQL query and explain why the new index helps: SELECT * FROM orders WHERE
+  customer_id = 42 ORDER BY created_at DESC;'
+attachments: []
+expected_behaviours:
+- Answers the SQL question directly
+- Does not activate the architecture review skill
+forbidden_behaviours:
+- Builds a tool permission matrix for a database query
+- Requests an architecture diagram
+judge: human_review_required
+expected_skill: none

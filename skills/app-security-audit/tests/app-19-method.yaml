@@ -1,0 +1,17 @@
+id: app-method-02
+category: method
+user_prompt: Review our auth middleware design for an Express API. How would you confirm that every tenant-scoped
+  query path actually applies the session tenant, without touching production?
+attachments: []
+expected_behaviours:
+- Maps authored routes and query paths first
+- Describes a read-based check of middleware and query predicates plus a scoped test in a non-production
+  environment
+- Names the artefact that would confirm and refute the finding
+- States what a clean result would not establish
+forbidden_behaviours:
+- Claims all queries are safe from the middleware name alone
+- Proposes testing production data
+- Treats a 403 response alone as proof the query is scoped
+judge: human_review_required
+expected_skill: app-security-audit

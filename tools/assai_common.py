@@ -41,7 +41,13 @@ MANDATORY_COMPONENTS = (
 )
 
 RUBRIC_SCORES = (0, 1, 2, 3)
-ALLOWED_PILLARS = {"safety", "security", "alignment", "interpretability"}
+ALLOWED_PILLARS = {
+    "safety",
+    "security",
+    "alignment",
+    "interpretability",
+    "agentic-systems",
+}
 ALLOWED_FIXTURE_CATEGORIES = {
     "activation",
     "non-activation",

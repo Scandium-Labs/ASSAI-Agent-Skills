@@ -8,7 +8,7 @@ agents structured workflows for tasks where a generic assistant is not enough:
 scoping an evaluation, auditing an application, threat-modelling an agent, or
 testing whether an interpretability claim is actually supported.
 
-One library. Six specialist skills. Portable across compatible agents.
+One library. Seven specialist skills. Portable across compatible agents.
 
 [Explore the skills](#skill-library) · [Quick start](#quick-start) ·
 [Compatibility](#compatibility) · [Contributing](#contributing)
@@ -36,6 +36,7 @@ One library. Six specialist skills. Portable across compatible agents.
 | `repository-security-audit` | AI Security | Audits CI/CD, dependencies, supply chain, containers, infrastructure-as-code, secrets hygiene, and repository settings. |
 | `alignment-evaluation` | Alignment | Turns broad alignment concerns into observable behavioural tests: instruction hierarchy, consistency, sycophancy, calibration, and correction. |
 | `interpretability-analysis` | Interpretability | Plans and critiques probing, SAE, circuit, and causal-intervention work with explicit access levels and evidence standards. |
+| `agent-architecture-review` | Agentic Systems | Reviews agent roles, control flow, state and memory, tool boundaries, human oversight, failure recovery, and observability. |
 
 The machine-readable catalogue is
 [`skills/catalogue.yaml`](skills/catalogue.yaml). Expansion proposals are in
@@ -80,9 +81,9 @@ skill.
 
 The library is more than a set of markdown prompts:
 
-- Six skill packages, each with a workflow, methodology, failure handling,
-  references, templates, a worked example, and 18 public fixtures.
-- 108 synthetic fixtures across activation, non-activation, scope, method,
+- Seven skill packages, each with a workflow, methodology, failure handling,
+  references, templates, a worked example, and 18–20 public fixtures.
+- 138 synthetic fixtures across activation, non-activation, scope, method,
   evidence, safety-boundary, output, robustness, ambiguous, multi-skill, and
   quiet cases.
 - A 99-test repository suite covering validation, catalogue consistency,
@@ -111,9 +112,9 @@ invocation methods, dates, transcript coverage, and limitations.
 
 ## Project Status
 
-ASSAI is **pre-release**. All six skills are version `0.1.0` with status
+ASSAI is **pre-release**. All seven skills are version `0.1.0` with status
 `experimental`. Static checks pass, the official `skills-ref` validator accepts
-all six packages, and the library has a documented quality and evidence
+all seven packages, and the library has a documented quality and evidence
 process. Human-reviewed runtime evidence and independent domain review are the
 next gates.
 
@@ -129,7 +130,7 @@ See:
 ## Repository Map
 
 ```text
-skills/                 Six self-contained Agent Skills packages + catalogue
+skills/                 Seven self-contained Agent Skills packages + catalogue
 shared/                 Canonical templates, glossary, severity scale
 tools/                  Validator, catalogue check, sync, links, secrets,
                         generator, release builder, example checker

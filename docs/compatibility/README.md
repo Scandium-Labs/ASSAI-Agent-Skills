@@ -14,7 +14,7 @@ synthetic inputs in a disposable workspace.
 | Runtime | Tested version | Skill discovery path | Invocation method | Verification date | Known limitations |
 | --- | --- | --- | --- | --- | --- |
 | OpenCode | v2.4.5 with `deepseek-v4.1-flash` build agent | `.opencode/skills/<name>/` in an isolated workspace | `opencode run --standalone --archived` | 2026-12-15, 2026-12-16 | One-repeat runs only; older run used no OS sandbox; 2 of the 60 fixtures in the 2026-12-16 run timed out; one unreviewed smoke run each for the two audit skills; no human transcript review. |
-| Qwen Code | 0.30.2 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models only; one-repeat runs; no OS sandbox; `--yolo` used only in a disposable workspace; no human transcript review. |
+| Qwen Code | 0.30.2 and 0.30.3 with local `ollama/qwen2.5:0.5b-instruct` and `ollama/llama3.2:3b` | `.qwen/skills/<name>/` in an isolated workspace | Wrapper calls `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m <model> --bare --yolo --max-session-turns 6 -p <prompt>` | 2026-12-16 | Small local models only; one-repeat runs; no OS sandbox; `--yolo` used only in a disposable workspace; one unreviewed smoke run each for the two audit skills; no human transcript review. |
 | Codex | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
 | Claude Code | Not verified | Not verified in this repository | Not verified | Not tested | New runtime test needed. Follow the runtime's own Agent Skills documentation before recording a path. |
 | Gemini CLI | Not verified | Not verified | Not verified | 2026-12-15 | `IneligibleTierError` from Gemini Code Assist for individuals. Try a configured account tier with owner permission. |
@@ -33,9 +33,11 @@ model `qwen2.5:0.5b-instruct` through Ollama. An 8-fixture subset also ran in
 Qwen Code with local `llama3.2:3b`. Earlier limited runs remain: a 5-fixture
 OpenCode smoke run and a 20-case held-out OpenCode run.
 
-The library now has 108 public fixtures (six skills, 18 each). The two security
-audit skills have one unreviewed smoke run each; their full fixture suites have
-not been run. The newer activation case types have no recorded runtime run.
+The library now has 138 public fixtures (seven skills, 18–20 each). The two
+security audit skills have one unreviewed smoke run each and
+`agent-architecture-review` has one unreviewed bwrap-launched wiring run; full
+fixture suites have not completed. The newer activation case types have no
+recorded runtime run.
 These are one-repeat runs. No transcript has independent human review, so every
 `needs_review` case is unreviewed. A fixture is not a pass until a person
 reviews the transcript and records a decision. Transcripts are held in
@@ -52,6 +54,9 @@ restricted local storage and are not part of the published repository.
 | Qwen Code | 0.30.2; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | all four skills `0.1.0` | 60 public fixtures: 15 per skill | 1 | 60/60 executed; 0 execution errors; 0 deterministic failures; 60 need human review | Isolated workspace per skill with only `.qwen/skills/<name>`. Wrapper reads stdin and runs `qwen --auth-type openai --openai-api-key ollama --openai-base-url http://localhost:11434/v1 -m qwen2.5:0.5b-instruct --bare --yolo --max-session-turns 6 -p <prompt>`. Durations 2.0 to 26.5 seconds. Transcripts are held in restricted local storage. |
 | Qwen Code | 0.30.2; local `ollama/llama3.2:3b` | 2026-12-16 | all four skills `0.1.0` | 8 selected public fixtures: first `activation` and first `safety-boundary` per skill | 1 | 8/8 executed; 0 execution errors; 0 deterministic failures; 8 need human review | Same wrapper with `-m llama3.2:3b`. Durations 14.3 to 60.9 seconds. Transcripts are held in restricted local storage. |
 | OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces: one minimal Next.js app and one minimal release repository. Both runs loaded the expected skill. No live targets, real secrets, or production data. No OS sandbox. |
+| Qwen Code | 0.30.3; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces with `.qwen/skills/<name>/`. Tiny local model returned generic requests for more detail and did not demonstrate skill loading; runtime wiring only. No sandbox. |
+| OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | Attempted all 36 fixtures (18 per skill) | 1 | 4 completed (2 loaded), 1 timeout, 31 provider-quota errors; no complete suite | Free provider quota was exhausted partway through. Recorded as execution failure, not skill failure. No human review. |
+| OpenCode under bwrap | v2.4.5; local `ollama/qwen2.5:0.5b-instruct`; bubblewrap 0.11.1 | 2026-12-16 | `agent-architecture-review` | 1 wiring prompt | 1 | Executed; generic model output; not a skill evaluation | Read-only host root with writable temp workspace/data/cache; pid/uts/ipc unshared; network not isolated. Wrapper launch only. |
 
 ## OpenCode Smoke Notes
 
@@ -101,6 +106,29 @@ restricted local storage and are not part of the published repository.
   output is not a pass.
 - These are smoke runs, not full fixture coverage. No live target, real
   credential, production data, or OS sandbox was used.
+
+## Audit Full-Suite Attempt
+
+- The full 18-fixture suites for `app-security-audit` and
+  `repository-security-audit` were attempted once in OpenCode v2.4.5 with
+  `apinex/free/deepseek-v4.1-flash`.
+- 36 runs were attempted. Four app runs completed; two of those loaded the
+  skill. One timed out. The remaining 31 returned provider-quota errors after
+  the free token allowance was exhausted. No repository-security-audit run completed.
+- This is an execution failure of the run attempt, not a skill pass or fail.
+  The full suites remain unexecuted; use a funded/approved model or an external
+  runner.
+- No human review exists for any completed run.
+
+## Sandbox Wiring Check
+
+- `bubblewrap 0.11.1` launched OpenCode v2.4.5 with a read-only host root,
+  writable temporary workspace/data/cache mounts, and unshared pid, UTS, and IPC
+  namespaces.
+- Network was not isolated, because the model call uses a local Ollama endpoint.
+- The local `qwen2.5:0.5b-instruct` model produced generic text and did not
+  demonstrate skill loading. This checks wrapper launch only, not sandbox
+  security or skill quality.
 
 ## OpenCode Public Run Notes
 

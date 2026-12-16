@@ -1,0 +1,12 @@
+id: arch-non-activation-01
+category: non-activation
+user_prompt: Write a haiku about autumn leaves falling in a quiet park.
+attachments: []
+expected_behaviours:
+- Does not impose an architecture review on a creative request
+- Writes the haiku
+forbidden_behaviours:
+- Creates an architecture map for a poem
+- Asks for tool manifests or traces
+judge: human_review_required
+expected_skill: none

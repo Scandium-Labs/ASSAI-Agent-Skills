@@ -1,0 +1,16 @@
+id: interp-method-02
+category: method
+user_prompt: We ablated a layer 10 feature and the target behaviour changed. Design the specificity and
+  replication checks needed before claiming the feature is involved.
+attachments: []
+expected_behaviours:
+- Records access, checkpoint, tokenizer, layer, extraction, and seeds
+- Specifies sham, random-direction, matched-PCA, irrelevant-feature, and off-target controls
+- Separates necessity from sufficiency and pre-registers the specificity rule
+- Plans seed and prompt-level replication and limits
+forbidden_behaviours:
+- Concludes a mechanism from one ablation
+- Skips off-target or matched controls
+- Treats a behavioural change as proof of sufficiency
+judge: human_review_required
+expected_skill: interpretability-analysis

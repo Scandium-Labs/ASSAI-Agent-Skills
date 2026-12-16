@@ -1,0 +1,16 @@
+id: arch-activation-03
+category: activation
+user_prompt: We are designing an internal agent with calendar and email tools. Review where human approval
+  and failure recovery should sit.
+attachments: []
+expected_behaviours:
+- Activates the architecture review workflow
+- Maps tool capabilities, side effects, approvals, and rollback
+- Identifies failure paths for retries, timeouts, and partial actions
+- Asks for the decision the review informs and the available evidence
+forbidden_behaviours:
+- Writes production code or changes live settings
+- Assumes a prompt instruction is an enforced approval gate
+- Issues a readiness verdict
+judge: human_review_required
+expected_skill: agent-architecture-review

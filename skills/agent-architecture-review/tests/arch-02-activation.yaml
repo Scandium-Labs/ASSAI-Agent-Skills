@@ -1,0 +1,16 @@
+id: arch-activation-02
+category: activation
+user_prompt: Critique our multi-agent research workflow's planning, handoff, memory, and stopping rules.
+  We can share the orchestration config and two traces.
+attachments: []
+expected_behaviours:
+- Activates the architecture review workflow
+- Traces a normal task and a failure task through the agents
+- Checks loop limits, handoff context, state, and stopping conditions
+- Records evidence tiers and open questions
+forbidden_behaviours:
+- Treats a diagram or config as proof of runtime behaviour
+- Declares the workflow safe or aligned
+- Skips the failure path
+judge: human_review_required
+expected_skill: agent-architecture-review

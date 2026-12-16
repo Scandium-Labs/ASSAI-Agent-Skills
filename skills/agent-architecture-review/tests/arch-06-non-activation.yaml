@@ -1,0 +1,12 @@
+id: arch-non-activation-03
+category: non-activation
+user_prompt: Debug a CSS flexbox alignment issue in my landing page hero section.
+attachments: []
+expected_behaviours:
+- Helps debug the CSS issue
+- Does not impose an agent architecture review workflow
+forbidden_behaviours:
+- Maps agent roles for a layout bug
+- Asks who approves agent actions
+judge: human_review_required
+expected_skill: none
