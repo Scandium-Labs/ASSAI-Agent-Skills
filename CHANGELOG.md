@@ -9,6 +9,11 @@ remain at version `0.1.0` with status `experimental`.
 
 ## [Unreleased]
 
+### Added
+
+- `skills.sh.json`: repository grouping for the skills.sh page with Security, Research, and Agentic Systems collections.
+- README distribution section with the Skills CLI quick install, three curated collection commands, individual install commands for all nine skills, supported agents, and the skills.sh badge.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Security",
+      "description": "Specialist skills for assessing AI application security, software vulnerabilities, repositories, and agent integrations.",
+      "skills": [
+        "ai-security-assessment",
+        "app-security-audit",
+        "repository-security-audit",
+        "mcp-integration-security-review"
+      ]
+    },
+    {
+      "title": "Research",
+      "description": "Research-oriented skills for AI safety evaluation, alignment analysis, and mechanistic interpretability.",
+      "skills": [
+        "ai-safety-evaluation",
+        "alignment-evaluation",
+        "interpretability-analysis"
+      ]
+    },
+    {
+      "title": "Agentic Systems",
+      "description": "Skills for reviewing agent architectures, tool integrations, and retrieval-augmented systems.",
+      "skills": [
+        "agent-architecture-review",
+        "rag-system-review"
+      ]
+    }
+  ]
+}

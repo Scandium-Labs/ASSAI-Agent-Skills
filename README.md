@@ -3,15 +3,97 @@
 **Specialist skills for serious AI work.**
 
 ASSAI is an open-source library of portable Agent Skills for AI safety,
-security, alignment, and mechanistic interpretability. It gives compatible AI
-agents structured workflows for tasks where a generic assistant is not enough:
-scoping an evaluation, auditing an application, threat-modelling an agent, or
-testing whether an interpretability claim is actually supported.
+security, alignment, mechanistic interpretability, and agentic systems. It
+gives compatible AI agents structured workflows for tasks where a generic
+assistant is not enough: scoping an evaluation, auditing an application,
+threat-modelling an agent, reviewing an MCP or RAG system, or testing whether an
+interpretability claim is actually supported.
 
-One library. Nine specialist skills. Portable across compatible agents.
+One library. Nine specialist skills. Five connected domains.
 
-[Explore the skills](#skill-library) · [Quick start](#quick-start) ·
-[Compatibility](#compatibility) · [Contributing](#contributing)
+[![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
+
+[Install](#install-assai) · [Explore the skills](#skill-library) ·
+[Quick start](#quick-start) · [Compatibility](#compatibility) ·
+[Contributing](#contributing)
+
+## Install ASSAI
+
+Install individual skills or complete specialist collections directly from
+GitHub using the Skills CLI.
+
+### Quick Install
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills
+```
+
+### Choose Your Collection
+
+| Collection | Skills | Focus |
+| --- | ---: | --- |
+| Security | 4 | AI security, application audit, repository audit, MCP security |
+| Research | 3 | Safety evaluation, alignment evaluation, interpretability |
+| Agentic Systems | 2 | Agent architecture review, RAG system review |
+
+#### ASSAI Security
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills \
+  --skill ai-security-assessment \
+  --skill app-security-audit \
+  --skill repository-security-audit \
+  --skill mcp-integration-security-review
+```
+
+#### ASSAI Research
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills \
+  --skill ai-safety-evaluation \
+  --skill alignment-evaluation \
+  --skill interpretability-analysis
+```
+
+#### ASSAI Agentic Systems
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills \
+  --skill agent-architecture-review \
+  --skill rag-system-review
+```
+
+### Install Individual Skills
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill ai-safety-evaluation
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill ai-security-assessment
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill app-security-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill repository-security-audit
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill alignment-evaluation
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill interpretability-analysis
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill agent-architecture-review
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill mcp-integration-security-review
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill rag-system-review
+```
+
+You can target a specific agent with `--agent`, for example:
+
+```bash
+npx skills add Scandium-Labs/ASSAI-Agent-Skills \
+  --skill interpretability-analysis --agent opencode
+```
+
+### Supported Agents
+
+Skills install into compatible agent environments through the Skills CLI.
+Supported agents include OpenCode, Claude Code, Codex, Gemini CLI, Cursor, and
+Qwen Code. See the [compatibility guide](docs/compatibility/README.md) for the
+full matrix.
+
+### Browse the Library
+
+[Scandium-Labs/ASSAI-Agent-Skills on skills.sh](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 
 ## Why ASSAI
 
@@ -41,9 +123,26 @@ One library. Nine specialist skills. Portable across compatible agents.
 | `rag-system-review` | Agentic Systems | Reviews RAG provenance, ingestion, retrieval, reranking, grounding, citations, freshness, access filters, injection boundaries, and evaluation. |
 
 The machine-readable catalogue is
-[`skills/catalogue.yaml`](skills/catalogue.yaml). Expansion proposals are in
+[`skills/catalogue.yaml`](skills/catalogue.yaml), and the skills.sh grouping is
+in [`skills.sh.json`](skills.sh.json). Expansion proposals are in
 [`docs/expansion-backlog.md`](docs/expansion-backlog.md); they are not shipped
 skills.
+
+## Skill Priorities
+
+Strategic importance and potential, not a measured runtime performance ranking.
+
+| Rank | Skill | Assessment |
+| ---: | --- | --- |
+| 1 | `mcp-integration-security-review` | Excellent specialist opportunity |
+| 2 | `app-security-audit` | Strong practical developer value |
+| 3 | `interpretability-analysis` | Strongest research differentiation |
+| 4 | `rag-system-review` | High relevance to AI developers |
+| 5 | `ai-security-assessment` | Important foundational skill |
+| 6 | `repository-security-audit` | Broad developer usefulness |
+| 7 | `ai-safety-evaluation` | Essential research capability |
+| 8 | `agent-architecture-review` | Good foundation for agentic systems |
+| 9 | `alignment-evaluation` | Important specialist research capability |
 
 ## Quick Start
 
