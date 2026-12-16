@@ -14,7 +14,7 @@ safety. ASSAI is a skill library, not an evaluation platform, runtime, or hosted
 service; see [PROJECT_SCOPE.md](PROJECT_SCOPE.md) (D-023, D-024).
 
 Do not compete on the number of skills. Compete on the quality of each skill.
-New skills wait until the four existing skills meet the common quality standard.
+New skills wait until the existing skills meet the common quality standard.
 
 ## Milestones
 

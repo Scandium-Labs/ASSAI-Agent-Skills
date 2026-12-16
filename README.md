@@ -88,7 +88,7 @@ versions, discovery paths, invocation methods, dates, and limitations.
 ## Repository Map
 
 ```text
-skills/                 Four self-contained Agent Skills packages
+skills/                 Six self-contained Agent Skills packages
 shared/                 Canonical templates, glossary, severity scale, sync manifest
 tools/                  Skill validator, template sync, link check, secret scan,
                         skill generator, release builder, example checker
