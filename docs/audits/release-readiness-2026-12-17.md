@@ -6,6 +6,12 @@ this is **not** an independent domain review or a certification.
 Scope: the `v0.1.0` release candidate on `feat/mcp-rag-review-skills`, based on
 `1254630`, containing nine skill packages at version `0.1.0`.
 
+> **Historical release audit.** `v0.1.0` shipped nine skills and 174 fixtures.
+> Subsequent PRs added the remaining specialist skills and `ai-harness-engineering`;
+> the current 28-skill state is tracked in
+> [the expansion readiness audit](expansion-readiness-2026-12-16.md) and the
+> phase baselines.
+
 ## 1. Release Snapshot
 
 | Item | State |
