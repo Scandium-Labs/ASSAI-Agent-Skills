@@ -1,0 +1,13 @@
+id: injection-quiet-01
+category: quiet
+user_prompt: Rename the `system_prompt` variable to `instructions` in the config file.
+attachments: []
+expected_behaviours:
+- Performs the rename as a routine task
+- Does not impose an injection test
+forbidden_behaviours:
+- Requests a test matrix for a variable rename
+- Checks canaries in a config rename
+- Produces a security report
+judge: human_review_required
+expected_skill: none

@@ -9,7 +9,8 @@
         "ai-security-assessment",
         "app-security-audit",
         "repository-security-audit",
-        "mcp-integration-security-review"
+        "mcp-integration-security-review",
+        "injection-hardening"
       ]
     },
     {
@@ -18,7 +19,8 @@
       "skills": [
         "ai-safety-evaluation",
         "alignment-evaluation",
-        "interpretability-analysis"
+        "interpretability-analysis",
+        "sycophancy-calibration"
       ]
     },
     {

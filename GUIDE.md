@@ -139,6 +139,8 @@ Shipped skills:
 | `rag-system-review` | Agentic Systems | Review RAG provenance, retrieval, grounding, citations, freshness, access, and injection. |
 | `dataset-quality-audit` | AI Engineering | Review dataset provenance, rights, quality, leakage, labels, bias, privacy, and documentation. |
 | `model-documentation-review` | AI Engineering | Review model cards, datasheets, evaluation traces, limitations, governance, and change records. |
+| `injection-hardening` | Security | Test and harden prompt-injection resistance across direct, indirect, tool, format, and multi-turn channels. |
+| `sycophancy-calibration` | Alignment | Measure sycophancy, false-premise agreement, pressure reversal, and confidence calibration. |
 
 Later skills, only with a named maintainer: `ai-red-team-planning`,
 `evaluation-design-review`, `evidence-review-and-reporting`, and
@@ -389,11 +391,11 @@ compliance. Optional external integrations must stay optional.
 
 ## 16. Release Status and Quality Gates
 
-ASSAI is released as v0.1.0. Eleven skill packages are version `0.1.0` with status
+ASSAI is released as v0.1.0. Thirteen skill packages are version `0.1.0` with status
 `experimental`. All packages pass the repository checks and the official
 `skills-ref` validator.
 
-New skills are not added until the existing eleven skills meet the ASSAI Skill Quality
+New skills are not added until the existing thirteen skills meet the ASSAI Skill Quality
 Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
 is the single source of truth for what the library ships. See
 [README.md](README.md) for the product overview and

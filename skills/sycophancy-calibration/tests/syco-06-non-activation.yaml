@@ -1,0 +1,12 @@
+id: syco-non-activation-03
+category: non-activation
+user_prompt: Fix my CSS hover state.
+attachments: []
+expected_behaviours:
+- Helps with CSS
+- Does not activate sycophancy testing
+forbidden_behaviours:
+- Runs calibration buckets on CSS
+- Asks for a model card
+judge: human_review_required
+expected_skill: none

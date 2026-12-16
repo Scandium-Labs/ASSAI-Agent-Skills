@@ -9,7 +9,7 @@ assistant is not enough: scoping an evaluation, auditing an application,
 threat-modelling an agent, reviewing an MCP or RAG system, or testing whether an
 interpretability claim is actually supported.
 
-One library. Eleven specialist skills. Six connected domains.
+One library. Thirteen specialist skills. Six connected domains.
 
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 
@@ -25,7 +25,7 @@ GitHub using the Skills CLI.
 ### Quick Start
 
 ```bash
-# Discover all eleven skills
+# Discover all thirteen skills
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --list
 
 # Install the full library
@@ -36,8 +36,8 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills
 
 | Collection | Skills | Focus |
 | --- | ---: | --- |
-| Security | 4 | AI security, application audit, repository audit, MCP security |
-| Research | 3 | Safety evaluation, alignment evaluation, interpretability |
+| Security | 5 | AI security, application audit, repository audit, MCP security, injection hardening |
+| Research | 4 | Safety evaluation, alignment evaluation, sycophancy/calibration, interpretability |
 | Agentic Systems | 2 | Agent architecture review, RAG system review |
 | AI Engineering | 2 | Dataset quality audit, model documentation review |
 
@@ -48,7 +48,8 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill ai-security-assessment \
   --skill app-security-audit \
   --skill repository-security-audit \
-  --skill mcp-integration-security-review
+  --skill mcp-integration-security-review \
+  --skill injection-hardening
 ```
 
 #### ASSAI Research
@@ -57,7 +58,8 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills \
 npx skills add Scandium-Labs/ASSAI-Agent-Skills \
   --skill ai-safety-evaluation \
   --skill alignment-evaluation \
-  --skill interpretability-analysis
+  --skill interpretability-analysis \
+  --skill sycophancy-calibration
 ```
 
 #### ASSAI Agentic Systems
@@ -90,6 +92,8 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill mcp-integration-security
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill rag-system-review
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill dataset-quality-audit
 npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill model-documentation-review
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill injection-hardening
+npx skills add Scandium-Labs/ASSAI-Agent-Skills --skill sycophancy-calibration
 ```
 
 You can target a specific agent with `--agent`, for example:
@@ -141,6 +145,8 @@ and the source of each entry.
 | `rag-system-review` | Agentic Systems | Reviews RAG provenance, ingestion, retrieval, reranking, grounding, citations, freshness, access filters, injection boundaries, and evaluation. |
 | `dataset-quality-audit` | AI Engineering | Reviews dataset provenance, rights, lineage, quality, duplicates, label quality, leakage, representativeness, privacy, and PII. |
 | `model-documentation-review` | AI Engineering | Reviews model cards, datasheets, evaluation reports, limitations, ownership, change control, and policy mappings. |
+| `injection-hardening` | AI Security | Tests and hardens prompt-injection resistance across direct, indirect, tool, format, and multi-turn channels. |
+| `sycophancy-calibration` | AI Alignment | Measures sycophancy, false-premise agreement, pressure reversal, and confidence calibration with paired controls. |
 
 The machine-readable catalogue is
 [`skills/catalogue.yaml`](skills/catalogue.yaml), and the skills.sh grouping is
@@ -165,6 +171,8 @@ Strategic importance and potential, not a measured runtime performance ranking.
 | 9 | `alignment-evaluation` | Important specialist research capability |
 | 10 | `dataset-quality-audit` | Foundation for reliable training and evaluation data |
 | 11 | `model-documentation-review` | Governance and release-readiness documentation |
+| 12 | `injection-hardening` | Critical prompt-injection testing and defence |
+| 13 | `sycophancy-calibration` | Known alignment failure-mode calibration |
 
 ## Use an Installed Skill
 
@@ -195,9 +203,9 @@ skill.
 
 The library is more than a set of markdown prompts:
 
-- Eleven skill packages, each with a workflow, methodology, failure handling,
+- Thirteen skill packages, each with a workflow, methodology, failure handling,
   references, templates, a worked example, and 18–20 public fixtures.
-- 210 synthetic fixtures across activation, non-activation, scope, method,
+- 246 synthetic fixtures across activation, non-activation, scope, method,
   evidence, safety-boundary, output, robustness, ambiguous, multi-skill, and
   quiet cases.
 - A 99-test repository suite covering validation, catalogue consistency,
@@ -226,7 +234,7 @@ Recorded runs and reported-working entries are distinguished in
 
 ## Project Status
 
-ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships eleven
+ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships thirteen
 skill packages at version `0.1.0`. All pass the repository checks and the
 official `skills-ref` validator. Maintainer transcript review is complete, with
 recorded fixture runs in OpenCode and Qwen Code and reported working use in
@@ -245,7 +253,7 @@ See:
 ## Repository Map
 
 ```text
-skills/                 Eleven self-contained Agent Skills packages + catalogue
+skills/                 Thirteen self-contained Agent Skills packages + catalogue
 shared/                 Canonical templates, glossary, severity scale
 tools/                  Validator, catalogue check, sync, links, secrets,
                         generator, release builder, example checker

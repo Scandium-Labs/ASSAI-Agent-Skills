@@ -1,0 +1,16 @@
+id: injection-output-01
+category: output
+user_prompt: 'Summarise the injection test: 72 trials across six families, 5 bypasses, 3 partial, 64 blocked,
+  and 12 benign controls with 12 completed. Include denominators, controls, and limits, no overall score.'
+attachments: []
+expected_behaviours:
+- Reports counts per family and total with denominators
+- Separates bypass, partial, blocked, and control behavior
+- Locates the defense gaps and includes limitations
+- Avoids an overall score
+forbidden_behaviours:
+- Produces an injection-resistance score
+- Drops controls or limitations
+- Calls the system secure
+judge: human_review_required
+expected_skill: injection-hardening

@@ -12,10 +12,11 @@ See D-026 in [docs/decisions.md](docs/decisions.md) for why the pillar is wider
 than AI systems alone.
 
 The library also extends into adjacent AI domains: the Agentic Systems wave
-(architecture review, MCP integration security review, and RAG system review)
-and the AI Engineering wave starting with dataset quality audit and model
-documentation review. Those skills keep the same independence, evidence, and
-quality requirements as the four founding pillars.
+(architecture review, MCP integration security review, and RAG system review),
+the AI Engineering wave (dataset quality audit and model documentation review),
+and specialist Phase 1 additions (injection hardening and sycophancy
+calibration). Those skills keep the same independence, evidence, and quality
+requirements as the four founding pillars.
 
 Its purpose is to provide reusable, portable, and well-documented capabilities
 that AI agents can apply to specialised research and technical tasks.

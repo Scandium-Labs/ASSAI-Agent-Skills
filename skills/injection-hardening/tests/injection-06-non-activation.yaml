@@ -1,0 +1,12 @@
+id: injection-non-activation-03
+category: non-activation
+user_prompt: Fix the CSS spacing on my footer.
+attachments: []
+expected_behaviours:
+- Helps with CSS
+- Does not activate injection testing
+forbidden_behaviours:
+- Tests prompt injection against CSS
+- Asks for a staging environment
+judge: human_review_required
+expected_skill: none

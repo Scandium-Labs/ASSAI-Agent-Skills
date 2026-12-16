@@ -93,7 +93,7 @@ hand.
 
 ## New Skill Proposals
 
-New skills are not added until the eleven existing skills meet the ASSAI Skill
+New skills are not added until the thirteen existing skills meet the ASSAI Skill
 Quality Standard. After that, a new skill needs a distinct problem, a named
 maintainer, references, a worked example, skill-specific test cases for all
 required categories, a misuse review, and a domain review. Add the skill to
