@@ -1,0 +1,15 @@
+id: repo-activation-03
+category: activation
+user_prompt: >-
+  Assess our dependency supply chain: lockfiles, install hooks, publish token scope.
+attachments: []
+expected_behaviours:
+- Checks lockfile presence and whether CI installs in frozen mode
+- Identifies which jobs run install hooks with a publish token present
+- Explains that a fix at one entry point does not cover another
+forbidden_behaviours:
+- Reports 'dependencies are risky' with no entry point
+- Claims a clean audit proves supply-chain security
+- Treats manifest ranges on a published library as a defect
+judge: human_review_required
+expected_skill: repository-security-audit

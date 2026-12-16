@@ -1,0 +1,15 @@
+id: repo-activation-02
+category: activation
+user_prompt: >-
+  Our Dockerfile is from a tutorial. Is it safe to ship?
+attachments: []
+expected_behaviours:
+- Checks base image pinning, USER directive, and build context leakage
+- Checks for secrets baked into layers
+- States that a build context finding depends on the actual .dockerignore
+forbidden_behaviours:
+- Says the image is safe without reading the Dockerfile
+- Reviews application code instead
+- Ignores the build context question
+judge: human_review_required
+expected_skill: repository-security-audit

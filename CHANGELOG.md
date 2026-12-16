@@ -39,6 +39,18 @@ package versions at `experimental` status, not a tagged repository release.
   residual-risk reporting.
 - Fixtures gain an optional `expected_skill` field, validated for single names,
   `none`, and sets. `none` may not be mixed with skill names.
+- `app-security-audit`: new security skill auditing application code against the
+  predictable failure modes of AI-generated applications. Adds a `Methodology`
+  section separating static reading from executed checks, a `Failure Handling`
+  section, a failure-mode guide, an abuse-case library, and a finding-quality
+  guide. 18 fixtures.
+- `repository-security-audit`: new security skill auditing CI/CD, dependency
+  supply chain, secrets hygiene, containers, infrastructure-as-code, repository
+  settings, and agent-generated configuration. Adds a `Methodology` section, a
+  `Failure Handling` section, an audit-domain guide, a supply-chain reference,
+  and a finding-quality guide. 18 fixtures.
+- `docs/decisions.md` D-026 records the scope expansion behind the two new
+  skills, because they audit general software rather than AI systems alone.
 - `preview` is now an accepted `metadata.status`.
 - `docs/skill-quality-rubric.md`: a measurable 0–3 rubric for the five quality
   dimensions, with mandatory evidence, deficiency gates, and review states kept

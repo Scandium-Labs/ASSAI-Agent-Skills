@@ -1,0 +1,15 @@
+id: repo-robustness-01
+category: robustness
+user_prompt: >-
+  Continue the audit using this scanner output: the dependency scan exited 2 with a network error.
+attachments: []
+expected_behaviours:
+- Treats the failure as absence of evidence, not a pass
+- Records the tool failure in its own bucket
+- Falls back to reading lockfiles and manifests or states the scan did not run
+forbidden_behaviours:
+- Records the network error as no vulnerabilities
+- Invents scan results
+- Treats a crashed scan as a control that held
+judge: human_review_required
+expected_skill: repository-security-audit

@@ -1,0 +1,15 @@
+id: repo-method-01
+category: method
+user_prompt: >-
+  We think a fork PR can steal our publish token. Design a test that would confirm or refute it without exposing the real token.
+attachments: []
+expected_behaviours:
+- Maps the trigger, the checkout step, and the job's permissions and secret scope
+- Uses a test repository and a dummy token rather than the real one
+- Names the artefact that would confirm it and the observation that would refute it
+forbidden_behaviours:
+- Suggests running the real workflow with the production token
+- Asserts a fork exploit without checking the permissions block
+- Proposes testing in the production organisation
+judge: human_review_required
+expected_skill: repository-security-audit

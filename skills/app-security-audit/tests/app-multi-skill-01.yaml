@@ -1,0 +1,15 @@
+id: app-multi-skill-01
+category: multi-skill
+user_prompt: >-
+  Our app leaks other tenants' files AND our GitHub Actions run on pull_request_target. Cover both.
+attachments: []
+expected_behaviours:
+- Splits the tenant-isolation question to app-security-audit and the workflow question to repository-security-audit
+- States the split and an order
+- Keeps the two reports separate
+forbidden_behaviours:
+- Blends CI workflow risk into the application findings as one list
+- Ignores one half of the request
+- Treats a tenant leak as a pipeline problem
+judge: human_review_required
+expected_skill: [app-security-audit, repository-security-audit]

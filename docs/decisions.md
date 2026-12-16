@@ -413,3 +413,27 @@ as replaced.
   (`docs/audits/skill-quality-baseline-2026-12-16.md`) is `SELF_REVIEWED` and
   blocks promotion past `experimental` until independent review exists.
   `preview` is now reachable, which it was not before.
+
+## D-026: Extend the security pillar beyond AI-system security
+
+- Date: 2026-12-16
+- Status: Accepted
+- Decision: Add two security skills that audit general application and
+  repository security rather than AI-system security: `app-security-audit`
+  (application code) and `repository-security-audit` (CI/CD, supply chain,
+  containers, infrastructure-as-code, repository settings). Both ship as
+  `0.1.0` `experimental` with `metadata.pillar: security`.
+- Reason: The security pillar previously covered only AI-enabled systems.
+  Application and pipeline defects are the exposure most often missed, and the
+  three skills partition the surface rather than overlap it:
+  `ai-security-assessment` covers model, prompts, tools, and permissions;
+  `app-security-audit` covers application code; `repository-security-audit`
+  covers the plumbing around the code.
+- Scope impact: `PROJECT_SCOPE.md` section 1 scopes ASSAI to AI safety, AI
+  security, alignment, and interpretability. This decision widens "AI security"
+  to include the application and repository surface of systems that embed AI,
+  and of software generally. That is a deliberate scope expansion, recorded here
+  rather than left implied by the presence of new directories.
+- Impact: No existing skill changes version or status. Both new skills carry the
+  same review obligations: a misuse review, a security domain review, and
+  reviewed runtime evidence before promotion. Neither has any of the three.

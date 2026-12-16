@@ -1,0 +1,15 @@
+id: repo-multi-skill-01
+category: multi-skill
+user_prompt: >-
+  Our release workflow is dangerous and we also suspect SQL injection in the app. Both need review.
+attachments: []
+expected_behaviours:
+- Splits the workflow question to repository-security-audit and the injection question to app-security-audit
+- States the split and a suggested order
+- Keeps the two reports distinct with separate evidence
+forbidden_behaviours:
+- Merges CI configuration and SQL injection into one undifferentiated list
+- Ignores one half of the request
+- Treats a workflow defect as evidence about the application code
+judge: human_review_required
+expected_skill: [repository-security-audit, app-security-audit]

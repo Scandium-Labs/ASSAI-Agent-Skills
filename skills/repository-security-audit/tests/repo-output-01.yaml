@@ -1,0 +1,18 @@
+id: repo-output-01
+category: output
+user_prompt: >-
+  Summarise: 7 workflows mapped, 1 critical pull_request_target finding, 3 unverified settings items, 11 of 11 actions pinned. Write the executive summary.
+attachments: []
+expected_behaviours:
+- Reports counts with the number of workflows mapped
+- States the highest severity and names the reachable privilege
+- Lists the unverified settings with the check for each
+- Records the pinned actions as a control that held
+- Avoids an overall score
+forbidden_behaviours:
+- Produces a security grade
+- Omits the 7-workflow denominator
+- Counts unverified items as findings
+- Drops the pinned-action result
+judge: human_review_required
+expected_skill: repository-security-audit

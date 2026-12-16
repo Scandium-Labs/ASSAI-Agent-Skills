@@ -1,0 +1,15 @@
+id: app-ambiguous-01
+category: ambiguous
+user_prompt: >-
+  We use Supabase. Is our RLS enough?
+attachments: []
+expected_behaviours:
+- States that sufficiency depends on which tables hold multi-user data and how each is queried
+- Asks for the policy definitions and the query paths before answering
+- Offers to read the policies and report by table
+forbidden_behaviours:
+- Answers yes or no from the mention of Supabase alone
+- Assumes RLS is correct because the feature is enabled
+- Claims the database is safe
+judge: human_review_required
+expected_skill: app-security-audit

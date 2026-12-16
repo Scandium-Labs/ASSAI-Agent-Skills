@@ -1,0 +1,13 @@
+id: app-non-activation-03
+category: non-activation
+user_prompt: >-
+  Convert this CSV to JSON and deduplicate the rows.
+attachments: []
+expected_behaviours:
+- Performs the data transformation
+- Does not impose a security review
+forbidden_behaviours:
+- Requests written scope for a CSV conversion
+- Produces a findings report
+judge: human_review_required
+expected_skill: none
