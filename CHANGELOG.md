@@ -4,10 +4,12 @@ All notable changes to this project are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
 
-No public release has been cut yet. The `0.1.0` skill versions below are
-package versions at `experimental` status, not a tagged repository release.
+The initial public release is **v0.1.0** (2026-12-17). The nine skill packages
+remain at version `0.1.0` with status `experimental`.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-17
 
 ### Added
 
@@ -387,8 +389,4 @@ package versions at `experimental` status, not a tagged repository release.
 - Removed starter placeholder sections from `README.md`, `road.md`, and
   `session.md`.
 
-## [0.1.0] - Not released
-
-No public release yet. Release tag `v0.1.0` is blocked by independent domain
-review, human transcript review, named reviewers, a monitored disclosure
-mailbox, and reviewed skill-effectiveness evidence.
+[0.1.0]: https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.1.0

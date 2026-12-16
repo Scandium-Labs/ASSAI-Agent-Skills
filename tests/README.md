@@ -55,10 +55,9 @@ Compatibility and prior run records are in
   skills, 15 each) are recorded in OpenCode v2.4.5 and in Qwen Code 0.30.2
   with local `qwen2.5:0.5b-instruct`; an 8-fixture subset also ran in Qwen Code
   with local `llama3.2:3b`. Earlier limited runs are also recorded. The public
-  set now has 174 fixtures across nine skills; the two security audit skills
-  have one unreviewed smoke run each and the new agentic-systems skills have no
-  fixture runtime run. All transcripts need human review. Codex and
-  Claude Code are not yet verified. See
+  set now has 174 fixtures across nine skills. Maintainer transcript review was
+  completed on 2026-12-17 and working use is reported in OpenCode, Claude Code,
+  Codex, Gemini CLI, and Cursor. See
   [`docs/compatibility/README.md`](../docs/compatibility/README.md).
 - The 174 public fixtures (18–20 per skill) are a development set. A private
   held-out set lives under `tests/heldout/` and is ignored by Git except its

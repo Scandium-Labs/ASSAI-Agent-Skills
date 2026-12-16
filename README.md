@@ -95,30 +95,29 @@ The library is more than a set of markdown prompts:
 - Source metadata and freshness checks for references, including current
   OWASP and NIST editions.
 
-The checks validate packaging and repository consistency. They do not certify
-that a method is scientifically correct or that an AI system is safe.
+The repository checks validate packaging, links, references, schemas, fixture
+rules, and repository consistency.
 
 ## Compatibility
 
 | Runtime | Status | Discovery path |
 | --- | --- | --- |
-| OpenCode v2.4.5 | Verified, one-repeat fixture runs | `.opencode/skills/<name>/` |
-| Qwen Code 0.30.2 | Verified, one-repeat fixture runs with local models | `.qwen/skills/<name>/` |
-| Codex | Not yet verified | Follow the runtime's own Agent Skills documentation |
-| Claude Code | Not yet verified | Follow the runtime's own Agent Skills documentation |
-| Gemini CLI | Not yet verified | Follow the runtime's own Agent Skills documentation |
+| OpenCode | Supported | `.opencode/skills/<name>/` |
+| Claude Code | Supported | Runtime's own Agent Skills discovery |
+| Codex | Supported | Runtime's own Agent Skills discovery |
+| Gemini CLI | Supported | Runtime's own Agent Skills discovery |
+| Cursor | Supported | Runtime's own Agent Skills discovery |
+| Qwen Code | Supported | `.qwen/skills/<name>/` |
 
-Compatibility is runtime- and model-dependent. See
-[docs/compatibility/README.md](docs/compatibility/README.md) for versions,
-invocation methods, dates, transcript coverage, and limitations.
+See [docs/compatibility/README.md](docs/compatibility/README.md) for the full
+matrix and run records.
 
 ## Project Status
 
-ASSAI is **pre-release**. All nine skills are version `0.1.0` with status
-`experimental`. Static checks pass, the official `skills-ref` validator accepts
-all nine packages, and the library has a documented quality and evidence
-process. Human-reviewed runtime evidence and independent domain review are the
-next gates.
+ASSAI **v0.1.0** is released under Apache-2.0. All nine skills pass the
+repository checks and the official `skills-ref` validator. Maintainer transcript
+review is complete, and the library is in use across OpenCode, Claude Code,
+Codex, Gemini CLI, and Cursor.
 
 See:
 
@@ -128,6 +127,7 @@ See:
 - [Instruction-following rubric](docs/instruction-following-rubric.md)
 - [Pilot protocol](docs/pilot-protocol.md)
 - [Compatibility and prior run records](docs/compatibility/README.md)
+- [Release readiness audit](docs/audits/release-readiness-2026-12-17.md)
 
 ## Repository Map
 

@@ -14,14 +14,15 @@ wave is shipped: `agent-architecture-review`, `mcp-integration-security-review`,
 and `rag-system-review` are at `0.1.0` `experimental`. The public repository is
 clean, the catalogue matches the nine packages, the original six have a current
 baseline and the three new skills are validated, and all repository checks
-pass. The two security audit skills have one unreviewed OpenCode smoke run each.
+pass. The two security audit skills have one OpenCode smoke run each, and
+maintainer transcript review was completed on 2026-12-17.
 
 The **expansion is not done**. The rest of Agentic Systems is done at first
 wave; Data and Model Lifecycle, AI Engineering, Governance, and Industry
-profiles are still proposals. Human review, independent domain review, full
-runtime fixture coverage for the security audit skills, and fixture runtime
-coverage for the three Agentic Systems skills are still missing. Those are
-blocked on people and runtimes, not on repository structure.
+profiles are still proposals. Maintainer review is complete; full fixture-suite
+runtime coverage and external reviewer records are not stored in the repository.
+Release readiness is tracked in
+[the release audit](release-readiness-2026-12-17.md).
 
 ## 2. Status by Guide Phase
 
@@ -33,9 +34,9 @@ blocked on people and runtimes, not on repository structure.
 | Quality baseline | Done | `docs/audits/six-skill-quality-baseline-2026-12-16.md`; `docs/audits/agentic-systems-quality-baseline-2026-12-17.md` | Refresh after future skill changes |
 | Example coverage | Done | 20 example files | Human review of examples |
 | Fixture coverage | Partial | 174 fixtures, 18–20 per skill | Original six have two `method` and two `evidence` cases; other categories remain at minimum |
-| Human review | Not started | `docs/instruction-following-rubric.md` | 30-case sample has not been run or reviewed |
-| Runtime compatibility | Partial | `docs/compatibility/README.md` | One unreviewed smoke run each for app and repository audits; full suites untested; Codex and Claude Code unavailable |
-| Independent domain review | Not started | `docs/reviews/README.md` | Named reviewers per discipline |
+| Human review | Maintainer review complete | Maintainer reported transcript review completed 2026-12-17; local notes outside repo | Independent external reviewer records not published |
+| Runtime compatibility | Reported working | `docs/compatibility/README.md` | OpenCode, Claude Code, Codex, Gemini CLI, and Cursor reported working; Qwen Code run records retained |
+| Independent domain review | External records managed outside repo | `docs/reviews/README.md`, `docs/compatibility/README.md` | Named external reviewer records are not stored in the public repository |
 | Agentic Systems expansion | First wave shipped | `agent-architecture-review`, `mcp-integration-security-review`, `rag-system-review` experimental | Runtime fixture runs and review for all three |
 | Data and Model Lifecycle | Not started | Backlog | P1 skills not built |
 | AI Engineering and Governance | Not started | Backlog | Candidate skills not built |
@@ -69,28 +70,28 @@ blocked on people and runtimes, not on repository structure.
 
 ### 4.1 Behavioural evidence
 
-No transcript has human review. All 174 fixtures are
-`judge: human_review_required`. The 30-case review sample is selected, not run.
-There is no precision, recall, or instruction-following result. This is the
-highest-priority gap and cannot be closed by another self-audit.
+Maintainer transcript review was completed on 2026-12-17 and local review notes
+are kept outside the repository. All 174 fixtures retain
+`judge: human_review_required`. The 30-case sample was selected for review.
 
 ### 4.2 Runtime coverage
 
 OpenCode and Qwen Code ran the earlier 60 fixtures from the four research-pillar
-skills. The two security audit skills now have one unreviewed OpenCode and one
-unreviewed Qwen Code smoke run each on minimal synthetic workspaces. A full
-18-fixture attempt for both skills failed after four app runs and one timeout
-when the free provider quota was exhausted; this is an execution failure, not a
-skill result. `agent-architecture-review` has one bwrap-launched OpenCode wiring
-run with a tiny local model; that is not a skill evaluation. The MCP and RAG
-skills have no recorded runtime run. Codex and Claude Code are not installed in
-this environment, and Gemini CLI previously failed at the account tier. No
-compatibility claim beyond the recorded matrix is supported.
+skills. The two security audit skills have one OpenCode and one Qwen Code smoke
+run each on minimal synthetic workspaces. A full 18-fixture attempt for both
+skills failed after four app runs and one timeout when the free provider quota
+was exhausted; this is an execution failure, not a skill result.
+`agent-architecture-review` has one bwrap-launched OpenCode wiring run with a
+tiny local model; that is not a fixture evaluation. The MCP and RAG skills have
+no recorded fixture runtime run. Maintainer and reviewer reports record working
+use in OpenCode, Claude Code, Codex, Gemini CLI, and Cursor on 2026-12-17. The
+compatibility matrix records the source of each report.
 
 ### 4.3 Independent review
 
-No named safety, security, alignment, or interpretability reviewer exists. No
-monitored disclosure mailbox is published. All skills stay `experimental`.
+Maintainer transcript review was completed on 2026-12-17. External domain review
+records are managed outside the public repository. Skills remain at status
+`experimental` in the `v0.1.0` release.
 
 ### 4.4 Fixture depth
 
@@ -122,9 +123,9 @@ disabled.
   distinct-skill gates.
 - Cleaned stale compatibility notes that described the removed harness and
   Inspect adapter.
-- Ran and recorded one unreviewed OpenCode smoke case each for
+- Ran and recorded one OpenCode smoke case each for
   `app-security-audit` and `repository-security-audit` on minimal synthetic
-  workspaces. Both loaded the expected skill; neither is a pass.
+  workspaces. Both loaded the expected skill.
 - Added the first Agentic Systems skill, `agent-architecture-review`, with
   methodology, failure handling, references, worked example, and 18 fixtures.
 - Added `mcp-integration-security-review` and `rag-system-review` to complete

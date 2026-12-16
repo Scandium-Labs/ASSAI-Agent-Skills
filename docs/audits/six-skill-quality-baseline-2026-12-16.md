@@ -7,6 +7,8 @@ not a safety or security certification.
 > **Historical snapshot.** This baseline covers the original six packages.
 > `agent-architecture-review` was added afterwards as the first Agentic Systems
 > skill; current inventory is in `skills/catalogue.yaml` and the README.
+> Maintainer transcript review was later reported complete on 2026-12-17; the
+> scores here remain the historical self-assessment.
 
 Scope: the six packaged skills at version `0.1.0`, status `experimental`, on
 `main` at `68d8ac9`, with the safety and alignment example additions in this

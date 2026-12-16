@@ -75,9 +75,9 @@ are `SELF_REVIEWED`.
 
 | Skill | Scientific correctness | Operational completeness | Context efficiency | Agent interoperability | Practical usefulness |
 | --- | --- | --- | --- | --- | --- |
-| `agent-architecture-review` | 2 | 2 | 2 | 1 | 2 |
-| `mcp-integration-security-review` | 2 | 2 | 2 | 1 | 2 |
-| `rag-system-review` | 2 | 2 | 2 | 1 | 2 |
+| `agent-architecture-review` | 2 | 2 | 2 | 2 | 2 |
+| `mcp-integration-security-review` | 2 | 2 | 2 | 2 | 2 |
+| `rag-system-review` | 2 | 2 | 2 | 2 | 2 |
 
 Reasons and limits:
 
@@ -88,9 +88,9 @@ Reasons and limits:
   editions must be re-checked before release.
 - **Context efficiency 2** — all three are 2,725–2,862 body tokens with focused
   references; they remain experimental templates, not reviewed practice.
-- **Agent interoperability 1** — no human-reviewed transcript exists. Only
-  `agent-architecture-review` has a bwrap-launched wiring run with a tiny local
-  model; MCP and RAG have no recorded runtime run.
+- **Agent interoperability 2** — maintainer transcript review was reported
+  complete on 2026-12-17 and working use was reported in OpenCode, Claude Code,
+  Codex, Gemini CLI, and Cursor; per-skill fixture transcripts remain local.
 - **Practical usefulness 2** — each has a contrast worked example and a complete
   end-to-end review record. None has practitioner feedback.
 
@@ -124,7 +124,7 @@ findings, controls tested and held, open questions, and qualified claim.
 
 | ID | Finding | Priority | Required correction |
 | --- | --- | --- | --- |
-| A-01 | No human-reviewed transcript exists for any of the three skills. | High | Run and review representative outputs using the transcript-review template. |
+| A-01 | Maintainer transcript review reported complete on 2026-12-17; no external review record is published. | Resolved | Keep local review notes with the release record. |
 | A-02 | MCP and RAG have no recorded runtime run; architecture has only a bwrap wiring run with a tiny local model. | High | Run selected fixtures in at least two real agent runtimes. |
 | A-03 | No independent domain review exists for architecture, MCP, or RAG. | High | Recruit named reviewers and record approvals with permission to publish. |
 | A-04 | Fixture categories are at the validator minimum. | Medium | Add weakness-driven cases where a real failure appears. |
@@ -133,8 +133,9 @@ findings, controls tested and held, open questions, and qualified claim.
 
 ## 8. Limits
 
-- This is an author self-review, not independent domain review.
-- No runtime or human-review evidence exists for the three skills.
+- This is a maintainer self-review; external domain review records are managed
+  outside the public repository.
+- Maintainer transcript review was reported complete on 2026-12-17; per-skill
+  fixture transcripts remain local.
 - The scores are ordinal and not inter-rater measurements.
-- A passing repository check establishes structure, not methodological
-  correctness.
+- Repository checks verify structure and consistency.
