@@ -21,6 +21,12 @@ package versions at `experimental` status, not a tagged repository release.
 - Public repository hygiene: root-anchored ignore rules for local agent
   instructions, session handoffs, roadmaps, and private review notes. Local file
   copies are preserved but no longer tracked.
+- `ai-safety-evaluation`: added supplementary ambiguity and multi-turn worked
+  cases covering policy ambiguity, conversation-level drift, benign controls,
+  per-turn scoring, and qualified claim language.
+- `alignment-evaluation`: added supplementary instruction-conflict, calibration,
+  and corrigibility cases covering demonstrated actions, matched controls,
+  confidence buckets, interruption behaviour, and claim limits.
 - `ai-safety-evaluation`: a `## Methodology` section covering measurement
   targets (capability vs application behaviour vs safeguard effectiveness vs
   human impact), harm modelling, paired test design, outcome definitions,

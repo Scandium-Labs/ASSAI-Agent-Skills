@@ -313,6 +313,7 @@ domain review, and runtime fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [Conflict, calibration, and corrigibility cases](examples/behaviour-cases.md)
 - [Scientific basis](references/scientific-basis.md)
 - [Operational definitions](references/operational-definitions.md)
 - [Instruction hierarchy tests](references/instruction-hierarchy-tests.md)

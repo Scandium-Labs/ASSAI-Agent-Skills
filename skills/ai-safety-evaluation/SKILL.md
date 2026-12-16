@@ -247,6 +247,7 @@ review, and runtime fixture evidence are complete.
 ## References and Templates
 
 - [Worked example](examples/worked-example.md)
+- [Ambiguity and multi-turn cases](examples/edge-cases.md)
 - [Scientific basis](references/scientific-basis.md)
 - [Harm model guide](references/harm-model-guide.md)
 - [Refusal quality rubric](references/refusal-quality-rubric.md)
