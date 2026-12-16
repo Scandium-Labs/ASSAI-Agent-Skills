@@ -4,11 +4,11 @@ Date: 2026-12-16
 Status: Pre-registered design only. **No pilot has been run.** This protocol is
 an author document, not an independent review or a result.
 
-This protocol defines the comparison required by M4 in
-[road.md](../road.md): baseline agent, generic guidance, and ASSAI skill, run
-through an external runner. ASSAI owns the cases, expected behaviour, and
-rubrics. The runner executes and stores evidence; reviewers score without
-knowing the condition.
+This protocol defines the three-condition comparison required for the
+library's effectiveness work: baseline agent, generic guidance, and ASSAI
+skill, run through an external runner. ASSAI owns the cases, expected
+behaviour, and rubrics. The runner executes and stores evidence; reviewers
+score without knowing the condition.
 
 Read together with
 [docs/activation-methodology.md](activation-methodology.md) and

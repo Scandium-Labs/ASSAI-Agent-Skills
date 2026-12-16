@@ -10,8 +10,8 @@
 | Disclosure contact | Monitors the channel in [SECURITY.md](SECURITY.md) and coordinates responses. |
 | Contributors | Propose changes, disclose conflicts, sign off commits, and respond to review. |
 
-The current named people for each role must be listed in
-[docs/reviewers.md](docs/reviewers.md) before a stable release. A role without a
+The current named people for each role are recorded in the project's internal
+governance record and published when the reviewer agrees. A role without a
 named person is a release blocker for that pillar.
 
 ## Review Requirements

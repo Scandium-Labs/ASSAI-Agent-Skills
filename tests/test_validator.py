@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tools.validate_skills import validate_repository, validate_skill
+from tools.validate_skills import validate_catalogue, validate_repository, validate_skill
 
 TODAY = date(2026, 12, 15)
 
@@ -317,6 +317,38 @@ def test_missing_skill_md_and_empty_skills(valid_skill):
 def test_real_repository_is_clean():
     issues = validate_repository(today=TODAY)
     assert [str(issue) for issue in issues] == []
+
+
+def test_catalogue_missing(tmp_path):
+    (tmp_path / "skills").mkdir()
+    issues = validate_catalogue(tmp_path)
+    assert any("skills/catalogue.yaml is missing" in issue.message for issue in issues)
+
+
+def test_catalogue_must_list_every_skill_directory(tmp_path):
+    skills_dir = tmp_path / "skills"
+    (skills_dir / "alpha-skill").mkdir(parents=True)
+    (skills_dir / "beta-skill").mkdir()
+    (skills_dir / "catalogue.yaml").write_text(
+        "library:\n  name: Test\n  version: '0.1.0'\n  license: Apache-2.0\n"
+        "domains:\n  - name: AI Safety\n    skills:\n      - alpha-skill\n",
+        encoding="utf-8",
+    )
+    issues = validate_catalogue(tmp_path)
+    assert any("skill directory 'beta-skill' is missing" in issue.message for issue in issues)
+
+
+def test_catalogue_rejects_duplicate_skill(tmp_path):
+    skills_dir = tmp_path / "skills"
+    (skills_dir / "alpha-skill").mkdir(parents=True)
+    (skills_dir / "catalogue.yaml").write_text(
+        "library:\n  name: Test\n  version: '0.1.0'\n  license: Apache-2.0\n"
+        "domains:\n  - name: One\n    skills:\n      - alpha-skill\n"
+        "  - name: Two\n    skills:\n      - alpha-skill\n",
+        encoding="utf-8",
+    )
+    issues = validate_catalogue(tmp_path)
+    assert any("listed more than once" in issue.message for issue in issues)
 
 
 @pytest.mark.parametrize(

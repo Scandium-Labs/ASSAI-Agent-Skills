@@ -31,3 +31,40 @@ tests/heldout/*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# ==================================================
+# Private AI-agent working context
+# Never publish internal agent instructions or logs
+# ==================================================
+/agents.md
+/AGENTS.md
+/agent.md
+/AGENT.md
+/CLAUDE.md
+/GEMINI.md
+/CODEX.md
+/session.md
+/SESSION.md
+/road.md
+/roadmap.md
+/ROADMAP.md
+/handoff.md
+/HANDOFF.md
+/current-task.md
+/CURRENT-TASK.md
+/progress.md
+/scratch.md
+/TODO.local.md
+/.agent-local/
+
+# Internal review and working material
+/internal-reviews/
+/private-notes/
+/working-drafts/
+/local-experiments/
+/temporary-results/
+
+# Internal reviewer records; publish appointments and approved reviews only
+/docs/reviewers.md
+/docs/reviews/*
+!/docs/reviews/README.md

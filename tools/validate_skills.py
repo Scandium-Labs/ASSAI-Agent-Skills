@@ -384,6 +384,74 @@ def _markdown_h2(body: str) -> list[str]:
     return headings
 
 
+def validate_catalogue(root: Path = common.ROOT) -> list[Issue]:
+    """Check that skills/catalogue.yaml matches the installed skill directories."""
+    issues: list[Issue] = []
+    catalogue_path = root / "skills" / "catalogue.yaml"
+    rel = _rel(catalogue_path, root)
+    if not catalogue_path.is_file():
+        return [Issue("error", rel, "skills/catalogue.yaml is missing")]
+    try:
+        import yaml
+
+        data = yaml.safe_load(catalogue_path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - report any YAML read error
+        return [Issue("error", rel, f"catalogue YAML does not parse: {exc}")]
+    if not isinstance(data, dict):
+        return [Issue("error", rel, "catalogue must be a YAML mapping")]
+
+    library = data.get("library")
+    if not isinstance(library, dict):
+        issues.append(Issue("error", rel, "catalogue is missing a 'library' mapping"))
+    else:
+        for field in ("name", "version", "license"):
+            value = library.get(field)
+            if not isinstance(value, str) or not value.strip():
+                issues.append(Issue("error", rel, f"library.{field} must be a non-empty string"))
+
+    domains = data.get("domains")
+    if not isinstance(domains, list) or not domains:
+        issues.append(Issue("error", rel, "catalogue 'domains' must be a non-empty list"))
+        return issues
+
+    listed: list[str] = []
+    for index, domain in enumerate(domains, start=1):
+        if not isinstance(domain, dict):
+            issues.append(Issue("error", rel, f"domain {index} must be a mapping"))
+            continue
+        name = domain.get("name")
+        if not isinstance(name, str) or not name.strip():
+            issues.append(Issue("error", rel, f"domain {index} has no non-empty name"))
+        skills = domain.get("skills")
+        if not isinstance(skills, list) or not skills:
+            issues.append(Issue("error", rel, f"domain {index} must list at least one skill"))
+            continue
+        for skill in skills:
+            if not isinstance(skill, str) or not skill.strip():
+                issues.append(Issue("error", rel, f"domain {index} contains an empty skill name"))
+                continue
+            if not common.NAME_RE.fullmatch(skill):
+                issues.append(
+                    Issue("error", rel, f"skill '{skill}' must be a lowercase hyphenated name")
+                )
+            if skill in listed:
+                issues.append(Issue("error", rel, f"skill '{skill}' is listed more than once"))
+            else:
+                listed.append(skill)
+
+    skills_dir = root / "skills"
+    actual = {
+        path.name
+        for path in skills_dir.iterdir()
+        if path.is_dir() and not path.name.startswith(".")
+    } if skills_dir.is_dir() else set()
+    for skill in sorted(actual - set(listed)):
+        issues.append(Issue("error", rel, f"skill directory '{skill}' is missing from the catalogue"))
+    for skill in sorted(set(listed) - actual):
+        issues.append(Issue("error", rel, f"catalogue entry '{skill}' has no skill directory"))
+    return issues
+
+
 def validate_repository(root: Path = common.ROOT, today: date | None = None, max_file_kb: int = 512) -> list[Issue]:
     issues: list[Issue] = []
     skills_dir = root / "skills"
@@ -394,6 +462,7 @@ def validate_repository(root: Path = common.ROOT, today: date | None = None, max
         return [Issue("error", _rel(skills_dir, root), "no skill directories found")]
     for skill_dir in skill_dirs:
         issues.extend(validate_skill(skill_dir, today=today, max_file_kb=max_file_kb))
+    issues.extend(validate_catalogue(root))
     return issues
 
 

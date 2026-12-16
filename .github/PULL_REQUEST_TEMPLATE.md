@@ -46,8 +46,9 @@ Content gate reviewer: `[name or pending]`
 
 ## Checklist
 
-- [ ] I read `agents.md`, `CONTRIBUTING.md`, and `RESPONSIBLE_USE.md`.
+- [ ] I read `CONTRIBUTING.md` and `RESPONSIBLE_USE.md`.
 - [ ] Commits are signed off under the DCO (`git commit -s`).
 - [ ] Generated template copies were made by `tools/sync_shared.py`, not by
       hand.
-- [ ] `session.md` is updated if this is the end of a work session.
+- [ ] `skills/catalogue.yaml` is updated if a skill was added, renamed, or
+      removed.
