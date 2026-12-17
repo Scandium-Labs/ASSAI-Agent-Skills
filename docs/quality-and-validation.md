@@ -440,6 +440,13 @@ stated assumption. Priority boundaries include:
 - `interpretability-analysis` (internal model evidence) versus black-box
   behavioural evaluation.
 
+The public routing suite lives in
+[`evals/routing/cases.yaml`](../evals/routing/cases.yaml), with case kinds,
+metrics, and status in the [routing README](../evals/routing/README.md). It
+contains one canonical prompt for each of the 28 skills, unrelated negatives,
+priority near-miss boundaries, ambiguous prompts, and multi-skill cases. As of
+2026-12-17 it is definitions-only; no runtime result is published.
+
 Measure routing separately from task performance. Correct selection does not
 prove correct execution, and a skill that was never selected cannot receive
 credit for handling the task.

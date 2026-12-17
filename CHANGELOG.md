@@ -34,6 +34,15 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
   of the seven core fixture families in every skill.
 - Added `docs/audits/fixture-taxonomy-audit-2026-12-17.md` and decision D-034.
 
+### Added (routing)
+
+- Added `evals/routing/cases.yaml` and `evals/routing/README.md`: 48 public
+  routing cases covering all 28 skills, negative prompts, near-miss skill
+  boundaries, ambiguous prompts, and multi-skill splits. Status is
+  definitions-only; no routing result is claimed.
+- Added routing validation tests and documented routing status in
+  `docs/validation-summary.yaml` and decision D-035.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

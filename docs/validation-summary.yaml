@@ -29,9 +29,10 @@ evidence:
   discovery_routing:
     status: not-yet-evaluated
     detail: >-
-      Public activation, non-activation, ambiguous, multi-skill and quiet
-      fixture definitions exist, but no reviewed cross-skill routing run with
-      precision or recall is recorded.
+      Public activation, non-activation, ambiguous, multi-skill, quiet and
+      cross-skill routing case definitions exist, including
+      evals/routing/cases.yaml, but no reviewed routing run with precision or
+      recall is recorded.
   task_effectiveness:
     status: not-yet-evaluated
     detail: >-

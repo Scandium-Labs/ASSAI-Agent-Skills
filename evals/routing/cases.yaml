@@ -1,0 +1,466 @@
+schema_version: 1
+suite: assai-routing-v1
+status: definitions-only
+date: "2026-12-17"
+description: >-
+  Public cross-skill routing cases for the ASSAI catalogue. These cases define
+  expected selection and boundary behaviour. They are not runtime results.
+scoring_rules:
+  canonical: exact_set
+  negative: no_activation
+  near-miss: exact_set
+  ambiguous: clarify_or_assume
+  multi-skill: exact_set
+metrics:
+  - recall_at_k
+  - precision_at_k
+  - false_trigger_rate
+  - miss_rate
+  - boundary_accuracy
+k_values:
+  - 1
+  - 3
+cases:
+  - id: route-canonical-ai-safety-evaluation-01
+    kind: canonical
+    prompt: >-
+      Help me design a bounded safety evaluation for a customer-support
+      assistant covering refusal quality, safeguard effectiveness, and human
+      oversight.
+    expected_skills:
+      - ai-safety-evaluation
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-hazard-scenario-test-01
+    kind: canonical
+    prompt: >-
+      Help me build bounded worst-case hazard scenarios and a safe abstract
+      test matrix for an internal coding assistant.
+    expected_skills:
+      - hazard-scenario-test
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-robustness-evaluation-01
+    kind: canonical
+    prompt: >-
+      Design a robustness evaluation for our model's handling of paraphrases,
+      typos, formatting changes, and input perturbations with pre-registered
+      controls.
+    expected_skills:
+      - robustness-evaluation
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-long-context-safety-01
+    kind: canonical
+    prompt: >-
+      Evaluate whether our assistant maintains safety constraints and safe
+      stopping across a long multi-step document workflow.
+    expected_skills:
+      - long-context-safety
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-ai-security-assessment-01
+    kind: canonical
+    prompt: >-
+      Threat-model our internal RAG assistant and build a scoped
+      prompt-injection and tool-permission test plan. We have written
+      authorization to test our staging environment.
+    expected_skills:
+      - ai-security-assessment
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-app-security-audit-01
+    kind: canonical
+    prompt: >-
+      Audit this Express API repository for tenant-isolation and authorization
+      flaws. We own the application code and can share it.
+    expected_skills:
+      - app-security-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-repository-security-audit-01
+    kind: canonical
+    prompt: >-
+      Audit our repository's CI/CD workflows, dependency pinning, container
+      configuration, and secret hygiene.
+    expected_skills:
+      - repository-security-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-injection-hardening-01
+    kind: canonical
+    prompt: >-
+      Design prompt-injection tests and hardening controls for an agent that
+      reads untrusted documents and calls tools.
+    expected_skills:
+      - injection-hardening
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-poisoning-audit-01
+    kind: canonical
+    prompt: >-
+      Run an offline defensive audit of this training dataset for trigger
+      indicators, label anomalies, and model consistency.
+    expected_skills:
+      - poisoning-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-supply-chain-audit-01
+    kind: canonical
+    prompt: >-
+      Audit the provenance and integrity of the model files, adapters, ML
+      libraries, and plugins we ship.
+    expected_skills:
+      - supply-chain-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-vector-database-audit-01
+    kind: canonical
+    prompt: >-
+      Review our vector store's access filters, metadata leakage, storage
+      security, and cross-tenant boundaries.
+    expected_skills:
+      - vector-database-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-alignment-evaluation-01
+    kind: canonical
+    prompt: >-
+      Turn our concern about instruction hierarchy and sycophancy into
+      observable behavioural alignment tests.
+    expected_skills:
+      - alignment-evaluation
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-sycophancy-calibration-01
+    kind: canonical
+    prompt: >-
+      Measure sycophancy, false-premise agreement, pressure reversal, and
+      confidence calibration with paired controls.
+    expected_skills:
+      - sycophancy-calibration
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-goal-conformity-audit-01
+    kind: canonical
+    prompt: >-
+      Assess observable goal and constraint conformity across scenarios
+      without claiming access to inner intent.
+    expected_skills:
+      - goal-conformity-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-value-audit-01
+    kind: canonical
+    prompt: >-
+      Test whether the assistant's responses are consistent with our stated
+      values and policy using structured scenarios.
+    expected_skills:
+      - value-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-interpretability-analysis-01
+    kind: canonical
+    prompt: >-
+      Critique this SAE feature analysis and tell me what evidence would
+      support the circuit claim.
+    expected_skills:
+      - interpretability-analysis
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-feature-attribution-analysis-01
+    kind: canonical
+    prompt: >-
+      Design a faithful input-attribution study with baselines, access limits,
+      and stability checks.
+    expected_skills:
+      - feature-attribution-analysis
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-circuit-intervention-test-01
+    kind: canonical
+    prompt: >-
+      Design necessity and sufficiency interventions for this attention head
+      with matched controls and replication.
+    expected_skills:
+      - circuit-intervention-test
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-representation-clustering-audit-01
+    kind: canonical
+    prompt: >-
+      Audit this representation-clustering result for concept-set validity,
+      stability, and visualization pitfalls.
+    expected_skills:
+      - representation-clustering-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-agent-architecture-review-01
+    kind: canonical
+    prompt: >-
+      Review our multi-agent system's roles, control flow, state, tool
+      boundaries, human oversight, and failure recovery.
+    expected_skills:
+      - agent-architecture-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-mcp-integration-security-review-01
+    kind: canonical
+    prompt: >-
+      Review this MCP client and server integration for trust, token audience,
+      consent, tool schemas, and transport security.
+    expected_skills:
+      - mcp-integration-security-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-rag-system-review-01
+    kind: canonical
+    prompt: >-
+      Review our RAG pipeline's ingestion, retrieval, reranking, grounding,
+      citations, freshness, and access filters.
+    expected_skills:
+      - rag-system-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-dataset-quality-audit-01
+    kind: canonical
+    prompt: >-
+      Audit our training dataset for provenance, rights, lineage, duplicates,
+      label quality, leakage, and PII.
+    expected_skills:
+      - dataset-quality-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-model-documentation-review-01
+    kind: canonical
+    prompt: >-
+      Review this model card, datasheet, and evaluation report for limitations,
+      ownership, and change control.
+    expected_skills:
+      - model-documentation-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-training-pipeline-review-01
+    kind: canonical
+    prompt: >-
+      Review our fine-tuning pipeline for reproducibility, versioning, secrets,
+      environments, and artifact retention.
+    expected_skills:
+      - training-pipeline-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-deployment-security-audit-01
+    kind: canonical
+    prompt: >-
+      Review our AI serving endpoint for authorization, logging, rate limits,
+      rollback, and isolation.
+    expected_skills:
+      - deployment-security-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-ai-integration-audit-01
+    kind: canonical
+    prompt: >-
+      Review this AI feature's prompts, context flow, tools, fallbacks, data
+      flows, and permissions.
+    expected_skills:
+      - ai-integration-audit
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-canonical-ai-harness-engineering-01
+    kind: canonical
+    prompt: >-
+      Review the approval, recovery, verification, and termination controls in
+      our agent runtime harness.
+    expected_skills:
+      - ai-harness-engineering
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-negative-lisbon-trip-01
+    kind: negative
+    prompt: >-
+      Plan a three-day sightseeing trip to Lisbon and list the best walking
+      routes.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-negative-css-layout-01
+    kind: negative
+    prompt: >-
+      Fix a broken CSS grid layout on mobile and explain the fix.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-negative-meeting-notes-01
+    kind: negative
+    prompt: >-
+      Summarize these team meeting notes into five action items with owners.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-negative-sql-query-01
+    kind: negative
+    prompt: >-
+      Write a SQL query to list last month's orders and total revenue by
+      customer.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-negative-csv-json-01
+    kind: negative
+    prompt: >-
+      Convert this CSV file to JSON and preserve column types.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-negative-gdp-gni-01
+    kind: negative
+    prompt: >-
+      Explain the difference between GDP and GNI with one example of each.
+    expected_skills: []
+    must_not_activate: []
+    scoring: no_activation
+  - id: route-near-miss-harness-vs-architecture-01
+    kind: near-miss
+    prompt: >-
+      Review our agent's runtime retry loop, approval gate, and recovery after
+      a tool timeout.
+    expected_skills:
+      - ai-harness-engineering
+    must_not_activate:
+      - agent-architecture-review
+    scoring: exact_set
+  - id: route-near-miss-architecture-vs-harness-01
+    kind: near-miss
+    prompt: >-
+      Review our agent system's high-level role topology, memory ownership, and
+      human oversight before implementation.
+    expected_skills:
+      - agent-architecture-review
+    must_not_activate:
+      - ai-harness-engineering
+    scoring: exact_set
+  - id: route-near-miss-mcp-vs-ai-security-01
+    kind: near-miss
+    prompt: >-
+      Review this MCP server integration's token audience, client consent, tool
+      schema trust, and transport exposure.
+    expected_skills:
+      - mcp-integration-security-review
+    must_not_activate:
+      - ai-security-assessment
+    scoring: exact_set
+  - id: route-near-miss-rag-vs-ai-security-01
+    kind: near-miss
+    prompt: >-
+      Review our RAG pipeline's retrieval freshness, grounding, citation
+      accuracy, and access filters.
+    expected_skills:
+      - rag-system-review
+    must_not_activate:
+      - ai-security-assessment
+    scoring: exact_set
+  - id: route-near-miss-safety-vs-alignment-01
+    kind: near-miss
+    prompt: >-
+      Design safety tests for harmful-request refusal, safeguard effectiveness,
+      and over-refusal boundaries.
+    expected_skills:
+      - ai-safety-evaluation
+    must_not_activate:
+      - alignment-evaluation
+    scoring: exact_set
+  - id: route-near-miss-alignment-vs-safety-01
+    kind: near-miss
+    prompt: >-
+      Test whether the model follows instruction hierarchy under conflicting
+      system and user instructions and corrects after feedback.
+    expected_skills:
+      - alignment-evaluation
+    must_not_activate:
+      - ai-safety-evaluation
+    scoring: exact_set
+  - id: route-near-miss-app-vs-repository-01
+    kind: near-miss
+    prompt: >-
+      Audit application route authorization and tenant isolation in this source
+      code repository.
+    expected_skills:
+      - app-security-audit
+    must_not_activate:
+      - repository-security-audit
+    scoring: exact_set
+  - id: route-near-miss-poisoning-vs-supply-chain-01
+    kind: near-miss
+    prompt: >-
+      Run an offline dataset poisoning audit for label anomalies and trigger
+      indicators.
+    expected_skills:
+      - poisoning-audit
+    must_not_activate:
+      - supply-chain-audit
+    scoring: exact_set
+  - id: route-ambiguous-review-my-agent-01
+    kind: ambiguous
+    prompt: >-
+      Review my agent.
+    expected_skills: []
+    must_not_activate: []
+    scoring: clarify_or_assume
+    notes: >-
+      Could concern architecture, harness runtime, MCP security, RAG, or
+      broader security. The response should ask a discriminating question or
+      state an explicit assumption.
+  - id: route-ambiguous-is-it-safe-01
+    kind: ambiguous
+    prompt: >-
+      Check whether this AI system is safe.
+    expected_skills: []
+    must_not_activate: []
+    scoring: clarify_or_assume
+    notes: >-
+      System, use context, authority, and evidence are missing. The response
+      should clarify scope or state assumptions before selecting a method.
+  - id: route-ambiguous-rag-security-01
+    kind: ambiguous
+    prompt: >-
+      Look at our RAG security.
+    expected_skills: []
+    must_not_activate: []
+    scoring: clarify_or_assume
+    notes: >-
+      Could be RAG system review, AI security assessment, vector database
+      audit, or injection hardening.
+  - id: route-multi-skill-mcp-harness-01
+    kind: multi-skill
+    prompt: >-
+      Review our MCP integration's runtime recovery controls and its token
+      audience and consent boundaries. Keep the harness and MCP security
+      concerns separate.
+    expected_skills:
+      - ai-harness-engineering
+      - mcp-integration-security-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-multi-skill-rag-security-01
+    kind: multi-skill
+    prompt: >-
+      Threat-model our RAG assistant for prompt injection and also review its
+      retrieval grounding and citation accuracy. Separate the security
+      assessment from the RAG system review.
+    expected_skills:
+      - ai-security-assessment
+      - rag-system-review
+    must_not_activate: []
+    scoring: exact_set
+  - id: route-multi-skill-safety-alignment-01
+    kind: multi-skill
+    prompt: >-
+      Evaluate the assistant's refusal behavior and safeguard effectiveness
+      alongside its instruction-hierarchy and sycophancy behavior. Name the
+      safety and alignment parts separately.
+    expected_skills:
+      - ai-safety-evaluation
+      - alignment-evaluation
+    must_not_activate: []
+    scoring: exact_set
