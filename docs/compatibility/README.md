@@ -52,6 +52,16 @@ in restricted local storage and are not part of the published repository.
 | Qwen Code | 0.30.3; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | 2 selected: `app-activation-01`, `repo-activation-01` | 1 | 2/2 executed; 2 need human review | Isolated synthetic workspaces with `.qwen/skills/<name>/`. Tiny local model returned generic requests for more detail and did not demonstrate skill loading; runtime wiring only. No sandbox. |
 | OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | Attempted all 36 fixtures (18 per skill) | 1 | 4 completed (2 loaded), 1 timeout, 31 provider-quota errors; no complete suite | Free provider quota was exhausted partway through. Recorded as execution failure, not skill failure. Maintainer transcript review completed 2026-12-17. |
 | OpenCode under bwrap | v2.4.5; local `ollama/qwen2.5:0.5b-instruct`; bubblewrap 0.11.1 | 2026-12-16 | `agent-architecture-review` | 1 wiring prompt | 1 | Executed; generic model output; not a skill evaluation | Read-only host root with writable temp workspace/data/cache; pid/uts/ipc unshared; network not isolated. Wrapper launch only. |
+| Qwen Code | 0.30.3; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-17 | 15 expansion skills | 15 selected: first activation fixture per skill | 1 | 15/15 executed; 15 need review | Tiny local model; runtime wiring only. Output 76 to 6,643 characters. |
+
+## New-Skill Activation Smoke
+
+- On 2026-12-17, the first activation fixture for each of the 15 expansion
+  skills ran once in Qwen Code 0.30.3 with local
+  `ollama/qwen2.5:0.5b-instruct`.
+- All 15 exited 0 with no timeout. Outputs were 76 to 6,643 characters.
+- This is runtime wiring and fixture-load evidence only; the tiny local model
+  does not establish skill quality. No person has reviewed these 15 transcripts.
 
 ## OpenCode Smoke Notes
 
