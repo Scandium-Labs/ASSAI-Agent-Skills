@@ -56,6 +56,7 @@ as replaced.
 | D-034 | Require fixture taxonomy and provenance metadata | Accepted | 2026-12-17 |
 | D-035 | Adopt the public cross-skill routing case suite | Accepted | 2026-12-17 |
 | D-036 | Add synthetic safety and security regression case definitions | Accepted | 2026-12-17 |
+| D-037 | Promote self-reviewed skills to preview and separate preview from beta review gates | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -638,3 +639,26 @@ as replaced.
 - Impact: External runners can implement the declared checks and collect
   reviewed results. Deterministic passes alone do not mark a critical case
   passed; no safety or security percentage is claimed.
+
+## D-037: Promote self-reviewed skills to preview and separate preview from beta review gates
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Promote all twenty-eight skills from `experimental` to `preview`
+  under the `SELF_REVIEWED` gate in `docs/skill-quality-rubric.md` section 8:
+  all five dimensions assessed at 2 or above, worked example present, ten
+  mandatory components present, four-or-more? references with metadata,
+  required fixture families covered, and a recorded runtime run per skill.
+  Clarify `docs/reviews/README.md` so signed human misuse and domain reviews
+  gate `beta`/`stable`, while `preview` is an internal self-reviewed stage.
+- Reason: The rubric's preview gate was already defined but the review README
+  still described experimental as the ceiling without signed external reviews.
+  All twenty-eight packages now meet the rubric gate; the seven skills without
+  a recorded per-skill runtime smoke were exercised in OpenCode on 2026-12-17
+  and all seven loaded the expected skill.
+- Scope impact: Metadata status changes to `preview` for all skills at version
+  `0.1.0`; no skill content or domain scope changes. `beta`/`stable` require
+  independent human review records and reviewed runtime evaluations and remain
+  unavailable.
+- Impact: Public descriptions must call this maintainer self-review, not
+  independent validation. No skill is claimed stable or safe for deployment.

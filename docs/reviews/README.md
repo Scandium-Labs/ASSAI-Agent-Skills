@@ -1,7 +1,11 @@
 # Review Records
 
-Every skill needs two human reviews before it can leave `experimental`
-status:
+`preview` is the internal self-reviewed stage defined by
+[the skill quality rubric](../skill-quality-rubric.md) section 8. A preview
+label is not independent review or validation.
+
+Before a skill advances to `beta` or `stable`, it needs two signed human
+reviews:
 
 1. **Misuse review:** does the content mainly enable unauthorised harm,
    credential theft, stealth, persistence, exfiltration, destructive action,
@@ -38,7 +42,9 @@ review.
 
 ## Current Release Gate
 
-Twenty-eight skills ship in the `v0.2.0` release at status `experimental`.
+Twenty-eight skills ship at version `0.1.0` with status `preview` under
+maintainer self-review, as recorded in
+[the preview promotion audit](../audits/preview-promotion-2026-12-17.md).
 Maintainer transcript review was completed on 2026-12-17. Independent external
 misuse and domain review records are managed outside the public repository and
-are not claimed here.
+are not claimed here; they remain required before `beta`.

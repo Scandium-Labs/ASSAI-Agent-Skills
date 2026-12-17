@@ -7,7 +7,7 @@ metadata:
   author: Scandium Labs
   project: ASSAI Agent Skills
   version: "0.1.0"
-  status: experimental
+  status: preview
   pillar: agentic-systems
 ---
 

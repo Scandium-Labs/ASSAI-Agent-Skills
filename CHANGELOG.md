@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/).
 
 The current public release is **v0.2.0** (2026-12-17). The repository contains
-twenty-eight skill packages at version `0.1.0` with status `experimental`.
+twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ## [Unreleased]
 
@@ -56,6 +56,13 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
 
 - Added `docs/audits/evaluation-methodology-baseline-2026-12-17.md` recording
   the validation methodology, evidence status, and remaining external gaps.
+
+### Changed (maturity)
+
+- Promoted all twenty-eight skills from `experimental` to `preview` under the
+  self-reviewed rubric gate; added `docs/audits/preview-promotion-2026-12-17.md`
+  and decision D-037. `beta` and `stable` remain blocked on signed independent
+  review and reviewed runtime evaluation.
 
 ## [0.2.0] - 2026-12-17
 

@@ -406,9 +406,11 @@ compliance. Optional external integrations must stay optional.
 
 ## 16. Release Status and Quality Gates
 
-ASSAI is released as v0.1.0. Twenty-eight skill packages are version `0.1.0` with status
-`experimental`. All packages pass the repository checks and the official
-`skills-ref` validator.
+ASSAI is released as v0.2.0. Twenty-eight skill packages are version `0.1.0`
+with status `preview` under maintainer self-review. All packages pass the
+repository checks and the official `skills-ref` validator. `preview` is not
+independent validation; `beta` and `stable` remain gated on review and
+evaluation evidence.
 
 New skills are not added until the existing twenty-eight skills meet the ASSAI Skill Quality
 Standard. The public catalogue in [skills/catalogue.yaml](skills/catalogue.yaml)
@@ -439,7 +441,7 @@ A skill is ready for public release when a reviewer can answer yes to all:
 - Does it work without Scandium infrastructure?
 - Does it avoid secrets, private data, and unsafe details?
 
-Until then, keep `metadata.status: experimental`.
+New skills start at `metadata.status: experimental`; advance to `preview` only after the self-reviewed rubric gate, and to `beta` only after independent review and reviewed runtime evaluations.
 
 ## 18. Reference List
 
