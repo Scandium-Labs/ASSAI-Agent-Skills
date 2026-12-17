@@ -52,6 +52,11 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
 - Added safety-regression validation tests and decision D-036; status remains
   definitions-only with no runtime result claimed.
 
+### Documentation
+
+- Added `docs/audits/evaluation-methodology-baseline-2026-12-17.md` recording
+  the validation methodology, evidence status, and remaining external gaps.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

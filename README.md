@@ -385,6 +385,7 @@ Evaluation and validation documents:
 - [Instruction-following rubric](docs/instruction-following-rubric.md)
 - [Pilot protocol](docs/pilot-protocol.md)
 - [Compatibility and prior run records](docs/compatibility/README.md)
+- [Validation methodology baseline](docs/audits/evaluation-methodology-baseline-2026-12-17.md)
 - [Release readiness audit v0.2.0](docs/audits/release-readiness-v0.2.0.md)
 - [Repository guide](GUIDE.md)
 

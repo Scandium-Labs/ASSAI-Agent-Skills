@@ -480,7 +480,9 @@ limitations, and reproducible report metadata.
 ## 14. Current Evidence Summary
 
 The source of truth is [`docs/validation-summary.yaml`](validation-summary.yaml),
-checked against the repository in CI. As of 2026-12-17:
+checked against the repository in CI. The
+[validation methodology baseline](audits/evaluation-methodology-baseline-2026-12-17.md)
+records the methodology audit and remaining gaps. As of 2026-12-17:
 
 | Area | Status | Evidence level | Detail |
 | --- | --- | --- | --- |
