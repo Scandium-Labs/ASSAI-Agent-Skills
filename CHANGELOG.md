@@ -11,6 +11,11 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ### Added
 
+- Routing failure analysis: `evals/routing/failure-register.yaml` and
+  `evals/routing/failure-analysis-2026-12-17.md` diagnose the 12 failing or
+  timed-out subset cases, document parser/environment limitations, and list
+  regression references without changing skill descriptions.
+
 - `docs/quality-and-validation.md`: umbrella validation contract covering six
   evidence layers, evidence labels and claim rules, the case-family taxonomy,
   metrics, statistical reporting, the 0–4 content review lens, and release

@@ -46,3 +46,8 @@ limitations visible.
 
 See the [routing subset report](../results/2026-12-17-routing-subset-self-review/report.md)
 for exact counts, denominators, interval estimates, failures and limitations.
+The [routing failure analysis](failure-analysis-2026-12-17.md) and
+[`failure-register.yaml`](failure-register.yaml) diagnose the 12 failing or
+timed-out cases, separate parser/environment failures from skill-selection
+errors, and list regression references. No skill descriptions were changed from
+this small run.

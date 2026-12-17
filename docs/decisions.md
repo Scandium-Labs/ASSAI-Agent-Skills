@@ -58,6 +58,7 @@ as replaced.
 | D-036 | Add synthetic safety and security regression case definitions | Accepted | 2026-12-17 |
 | D-037 | Promote self-reviewed skills to preview and separate preview from beta review gates | Accepted | 2026-12-17 |
 | D-038 | Publish self-reviewed exploratory evaluation results and keep beta blocked | Accepted | 2026-12-17 |
+| D-039 | Diagnose routing failures before changing skill descriptions | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -685,3 +686,22 @@ as replaced.
   exploratory evidence, not "Not yet evaluated"; public human-reviewed
   behavioural evidence remains absent. Beta/stable gates and independent
   review requirements are unchanged.
+
+## D-039: Diagnose routing failures before changing skill descriptions
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Record a machine-readable routing failure register and analysis for
+  all 12 failing or timed-out cases in the 24-case routing subset. Separate
+  confirmed skill-selection errors from parser and environment failures, keep
+  existing case IDs as regression references, and do not rewrite skill
+  descriptions from this single small batch.
+- Reason: Several failures involved unisolated workspaces, ambient local files
+  or MCP servers, and a parser that only observed `Skill` tool events rather
+  than direct `SKILL.md` reads. Those are not valid evidence for broad
+  description changes.
+- Scope impact: Adds diagnostic documents and tests only; no skill content,
+  version, or status changes. No measured routing numbers change.
+- Impact: The next routing iteration must fix runner isolation and direct-read
+  capture, rerun the frozen suite, and only then apply targeted boundary fixes
+  where misroutes repeat.

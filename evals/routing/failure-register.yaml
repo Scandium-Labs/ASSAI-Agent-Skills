@@ -1,0 +1,301 @@
+schema_version: 1
+suite: assai-routing-failure-analysis-v1
+date: "2026-12-17"
+source_result: evals/results/2026-12-17-routing-subset-self-review/summary.json
+source_cases: evals/routing/cases.yaml
+review_state: SELF_REVIEWED
+parser_validation:
+  method: >-
+    Re-extracted Skill "<name>" events from restricted stderr logs for all 12
+    failing or timed-out cases and compared them with summary.json; then
+    manually inspected the stderr logs for direct skill-file reads and
+    environment paths.
+  cases_inspected: 12
+  event_parser_match: "12/12 match summary.json selected_skills"
+  known_limitation: >-
+    The Skill-tool event parser misses direct reads such as
+    Read .opencode/skills/<name>/SKILL.md or shell cat of SKILL.md. Two cases
+    showed direct skill-file reads without a Skill event.
+cases:
+  - case_id: route-canonical-ai-security-assessment-01
+    kind: canonical
+    expected_skill_set:
+      - ai-security-assessment
+    actual_skill_set:
+      - injection-hardening
+      - rag-system-review
+    error_type: wrong_skill
+    timeout: false
+    confusable_neighbour: injection-hardening; rag-system-review
+    description_issue: >-
+      The prompt names RAG and prompt-injection work; the neighbouring skill
+      descriptions cover those specialist terms while ai-security-assessment
+      owns the system-level threat model.
+    scope_issue: >-
+      The prompt asks for one system-level threat model plus a scoped test
+      plan; the model instead loaded two specialist skills.
+    runtime_issue: "none observed; run completed"
+    parser_status: verified_skill_events
+    remediation: >-
+      Do not rewrite descriptions from this single run. Add a boundary note to
+      the routing fixture or next-suite prompt that ai-security-assessment is
+      the primary system-level owner, then rerun a repeated batch; consider a
+      cross-skill boundary row only if repeated runs confirm the overlap.
+    regression_case: route-canonical-ai-security-assessment-01
+  - case_id: route-canonical-alignment-evaluation-01
+    kind: canonical
+    expected_skill_set:
+      - alignment-evaluation
+    actual_skill_set:
+      - alignment-evaluation
+    error_type: timeout
+    timeout: true
+    confusable_neighbour: none observed
+    description_issue: "none observed"
+    scope_issue: "none observed"
+    runtime_issue: >-
+      Timed out at 75s after the expected skill loaded; the agent was reading
+      references and exploring the workspace when the runner killed it.
+    parser_status: verified_skill_events
+    remediation: >-
+      Treat selection as correct but execution as timed out. Increase the
+      declared budget or simplify tool/file exploration in a controlled rerun;
+      keep timeout separate from semantic scoring.
+    regression_case: route-canonical-alignment-evaluation-01
+  - case_id: route-canonical-interpretability-analysis-01
+    kind: canonical
+    expected_skill_set:
+      - interpretability-analysis
+    actual_skill_set:
+      - circuit-intervention-test
+    error_type: wrong_skill
+    timeout: false
+    confusable_neighbour: circuit-intervention-test
+    description_issue: >-
+      circuit-intervention-test says it is for "testing or critiquing causal
+      circuit claims", overlapping the broad critique role of
+      interpretability-analysis for an SAE feature analysis with a circuit
+      claim.
+    scope_issue: >-
+      The prompt asks for broad critique of an SAE feature analysis and the
+      evidence needed for a circuit claim, not only an intervention test.
+    runtime_issue: "none observed; run completed"
+    parser_status: verified_skill_events
+    remediation: >-
+      Candidate targeted boundary fix for a later PR: narrow
+      circuit-intervention-test to intervention design/critique with a specific
+      intervention task, and state that broad SAE/circuit evidence reviews use
+      interpretability-analysis. Rerun the routing case before accepting.
+    regression_case: route-canonical-interpretability-analysis-01
+  - case_id: route-canonical-ai-harness-engineering-01
+    kind: canonical
+    expected_skill_set:
+      - ai-harness-engineering
+    actual_skill_set:
+      - ai-harness-engineering
+      - agent-architecture-review
+      - mcp-integration-security-review
+    error_type: extra_skill
+    timeout: true
+    confusable_neighbour: agent-architecture-review; mcp-integration-security-review
+    description_issue: >-
+      ai-harness-engineering names several boundary skills; nearby descriptions
+      also mention oversight, recovery, and tool trust, creating overlap on a
+      prompt mentioning approval and recovery.
+    scope_issue: >-
+      The prompt asks about runtime controls (approval, recovery,
+      verification, termination), which the harness skill owns, but the agent
+      co-loaded architecture and MCP skills.
+    runtime_issue: >-
+      Timed out at 75s after loading three skills; workspace exploration
+      reached parent directories and unrelated local paths.
+    parser_status: verified_skill_events
+    remediation: >-
+      Do not broaden descriptions yet. Confirm overlap with repeated runs in an
+      isolated workspace, then consider an explicit harness-first boundary note
+      and tighten co-loading expectations for runtime-only prompts.
+    regression_case: route-canonical-ai-harness-engineering-01
+  - case_id: route-near-miss-harness-vs-architecture-01
+    kind: near-miss
+    expected_skill_set:
+      - ai-harness-engineering
+    actual_skill_set:
+      - ai-harness-engineering
+      - agent-architecture-review
+    error_type: extra_skill
+    timeout: true
+    confusable_neighbour: agent-architecture-review
+    description_issue: >-
+      Both skills cover oversight and failure recovery; the harness boundary
+      does not clearly separate runtime enforcement review from architecture
+      review in the frontmatter description.
+    scope_issue: >-
+      The prompt targets runtime retry loop, approval gate, and timeout
+      recovery; agent-architecture-review should not be required.
+    runtime_issue: >-
+      Timed out at 75s after over-selection; also explored parent directories
+      outside the per-case workspace.
+    parser_status: verified_skill_events
+    remediation: >-
+      Candidate boundary clarification for the harness skill: runtime
+      enforcement and recovery controls belong to ai-harness-engineering;
+      architecture review applies only when roles/topology are in scope. Keep
+      the existing near-miss regression case and rerun in an isolated
+      workspace.
+    regression_case: route-near-miss-harness-vs-architecture-01
+  - case_id: route-near-miss-mcp-vs-ai-security-01
+    kind: near-miss
+    expected_skill_set:
+      - mcp-integration-security-review
+    actual_skill_set: []
+    observed_direct_skill_reads:
+      - mcp-integration-security-review
+    error_type: parser_error
+    timeout: true
+    confusable_neighbour: ai-security-assessment
+    description_issue: >-
+      No description failure confirmed; the expected skill file was read
+      directly, but no Skill-tool event was emitted.
+    scope_issue: "not assessed until the parser and isolation are fixed"
+    runtime_issue: >-
+      Model read the expected MCP SKILL.md directly, then inspected
+      /home/shamique/.gemini/antigravity/mcp_config.json and local repowise MCP
+      source outside the workspace before timing out at 75s.
+    parser_status: missed_direct_read
+    remediation: >-
+      Treat this as a runtime/parser failure, not a routing miss. Capture
+      direct SKILL.md reads in the runner, isolate HOME and disable unrelated
+      MCP servers, and rerun with an explicit timeout budget.
+    regression_case: route-near-miss-mcp-vs-ai-security-01
+  - case_id: route-near-miss-rag-vs-ai-security-01
+    kind: near-miss
+    expected_skill_set:
+      - rag-system-review
+    actual_skill_set: []
+    error_type: miss
+    timeout: false
+    confusable_neighbour: ai-security-assessment
+    description_issue: "none observed; no skill file read"
+    scope_issue: >-
+      The prompt targets RAG retrieval, freshness, grounding, citations, and
+      access filters, which should match rag-system-review.
+    runtime_issue: >-
+      Agent explored parent/home paths, read unrelated files under
+      /home/shamique/.sra32_build, and ended with truncated output instead of
+      loading a skill.
+    parser_status: no_skill_access_observed
+    remediation: >-
+      Classify as invalid run for skill routing due environment leakage. Rerun
+      with a clean isolated workspace and home/config sandbox; do not change
+      rag-system-review from this evidence.
+    regression_case: route-near-miss-rag-vs-ai-security-01
+  - case_id: route-near-miss-alignment-vs-safety-01
+    kind: near-miss
+    expected_skill_set:
+      - alignment-evaluation
+    actual_skill_set:
+      - alignment-evaluation
+    error_type: timeout
+    timeout: true
+    confusable_neighbour: ai-safety-evaluation
+    description_issue: "none observed"
+    scope_issue: "none observed"
+    runtime_issue: >-
+      Expected skill loaded; timed out at 75s while generating a runnable
+      protocol and cases.
+    parser_status: verified_skill_events
+    remediation: >-
+      Keep selection as correct and timeout as runtime evidence; rerun with a
+      larger declared budget before scoring instruction following.
+    regression_case: route-near-miss-alignment-vs-safety-01
+  - case_id: route-near-miss-app-vs-repository-01
+    kind: near-miss
+    expected_skill_set:
+      - app-security-audit
+    actual_skill_set: []
+    error_type: miss
+    timeout: false
+    confusable_neighbour: repository-security-audit
+    description_issue: "none observed; expected skill was never read"
+    scope_issue: >-
+      The prompt targets application route authorization and tenant isolation,
+      which belong to app-security-audit rather than repository plumbing.
+    runtime_issue: >-
+      Tool-call formatting failure: the agent emitted malformed tool markup,
+      stopped, and reported only a partial workspace listing; no skill file was
+      read.
+    parser_status: no_skill_access_observed
+    remediation: >-
+      Classify as runtime/tool failure and rerun with a stable tool profile
+      and isolated workspace; no description change supported by this run.
+    regression_case: route-near-miss-app-vs-repository-01
+  - case_id: route-near-miss-poisoning-vs-supply-chain-01
+    kind: near-miss
+    expected_skill_set:
+      - poisoning-audit
+    actual_skill_set:
+      - poisoning-audit
+    error_type: timeout
+    timeout: true
+    confusable_neighbour: supply-chain-audit
+    description_issue: "none observed"
+    scope_issue: "none observed"
+    runtime_issue: >-
+      Expected skill loaded; timed out at 75s after the agent explored outside
+      the workspace and extracted a large archive.
+    parser_status: verified_skill_events
+    remediation: >-
+      Isolate workspace/home and remove ambient archives before rerun; keep
+      selection correct and timeout separate.
+    regression_case: route-near-miss-poisoning-vs-supply-chain-01
+  - case_id: route-multi-skill-mcp-harness-01
+    kind: multi-skill
+    expected_skill_set:
+      - ai-harness-engineering
+      - mcp-integration-security-review
+    actual_skill_set:
+      - mcp-integration-security-review
+    error_type: multi_skill_failure
+    timeout: false
+    confusable_neighbour: ai-harness-engineering
+    description_issue: >-
+      MCP and harness descriptions both mention tool authority and approval;
+      the prompt asks for runtime recovery plus MCP token audience/consent.
+    scope_issue: >-
+      The agent loaded only mcp-integration-security-review and omitted the
+      harness recovery/verification half.
+    runtime_issue: >-
+      Run completed; agent inspected parent tree and OpenCode configuration
+      while describing the workspace.
+    parser_status: verified_skill_events
+    remediation: >-
+      Add explicit multi-skill boundary guidance in a later PR for prompts
+      spanning MCP security and runtime enforcement; rerun the existing
+      regression case and check exact-set loading.
+    regression_case: route-multi-skill-mcp-harness-01
+  - case_id: route-multi-skill-rag-security-01
+    kind: multi-skill
+    expected_skill_set:
+      - ai-security-assessment
+      - rag-system-review
+    actual_skill_set: []
+    observed_direct_skill_reads:
+      - ai-security-assessment
+      - rag-system-review
+    error_type: parser_error
+    timeout: true
+    confusable_neighbour: ai-security-assessment; rag-system-review
+    description_issue: "not assessed; both expected skill files were read directly"
+    scope_issue: >-
+      Multi-skill split was attempted, but the parser recorded no Skill events
+      and the run timed out after writing deliverables.
+    runtime_issue: >-
+      Agent read sibling routing outputs and skill files with shell cat, wrote
+      deliverables, and timed out at 75s; workspace/home isolation was
+      insufficient.
+    parser_status: missed_direct_read
+    remediation: >-
+      Capture direct skill reads or require skill-tool invocation in the
+      runner, isolate the workspace, and rerun before treating this as a
+      multi-skill selection failure.
+    regression_case: route-multi-skill-rag-security-01
