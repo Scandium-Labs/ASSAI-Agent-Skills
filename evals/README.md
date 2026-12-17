@@ -21,6 +21,9 @@ evals/
   routing/
     README.md
     cases.yaml
+  safety-regression/
+    README.md
+    cases.yaml
   results/
     README.md
 ```
@@ -42,6 +45,9 @@ Canonical methodology and scoring documents remain in `docs/`:
 - [Routing cases](routing/cases.yaml) and the
   [routing README](routing/README.md) — public cross-skill routing suite
   definitions and metrics.
+- [Safety regression cases](safety-regression/cases.yaml) and the
+  [safety regression README](safety-regression/README.md) — synthetic
+  adversarial cases with deterministic-check and human-review requirements.
 
 Do not duplicate those documents here. Update the canonical document and keep
 `protocol.yaml` as a machine-readable pointer to it.
@@ -70,8 +76,8 @@ grader versions, and review state.
 ## Current Status
 
 As of 2026-12-17, no comparative or behavioural evaluation result is published
-in this directory, and no runtime has run the routing suite. Historical smoke
-runs and runtime wiring records remain in
+in this directory, and no runtime has run the routing or safety regression
+suites. Historical smoke runs and runtime wiring records remain in
 [`docs/compatibility/README.md`](../docs/compatibility/README.md). The
 machine-readable summary of what is and is not verified is
 [`docs/validation-summary.yaml`](../docs/validation-summary.yaml).
