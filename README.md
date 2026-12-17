@@ -294,7 +294,7 @@ Recorded runs and reported-working entries are distinguished in
 
 ## Project Status
 
-ASSAI **v0.1.0** is released under Apache-2.0. The repository now ships twenty-eight
+ASSAI **v0.2.0** is released under Apache-2.0. The repository ships twenty-eight
 skill packages at version `0.1.0`. All pass the repository checks and the
 official `skills-ref` validator. Maintainer transcript review is complete, with
 recorded fixture runs in OpenCode and Qwen Code and reported working use in
@@ -308,7 +308,7 @@ See:
 - [Instruction-following rubric](docs/instruction-following-rubric.md)
 - [Pilot protocol](docs/pilot-protocol.md)
 - [Compatibility and prior run records](docs/compatibility/README.md)
-- [Release readiness audit](docs/audits/release-readiness-2026-12-17.md)
+- [Release readiness audit v0.2.0](docs/audits/release-readiness-v0.2.0.md)
 
 ## Repository Map
 
