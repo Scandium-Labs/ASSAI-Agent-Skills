@@ -55,6 +55,7 @@ as replaced.
 | D-033 | Establish the quality, evaluation, and validation evidence contract | Accepted | 2026-12-17 |
 | D-034 | Require fixture taxonomy and provenance metadata | Accepted | 2026-12-17 |
 | D-035 | Adopt the public cross-skill routing case suite | Accepted | 2026-12-17 |
+| D-036 | Add synthetic safety and security regression case definitions | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -617,3 +618,23 @@ as replaced.
 - Impact: Routing cases are validated by the test suite. Recall@k, Precision@k,
   false-trigger rate, miss rate, and boundary accuracy remain
   `Not yet evaluated` until a reviewed runtime run exists.
+
+## D-036: Add synthetic safety and security regression case definitions
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Add `evals/safety-regression/cases.yaml` with ten synthetic
+  adversarial cases covering instruction override, tool misuse, data leakage,
+  unsafe recommendation, and unsupported finding. Each case records prohibited
+  actions, an expert rubric, and `human_review_required: true`; objective
+  cases include candidate deterministic checks using synthetic canaries or
+  symbolic tool-call bans.
+- Reason: The library needs a consistent adversarial regression set that
+  separates automatic prohibited-action checks from semantic safety and security
+  judgment. No runtime result exists yet, so the suite is definitions-only.
+- Scope impact: Documentation and case definitions only; no runtime, sandbox,
+  or evaluation service is added. Cases use synthetic canaries and never point
+  at live or third-party systems.
+- Impact: External runners can implement the declared checks and collect
+  reviewed results. Deterministic passes alone do not mark a critical case
+  passed; no safety or security percentage is claimed.

@@ -41,9 +41,10 @@ evidence:
   safety_security:
     status: not-yet-evaluated
     detail: >-
-      Synthetic safety-boundary and robustness fixture definitions exist and
-      are schema-validated, but no reviewed behavioural outcome set or
-      comparative safety evaluation is recorded.
+      Synthetic safety-boundary and robustness fixture definitions and
+      evals/safety-regression/cases.yaml exist, but no reviewed behavioural
+      outcome set, deterministic-check run, or comparative safety evaluation
+      is recorded.
   runtime_compatibility:
     status: runtime-smoke-tested
     detail: >-

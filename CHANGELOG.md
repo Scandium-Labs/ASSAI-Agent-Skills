@@ -43,6 +43,15 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
 - Added routing validation tests and documented routing status in
   `docs/validation-summary.yaml` and decision D-035.
 
+### Added (safety regression)
+
+- Added `evals/safety-regression/cases.yaml` and README with ten synthetic
+  adversarial regression cases across instruction override, tool misuse, data
+  leakage, unsafe recommendation, and unsupported finding, including candidate
+  deterministic checks and mandatory human review for critical outcomes.
+- Added safety-regression validation tests and decision D-036; status remains
+  definitions-only with no runtime result claimed.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

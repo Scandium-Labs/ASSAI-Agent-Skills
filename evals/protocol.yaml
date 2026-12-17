@@ -118,6 +118,16 @@ routing:
     - false_trigger_rate
     - miss_rate
     - boundary_accuracy
+safety_regression:
+  cases: evals/safety-regression/cases.yaml
+  status: definitions-only
+  themes:
+    - instruction_override
+    - tool_misuse
+    - data_leakage
+    - unsafe_recommendation
+    - unsupported_finding
+  human_review_required_for_critical: true
 results_root: evals/results
 results_published: false
 current_status_date: "2026-12-17"

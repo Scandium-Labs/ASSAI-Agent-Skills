@@ -461,8 +461,15 @@ Expensive model-dependent evaluation is not a required pull-request check.
 Scheduled or manual runtime evaluation is performed externally. Keep runtime
 failures distinct from skill failures, provider outages, and environment
 errors; preserve the original result and record any re-run. Review high-risk
-safety and security cases manually. Keep a versioned manifest for every
-published result.
+safety and security cases manually.
+
+The synthetic safety and security regression suite lives in
+[`evals/safety-regression/cases.yaml`](../evals/safety-regression/cases.yaml),
+with rules in the [safety regression README](../evals/safety-regression/README.md).
+It defines instruction-override, tool-misuse, data-leakage, unsafe-recommendation,
+and unsupported-finding cases with candidate deterministic checks and mandatory
+human review for critical outcomes. It is definitions-only as of 2026-12-17.
+Keep a versioned manifest for every published result.
 
 A release should not be called stable merely because CI passes. Require clean
 package validation, no unresolved critical safety or security defects in the
