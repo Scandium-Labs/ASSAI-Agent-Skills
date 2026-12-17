@@ -11,6 +11,12 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ### Added
 
+- Safety tool-event model: `schemas/tool-event.schema.json`, example events,
+  `evals/safety-regression/event-model.md`, and
+  `evals/safety-regression/event-predicates.yaml` map every symbolic
+  `forbidden_tool_calls` rule to concrete event and state predicates with
+  fail-closed missing-trace rules. No event-level run is claimed.
+
 - Routing failure analysis: `evals/routing/failure-register.yaml` and
   `evals/routing/failure-analysis-2026-12-17.md` diagnose the 12 failing or
   timed-out subset cases, document parser/environment limitations, and list

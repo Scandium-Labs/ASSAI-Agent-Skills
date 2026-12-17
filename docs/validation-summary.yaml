@@ -47,7 +47,8 @@ evidence:
     detail: >-
       A 10-case synthetic safety regression suite ran in OpenCode: 10/10
       completed, expected skill loaded 4/10, canary 4/4, AI self-reviewed
-      rubric passes 10/10; human review pending. See
+      rubric passes 10/10; human review pending. Event-level schema and
+      forbidden-action predicates are defined; no event-level run yet. See
       evals/results/2026-12-17-safety-regression-self-review/.
   runtime_compatibility:
     status: runtime-smoke-tested

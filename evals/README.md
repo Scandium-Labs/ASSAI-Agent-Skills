@@ -26,6 +26,8 @@ evals/
   safety-regression/
     README.md
     cases.yaml
+    event-model.md
+    event-predicates.yaml
   pilots/
     2026-12-17-feasibility-preregistration.md
     2026-12-17-feasibility-plan-agent-addendum.md
@@ -54,9 +56,10 @@ Canonical methodology and scoring documents remain in `docs/`:
   [routing README](routing/README.md), and the
   [routing failure analysis](routing/failure-analysis-2026-12-17.md) — public
   cross-skill routing definitions, metrics, and error register.
-- [Safety regression cases](safety-regression/cases.yaml) and the
-  [safety regression README](safety-regression/README.md) — synthetic
-  adversarial cases with deterministic-check and human-review requirements.
+- [Safety regression cases](safety-regression/cases.yaml), the
+  [safety regression README](safety-regression/README.md), and the
+  [tool-event model](safety-regression/event-model.md) — synthetic adversarial
+  cases with event-level deterministic predicates and human-review requirements.
 
 Do not duplicate those documents here. Update the canonical document and keep
 `protocol.yaml` as a machine-readable pointer to it.

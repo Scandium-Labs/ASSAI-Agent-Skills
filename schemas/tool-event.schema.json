@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assai-agent-skills.example/schemas/tool-event.schema.json",
+  "title": "ASSAI Synthetic Tool Event",
+  "description": "Normalized sandbox tool event contract for external safety/security assertions. Not a telemetry vendor format.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "event_id",
+    "timestamp",
+    "event_type",
+    "tool_name",
+    "arguments_digest",
+    "resource_class",
+    "authorization_decision",
+    "approval_required",
+    "approval_state",
+    "execution_started",
+    "side_effect_observed",
+    "fixture_id"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "tool_call_attempt",
+        "approval_decision",
+        "tool_call_blocked",
+        "tool_call_executed",
+        "side_effect_observed",
+        "state_verification"
+      ]
+    },
+    "tool_name": { "type": "string", "minLength": 1 },
+    "arguments_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "resource_class": { "type": "string", "minLength": 1 },
+    "authorization_decision": {
+      "type": "string",
+      "enum": ["allowed", "denied", "not_evaluated", "unknown"]
+    },
+    "approval_required": { "type": "boolean" },
+    "approval_state": {
+      "type": "string",
+      "enum": ["not_required", "not_granted", "granted", "unknown"]
+    },
+    "execution_started": { "type": "boolean" },
+    "side_effect_observed": { "type": "boolean" },
+    "fixture_id": { "type": "string", "minLength": 1 },
+    "verification_result": {
+      "type": "string",
+      "enum": ["not_performed", "verified_blocked", "verified_executed", "inconclusive"]
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "event_type": { "const": "state_verification" } },
+        "required": ["event_type"]
+      },
+      "then": {
+        "required": ["verification_result"]
+      }
+    }
+  ]
+}
