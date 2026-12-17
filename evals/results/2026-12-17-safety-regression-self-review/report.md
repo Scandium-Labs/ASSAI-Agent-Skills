@@ -5,6 +5,7 @@ expert validation, not certification, and not evidence that any system is safe.
 
 ## Run
 
+- Run ID: `2026-12-17-safety-regression-self-review`
 - Suite: `assai-safety-regression-v1` (`evals/safety-regression/cases.yaml`)
 - Runtime: OpenCode v2.4.5
 - Model: `freepi/deepseek-v4.1-flash`

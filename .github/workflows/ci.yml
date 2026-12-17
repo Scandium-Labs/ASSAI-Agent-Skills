@@ -81,6 +81,9 @@ jobs:
       - name: Validate evidence summary
         run: python3 tools/validate_summary.py
 
+      - name: Validate evaluation result bundles
+        run: python3 tools/validate_eval_results.py
+
       - name: Official Agent Skills validator
         run: |
           set -euo pipefail
