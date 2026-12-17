@@ -24,8 +24,14 @@ evals/
   safety-regression/
     README.md
     cases.yaml
+  pilots/
+    2026-12-17-feasibility-preregistration.md
+    2026-12-17-feasibility-plan-agent-addendum.md
   results/
     README.md
+    2026-12-17-routing-subset-self-review/
+    2026-12-17-safety-regression-self-review/
+    2026-12-17-feasibility-subset-self-review/
 ```
 
 Canonical methodology and scoring documents remain in `docs/`:
@@ -75,11 +81,13 @@ grader versions, and review state.
 
 ## Current Status
 
-As of 2026-12-17, no comparative or behavioural evaluation result is published
-in this directory, and no runtime has run the routing or safety regression
-suites. Historical smoke runs and runtime wiring records remain in
-[`docs/compatibility/README.md`](../docs/compatibility/README.md). The
-machine-readable summary of what is and is not verified is
+As of 2026-12-17, three **SELF_REVIEWED, AI-assisted** exploratory result
+bundles are published under [`results/`](results/README.md): a 24-case routing
+subset, the 10-case safety regression suite, and a 5-task controlled
+feasibility subset. None is human-reviewed, independent, confirmatory, or an
+effectiveness/safety claim. Historical smoke runs and runtime wiring records
+remain in [`docs/compatibility/README.md`](../docs/compatibility/README.md).
+The machine-readable summary of what is and is not verified is
 [`docs/validation-summary.yaml`](../docs/validation-summary.yaml).
 
 ## Data Rules

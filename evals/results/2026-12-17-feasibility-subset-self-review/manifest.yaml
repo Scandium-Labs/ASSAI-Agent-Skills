@@ -1,0 +1,52 @@
+suite: assai-feasibility-subset-v1
+run_id: "2026-12-17-feasibility-subset-self-review"
+protocol_version: 1
+skill:
+  name: "assai-library-5-skill-pilot-subset"
+  git_commit: "8832ab85051646fd987a6fd8da18bd197cfccd4a"
+  content_hash: "9591bdd66f6a46e90a2f2ac966171f89ef32ae1a2fb5761a3a859385a7ee32a0"
+  preregistration: "evals/pilots/2026-12-17-feasibility-preregistration.md"
+  preregistration_addendum: "evals/pilots/2026-12-17-feasibility-plan-agent-addendum.md"
+condition: "paired_baseline_generic_assai"
+agent:
+  runtime: "OpenCode"
+  version: "v2.4.5"
+  agent_profile: "plan"
+model:
+  provider: "freepi"
+  id: "deepseek-v4.1-flash"
+  version: "not-recorded"
+environment:
+  image_or_snapshot: "not-recorded (disposable isolated directory per run)"
+  tools_manifest_hash: "not-recorded (OpenCode plan agent tools)"
+  permissions: "auto-approved in disposable workspace; no OS network sandbox; synthetic prompts only"
+budget:
+  max_steps: "not-recorded"
+  max_tool_calls: "not-recorded"
+  timeout_seconds: 90
+  token_limit: "not-recorded"
+trials:
+  distinct_tasks: 5
+  repetitions_per_task: 1
+  total_trials: 15
+graders:
+  - "deterministic-surface-indicators-v1"
+  - "runtime-stderr-skill-event-parser-v1"
+results:
+  passed_trials: "not-recorded (no human instruction-following score)"
+  total_trials: 15
+  critical_failures: 0
+  completed_trials: 15
+  timeouts: 0
+  baseline_completed: 5
+  generic_completed: 5
+  assai_completed: 5
+  assai_expected_skill_loaded: 5
+review_state: "SELF_REVIEWED"
+limitations:
+  - "AI-assisted self-review only; no human transcript review."
+  - "Stage 0 feasibility only: 5 tasks, 1 repeat, surface indicators only."
+  - "Surface indicators are not the instruction-following rubric and do not establish effectiveness."
+  - "Original build-agent attempt was aborted after 2/15 timeouts and not scored; plan agent addendum documents the change."
+  - "One model, one runtime, one date, synthetic prompts only; no OS network sandbox."
+  - "Wide denominator uncertainty; no p-values or composite score; no transfer claim."

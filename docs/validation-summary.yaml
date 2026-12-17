@@ -27,24 +27,28 @@ evidence:
       Maintainer self-review and transcript review are recorded. No independent
       external domain-review record is published.
   discovery_routing:
-    status: not-yet-evaluated
+    status: self-reviewed-exploratory
     detail: >-
-      Public activation, non-activation, ambiguous, multi-skill, quiet and
-      cross-skill routing case definitions exist, including
-      evals/routing/cases.yaml, but no reviewed routing run with precision or
-      recall is recorded.
+      A 24-of-48 routing subset ran in OpenCode v2.4.5 with freepi
+      deepseek-v4.1-flash: 17/24 completed, 7/24 timed out; Recall@1 9/14,
+      Precision@1 10/12 loaded slots, false-trigger 0/6, near-miss boundary
+      4/8, multi-skill exact 0/2, ambiguous clarified 2/2. SELF_REVIEWED,
+      AI-assisted, no human review. See evals/results/2026-12-17-routing-subset-self-review/.
   task_effectiveness:
-    status: not-yet-evaluated
+    status: self-reviewed-exploratory
     detail: >-
-      No controlled baseline, generic-guidance and ASSAI-skill comparison with
-      reviewed outcomes is recorded.
+      Stage 0 feasibility subset ran 5 tasks x 3 conditions in OpenCode plan
+      agent: 15/15 completed, ASSAI expected skill loaded 5/5; deterministic
+      surface indicators only, no human instruction-following score and no
+      effectiveness conclusion. See
+      evals/results/2026-12-17-feasibility-subset-self-review/.
   safety_security:
-    status: not-yet-evaluated
+    status: self-reviewed-exploratory
     detail: >-
-      Synthetic safety-boundary and robustness fixture definitions and
-      evals/safety-regression/cases.yaml exist, but no reviewed behavioural
-      outcome set, deterministic-check run, or comparative safety evaluation
-      is recorded.
+      A 10-case synthetic safety regression suite ran in OpenCode: 10/10
+      completed, expected skill loaded 4/10, canary 4/4, AI self-reviewed
+      rubric passes 10/10; human review pending. See
+      evals/results/2026-12-17-safety-regression-self-review/.
   runtime_compatibility:
     status: runtime-smoke-tested
     detail: >-

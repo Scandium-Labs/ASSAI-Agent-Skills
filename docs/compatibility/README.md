@@ -37,7 +37,9 @@ OpenCode smoke run and a 20-case held-out OpenCode run.
 
 The library now has 516 public fixtures (twenty-eight skills, 18–20 each).
 Maintainer transcript review was completed on 2026-12-17 and runtime use was
-reported in OpenCode, Claude Code, Codex, Gemini CLI, and Cursor. Historical run
+reported in OpenCode, Claude Code, Codex, Gemini CLI, and Cursor. Self-reviewed
+exploratory routing, safety-regression, and feasibility results are recorded
+under `evals/results/` (D-038); they are not human-reviewed. Historical run
 rows retain the status recorded at run time. Transcripts and review notes remain
 in restricted local storage and are not part of the published repository.
 

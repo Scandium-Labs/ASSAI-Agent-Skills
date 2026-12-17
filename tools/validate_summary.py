@@ -33,6 +33,7 @@ EVIDENCE_STATUSES = {
     "runtime-smoke-tested",
     "behaviourally-evaluated",
     "comparatively-evaluated",
+    "self-reviewed-exploratory",
     "expert-reviewed",
     "maintainer-reviewed",
     "not-yet-evaluated",

@@ -1,0 +1,59 @@
+suite: assai-routing-v1-subset
+run_id: "2026-12-17-routing-subset-self-review"
+protocol_version: 1
+skill:
+  name: "assai-library-28-skills"
+  git_commit: "8832ab85051646fd987a6fd8da18bd197cfccd4a"
+  content_hash: "9591bdd66f6a46e90a2f2ac966171f89ef32ae1a2fb5761a3a859385a7ee32a0"
+  suite_hash: "e2702cd3dd7f12dcbc0dcbddf1a05414c1950c3f50b7aea31cc70b70e8ec9631"
+condition: "assai_all_skills_installed"
+agent:
+  runtime: "OpenCode"
+  version: "v2.4.5"
+model:
+  provider: "freepi"
+  id: "deepseek-v4.1-flash"
+  version: "not-recorded"
+environment:
+  image_or_snapshot: "not-recorded (disposable isolated directory per case)"
+  tools_manifest_hash: "not-recorded (OpenCode default build agent tools)"
+  permissions: "auto-approved in disposable workspace; no OS network sandbox; synthetic prompts only"
+budget:
+  max_steps: "not-recorded"
+  max_tool_calls: "not-recorded"
+  timeout_seconds: 75
+  token_limit: "not-recorded"
+trials:
+  distinct_tasks: 24
+  repetitions_per_task: 1
+  total_trials: 24
+graders:
+  - "opencode-stderr-skill-event-parser-v1"
+  - "ai-self-review-ambiguous-output-v1"
+results:
+  passed_trials: "not-recorded (no composite pass/fail)"
+  total_trials: 24
+  critical_failures: 0
+  completed_trials: 17
+  timeouts: 7
+  true_rate_limited_runs: 0
+  recall_at_1: "9/14"
+  recall_at_3: "9/14"
+  precision_at_1: "10/12 loaded slots"
+  precision_at_3: "10/16 loaded slots"
+  false_trigger_rate: "0/6"
+  miss_rate: "5/14"
+  near_miss_boundary_accuracy: "4/8"
+  multi_skill_exact_set: "0/2"
+  ambiguous_clarified: "2/2"
+review_state: "SELF_REVIEWED"
+limitations:
+  - "AI-assisted self-review only; no human transcript review."
+  - "Stratified 24-of-48 subset, not the full routing suite."
+  - "One repeat per case, one model, one runtime, one date."
+  - "7/24 runs timed out at 75s; selection observed before timeout is included and timeout is reported."
+  - "12/24 runs selected no skill; precision is undefined for those and Precision@k is calculated only over loaded slots."
+  - "Multi-skill scoring used exact set; both cases failed exact set."
+  - "Skill loading parsed from OpenCode stderr events; semantic output quality was not scored."
+  - "Single runtime without an OS sandbox; synthetic prompts only."
+  - "Small denominators; Wilson intervals are wide and exploratory."

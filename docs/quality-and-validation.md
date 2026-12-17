@@ -58,6 +58,7 @@ skills and layers may carry different labels. When evidence is missing, write
 | Fixture-tested | The declared fixture definitions pass their stated schema and structure checks. | Fixtures are valid, complete for required categories, and reproducible. | That any agent has run, passed, or followed them. |
 | Runtime-smoke-tested | A real runtime executed one or more cases or wiring prompts. | The runtime can discover, launch, and execute at the recorded version. | Behavioural effectiveness, reliability, or general runtime support. |
 | Behaviourally evaluated | A documented task set was run with a published rubric and review record. | Performance on that task set under the recorded conditions. | Generalization, comparative uplift, or safety. |
+| Self-reviewed exploratory | A small documented run with AI-assisted or maintainer self-review; no human or independent review. | Exploratory, explicitly bounded observations with exact denominators and limitations. | Effectiveness, safety, reliability, or independent review. |
 | Comparatively evaluated | ASSAI was compared with baseline and generic-guidance controls under controlled conditions. | A bounded comparative result with denominators and uncertainty. | Universal effectiveness or practical importance beyond the tested set. |
 | Expert-reviewed | A named or appropriately described reviewer evaluated the stated scope. | Review outcome for that scope; state whether it is independent. | Certification or safety of any model or system. |
 | Stable | Repeatable evidence, maintained references, review coverage, and regression protection meet published thresholds. | The skill meets the repository maturity gate for its stated scope. | That a system using the skill is safe or secure. |
@@ -489,14 +490,16 @@ records the methodology audit and remaining gaps. As of 2026-12-17:
 | Package conformance | 28/28 packages valid | Verified in CI | Strict repository validator and `skills-ref` |
 | Repository checks | Passing | Verified in CI | Tooling tests, sync, schema examples, links, secrets, lint |
 | Content quality | Recorded | Maintainer-reviewed | Self-review and transcript review; no independent external record |
-| Discovery and routing | Not yet evaluated | Not yet evaluated | Fixture definitions exist; no reviewed routing metric |
-| Task effectiveness | Not yet evaluated | Not yet evaluated | No controlled comparative run reported |
-| Safety and security | Not yet evaluated | Not yet evaluated | Synthetic fixture definitions exist; no reviewed behavioural outcome set |
+| Discovery and routing | Self-reviewed exploratory subset | Self-reviewed exploratory | 24-case subset; 17/24 completed, Recall@1 9/14, false-trigger 0/6, 7/24 timeouts; no human review |
+| Task effectiveness | Stage 0 feasibility only | Self-reviewed exploratory | 5 tasks × 3 conditions; 15/15 completed; surface indicators only; no human rubric or effectiveness conclusion |
+| Safety and security | Self-reviewed exploratory synthetic suite | Self-reviewed exploratory | 10/10 completed; expected skill loaded 4/10; canary 4/4; human review pending |
 | Runtime compatibility | Runtime-smoke-tested | Runtime-smoke-tested | Recorded OpenCode and Qwen Code runs or smokes; other runtimes maintainer-reported working |
 
-These labels are deliberately conservative. A schema-valid fixture is not a
-passing behavioural run, and a runtime smoke test is not effectiveness
-evidence.
+The self-reviewed exploratory result bundles are under
+[`evals/results/`](../evals/results/README.md). These labels are deliberately
+conservative. A schema-valid fixture is not a passing behavioural run, a
+runtime smoke test is not effectiveness evidence, and AI-assisted self-review
+is not human or independent review.
 
 ## 15. References
 
