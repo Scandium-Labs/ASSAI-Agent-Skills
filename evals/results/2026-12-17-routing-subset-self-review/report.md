@@ -5,6 +5,7 @@ result, and not an effectiveness or safety claim.
 
 ## Run
 
+- Run ID: `2026-12-17-routing-subset-self-review`
 - Suite: `assai-routing-v1` (`evals/routing/cases.yaml`), stratified subset of
   24 of 48 cases
 - Runtime: OpenCode v2.4.5

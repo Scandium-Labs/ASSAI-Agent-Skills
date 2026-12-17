@@ -83,6 +83,7 @@ python3 tools/sync_shared.py --check
 python3 tools/validate_skills.py --strict
 python3 tools/validate_examples.py
 python3 tools/validate_summary.py
+python3 tools/validate_eval_results.py
 python3 tools/check_links.py
 python3 tools/scan_secrets.py
 python3 -m pytest

@@ -68,6 +68,10 @@ confirmatory or human-reviewed evidence.
 
 ## Result Manifests
 
+Published result bundles are checked by `python3 tools/validate_eval_results.py`
+and by CI for identity, arithmetic, metric consistency, provenance, review
+labels, interval bounds, and absence of transcript/raw-output files.
+
 [`manifest.template.yaml`](manifest.template.yaml) is the required starting
 point for a published result manifest. Copy it to
 `evals/results/<YYYY-MM-DD>-<suite>/manifest.yaml` only when a real run is

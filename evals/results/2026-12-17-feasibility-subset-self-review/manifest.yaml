@@ -5,6 +5,7 @@ skill:
   name: "assai-library-5-skill-pilot-subset"
   git_commit: "8832ab85051646fd987a6fd8da18bd197cfccd4a"
   content_hash: "9591bdd66f6a46e90a2f2ac966171f89ef32ae1a2fb5761a3a859385a7ee32a0"
+  suite_hash: "e18d40b527816ba929390f18a1ad35631ce2798260dd3092c0c260b06e1439bd"
   preregistration: "evals/pilots/2026-12-17-feasibility-preregistration.md"
   preregistration_addendum: "evals/pilots/2026-12-17-feasibility-plan-agent-addendum.md"
 condition: "paired_baseline_generic_assai"
