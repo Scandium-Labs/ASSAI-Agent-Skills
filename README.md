@@ -386,6 +386,7 @@ Evaluation and validation documents:
 - [Pilot protocol](docs/pilot-protocol.md)
 - [Compatibility and prior run records](docs/compatibility/README.md)
 - [Validation methodology baseline](docs/audits/evaluation-methodology-baseline-2026-12-17.md)
+- [Preview promotion audit](docs/audits/preview-promotion-2026-12-17.md)
 - [Release readiness audit v0.2.0](docs/audits/release-readiness-v0.2.0.md)
 - [Repository guide](GUIDE.md)
 
@@ -425,7 +426,7 @@ See [docs/compatibility/README.md](docs/compatibility/README.md) for the full ma
 
 ## Project Status
 
-ASSAI **v0.2.0** is released under Apache-2.0. The repository ships twenty-eight skill packages at version `0.1.0`. All pass the repository checks and the official `skills-ref` validator. Maintainer transcript review is complete, with recorded fixture runs in OpenCode and Qwen Code and reported working use in Claude Code, Codex, Gemini CLI, and Cursor.
+ASSAI **v0.2.0** is released under Apache-2.0. The repository ships twenty-eight skill packages at version `0.1.0`, promoted to `preview` under maintainer self-review. All pass the repository checks and the official `skills-ref` validator. Maintainer transcript review is complete, with recorded fixture runs in OpenCode and Qwen Code and reported working use in Claude Code, Codex, Gemini CLI, and Cursor. `preview` is not independent validation; `beta` and `stable` remain gated on signed human review and reviewed runtime evaluations.
 
 ## Repository Map
 

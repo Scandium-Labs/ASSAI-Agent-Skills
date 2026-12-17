@@ -56,6 +56,20 @@ in restricted local storage and are not part of the published repository.
 | OpenCode | v2.4.5; `apinex/free/deepseek-v4.1-flash` | 2026-12-16 | `app-security-audit`, `repository-security-audit` | Attempted all 36 fixtures (18 per skill) | 1 | 4 completed (2 loaded), 1 timeout, 31 provider-quota errors; no complete suite | Free provider quota was exhausted partway through. Recorded as execution failure, not skill failure. Maintainer transcript review completed 2026-12-17. |
 | OpenCode under bwrap | v2.4.5; local `ollama/qwen2.5:0.5b-instruct`; bubblewrap 0.11.1 | 2026-12-16 | `agent-architecture-review` | 1 wiring prompt | 1 | Executed; generic model output; not a skill evaluation | Read-only host root with writable temp workspace/data/cache; pid/uts/ipc unshared; network not isolated. Wrapper launch only. |
 | Qwen Code | 0.30.3; local `ollama/qwen2.5:0.5b-instruct` | 2026-12-17 | 15 expansion skills | 15 selected: first activation fixture per skill | 1 | 15/15 executed; 15 need review | Tiny local model; runtime wiring only. Output 76 to 6,643 characters. |
+| OpenCode | v2.4.5; `numes/deepseek/deepseek-v4.1-flash:free` | 2026-12-17 | 7 gap skills | 7 selected: first activation fixture per skill | 1 | 7/7 loaded expected skill; 2 completed, 5 timed out after skill load | Isolated workspace per skill. `agent-architecture-review`, `mcp-integration-security-review`, `rag-system-review`, `dataset-quality-audit`, `model-documentation-review`, `injection-hardening`, `sycophancy-calibration`. Runtime wiring only; no human transcript review. |
+
+## Gap-Skill Activation Smoke (OpenCode)
+
+- On 2026-12-17, the first activation fixture for each of the seven skills
+  without a recorded per-skill runtime run ran once in OpenCode v2.4.5 with
+  `numes/deepseek/deepseek-v4.1-flash:free`.
+- All 7/7 loaded the expected skill. Two completed (`agent-architecture-review`,
+  `dataset-quality-audit`); five timed out after 45 seconds after the expected
+  skill was loaded (`mcp-integration-security-review`, `rag-system-review`,
+  `model-documentation-review`, `injection-hardening`,
+  `sycophancy-calibration`).
+- Outputs and stderr remain in restricted local storage. This is runtime wiring
+  evidence only; no human reviewed these transcripts.
 
 ## New-Skill Activation Smoke
 

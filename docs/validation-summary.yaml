@@ -3,7 +3,7 @@ as_of: "2026-12-17"
 release:
   repository: v0.2.0
   skill_version: "0.1.0"
-  skill_status: experimental
+  skill_status: preview
 counts:
   skills: 28
   domains: 6
