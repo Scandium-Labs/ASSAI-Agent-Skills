@@ -7,6 +7,11 @@ Scope: the evaluation and validation methodology added after the `v0.2.0`
 release: the evidence contract, fixture taxonomy metadata, public cross-skill
 routing suite, and synthetic safety/security regression definitions.
 
+Later on 2026-12-17, self-reviewed exploratory routing, safety-regression, and
+feasibility results were published under
+[`evals/results/`](../../evals/results/README.md). This baseline records the
+methodology state before those results and does not claim human review.
+
 ## 1. What Is Now In Place
 
 - [quality-and-validation.md](../quality-and-validation.md): six validation

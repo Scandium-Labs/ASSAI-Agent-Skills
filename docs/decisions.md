@@ -57,6 +57,7 @@ as replaced.
 | D-035 | Adopt the public cross-skill routing case suite | Accepted | 2026-12-17 |
 | D-036 | Add synthetic safety and security regression case definitions | Accepted | 2026-12-17 |
 | D-037 | Promote self-reviewed skills to preview and separate preview from beta review gates | Accepted | 2026-12-17 |
+| D-038 | Publish self-reviewed exploratory evaluation results and keep beta blocked | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -662,3 +663,25 @@ as replaced.
   unavailable.
 - Impact: Public descriptions must call this maintainer self-review, not
   independent validation. No skill is claimed stable or safe for deployment.
+
+## D-038: Publish self-reviewed exploratory evaluation results and keep beta blocked
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Publish three SELF_REVIEWED, AI-assisted exploratory result bundles
+  under `evals/results/`: a 24-of-48 routing subset, the 10-case synthetic
+  safety regression suite, and a Stage 0 5-task baseline/generic/ASSAI
+  feasibility subset. Record exact manifest, hashes, limitations, and failing
+  or timeout cases. Do not claim human review, independent review, behavioural
+  effectiveness, safety, or beta/stable readiness.
+- Reason: Real runtime runs were possible with OpenCode v2.4.5 and
+  `freepi/deepseek-v4.1-flash`; recording honest exploratory results is more
+  useful than leaving the results directories empty, provided claims stay
+  within the evidence.
+- Scope impact: Adds result bundles, pre-registration/addendum, validation
+  tests, and summary/README updates only. Raw transcripts remain in restricted
+  local storage and are not committed.
+- Impact: Routing, safety, and task-effectiveness rows now show self-reviewed
+  exploratory evidence, not "Not yet evaluated"; public human-reviewed
+  behavioural evidence remains absent. Beta/stable gates and independent
+  review requirements are unchanged.

@@ -1,5 +1,5 @@
 protocol_version: 1
-status: design-only
+status: active
 owner: Scandium Labs maintainers
 product_boundary: >-
   ASSAI defines evaluation cases, rubrics, metrics, and reporting contracts.
@@ -129,5 +129,12 @@ safety_regression:
     - unsupported_finding
   human_review_required_for_critical: true
 results_root: evals/results
-results_published: false
+results_published: true
+published_results:
+  - path: evals/results/2026-12-17-routing-subset-self-review
+    review_state: SELF_REVIEWED
+  - path: evals/results/2026-12-17-safety-regression-self-review
+    review_state: SELF_REVIEWED
+  - path: evals/results/2026-12-17-feasibility-subset-self-review
+    review_state: SELF_REVIEWED
 current_status_date: "2026-12-17"

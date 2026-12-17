@@ -52,6 +52,17 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 - Added safety-regression validation tests and decision D-036; status remains
   definitions-only with no runtime result claimed.
 
+### Added (self-reviewed exploratory evaluation results)
+
+- Published three SELF_REVIEWED, AI-assisted result bundles under
+  `evals/results/`: a 24-of-48 routing subset, the 10-case synthetic safety
+  regression suite, and a Stage 0 5-task controlled feasibility subset.
+- Added the feasibility pre-registration and plan-agent addendum, result
+  manifests, summaries, reports, and validation tests.
+- Updated README, validation summary, quality guide, and decision D-038.
+  Results are not human-reviewed, independent, confirmatory, or evidence of
+  effectiveness or safety.
+
 ### Documentation
 
 - Added `docs/audits/evaluation-methodology-baseline-2026-12-17.md` recording

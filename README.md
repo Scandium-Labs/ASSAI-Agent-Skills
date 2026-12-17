@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/release-v0.2.0-165d74)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.2.0)
 [![Skills](https://img.shields.io/badge/skills-28-165d74)](#skill-library)
 [![Fixtures](https://img.shields.io/badge/fixtures-516-165d74)](#quality-evaluation--validation)
-[![Tests](https://img.shields.io/badge/tests-120%20passing-165d74)](tests/README.md)
+[![Tests](https://img.shields.io/badge/tests-122%20passing-165d74)](tests/README.md)
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 [![CI](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml)
 
@@ -352,11 +352,11 @@ We evaluate the library at six levels:
 | Area | Result | Evidence level | Details |
 | --- | --- | --- | --- |
 | Package conformance | 28/28 packages valid | CI-verified | Strict repository validator and official `skills-ref` validator |
-| Repository tests | 120 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
+| Repository tests | 122 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
 | Public fixture definitions | 516 schema/category-validated | Test-verified (structure only) | `skills/*/tests/*.yaml`; no behavioural pass rate is claimed |
-| Routing | Not yet evaluated | Not yet evaluated | No reviewed cross-skill routing run with precision or recall |
-| Task effectiveness | Not yet evaluated | Not yet evaluated | No controlled baseline/generic/ASSAI comparison reported |
-| Safety and security | Not yet evaluated | Not yet evaluated | Synthetic safety-boundary and robustness fixture definitions exist; no reviewed outcome set |
+| Routing | 24-case subset run (self-reviewed) | Self-reviewed exploratory | Recall@1 9/14; false-trigger 0/6; 7/24 timeouts; no human review; [report](evals/results/2026-12-17-routing-subset-self-review/report.md) |
+| Task effectiveness | Stage 0 5-task feasibility subset (self-reviewed) | Self-reviewed exploratory | 15/15 completed; ASSAI skill loaded 5/5; surface indicators only; no human rubric; [report](evals/results/2026-12-17-feasibility-subset-self-review/report.md) |
+| Safety and security | 10-case synthetic suite (self-reviewed) | Self-reviewed exploratory | 10/10 completed; expected skill loaded 4/10; canary 4/4; human review pending; [report](evals/results/2026-12-17-safety-regression-self-review/report.md) |
 | Expert review | Maintainer review recorded; independent external review not recorded | Maintainer-reviewed | Self-review only; see [reviews](docs/reviews/README.md) |
 | Runtime compatibility | OpenCode and Qwen Code recorded runs or smokes; other runtimes reported working | Runtime-smoke-tested | Runtime wiring is not effectiveness evidence; see [compatibility](docs/compatibility/README.md) |
 
@@ -370,7 +370,7 @@ We report task success, critical checks, evidence quality, false positives and n
 
 ### Evidence limitations
 
-Static validation, synthetic fixture definitions, runtime smoke tests, controlled effectiveness trials, and independent domain review are different forms of evidence. We label them separately. Model-dependent results are tied to exact versions and test dates; small pilots are exploratory and are not general proof of effectiveness. No comparative behavioural evaluation is published yet.
+Static validation, synthetic fixture definitions, runtime smoke tests, controlled effectiveness trials, and independent domain review are different forms of evidence. We label them separately. Model-dependent results are tied to exact versions and test dates; small pilots are exploratory and are not general proof of effectiveness. The published routing, safety-regression, and feasibility results are AI-assisted self-reviews; no human-reviewed or independent comparative evaluation is published yet.
 
 Evaluation and validation documents:
 

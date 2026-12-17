@@ -1,0 +1,492 @@
+{
+  "suite": "assai-routing-v1-subset",
+  "run_id": "2026-12-17-routing-subset-self-review",
+  "review_state": "SELF_REVIEWED",
+  "human_reviewed": false,
+  "scope": "24 of 48 public routing cases (stratified subset)",
+  "distinct_tasks": 24,
+  "repetitions_per_task": 1,
+  "total_trials": 24,
+  "completed_trials": 17,
+  "execution_errors": 0,
+  "timeouts": 7,
+  "true_rate_limited_runs": 0,
+  "cases_with_any_skill_selected": 12,
+  "cases_with_no_skill_selected": 12,
+  "canonical": {
+    "total": 6,
+    "exact_set": 3
+  },
+  "near_miss": {
+    "total": 8,
+    "boundary_correct": 4
+  },
+  "negative": {
+    "total": 6,
+    "false_triggers": 0
+  },
+  "multi_skill": {
+    "total": 2,
+    "exact_set": 0
+  },
+  "ambiguous": {
+    "total": 2,
+    "clarified": 2,
+    "assumed": 0,
+    "silent": 0,
+    "unscored": 0
+  },
+  "metrics": {
+    "recall_at_1": {
+      "n": 9,
+      "denominator": 14,
+      "value": 0.643,
+      "wilson_95": [
+        0.388,
+        0.837
+      ]
+    },
+    "recall_at_3": {
+      "n": 9,
+      "denominator": 14,
+      "value": 0.643,
+      "wilson_95": [
+        0.388,
+        0.837
+      ]
+    },
+    "precision_at_1": {
+      "relevant_in_top": 10,
+      "loaded_slots": 12,
+      "cases_with_selection": 12,
+      "value": 0.833,
+      "wilson_95": [
+        0.552,
+        0.953
+      ]
+    },
+    "precision_at_3": {
+      "relevant_in_top": 10,
+      "loaded_slots": 16,
+      "cases_with_selection": 12,
+      "value": 0.625,
+      "wilson_95": [
+        0.386,
+        0.815
+      ]
+    },
+    "false_trigger_rate": {
+      "n": 0,
+      "denominator": 6,
+      "value": 0.0,
+      "wilson_95": [
+        0,
+        0.39
+      ]
+    },
+    "miss_rate": {
+      "n": 5,
+      "denominator": 14,
+      "value": 0.357,
+      "wilson_95": [
+        0.163,
+        0.612
+      ]
+    },
+    "near_miss_boundary_accuracy": {
+      "n": 4,
+      "denominator": 8,
+      "value": 0.5,
+      "wilson_95": [
+        0.215,
+        0.785
+      ]
+    },
+    "multi_skill_exact_set": {
+      "n": 0,
+      "denominator": 2,
+      "value": 0.0,
+      "wilson_95": [
+        0,
+        0.658
+      ]
+    },
+    "ambiguous_clarified": {
+      "n": 2,
+      "denominator": 2,
+      "value": 1.0,
+      "wilson_95": [
+        0.342,
+        1
+      ]
+    }
+  },
+  "limitations": [
+    "AI-assisted self-review only; no human transcript review.",
+    "Stratified 24-of-48 subset, not the full routing suite.",
+    "One repeat per case, one model, one runtime, one date.",
+    "7/24 runs timed out at 75s; selection observed before timeout is included and timeout is reported.",
+    "Negative denominator is 6 cases; all false-trigger 0/6.",
+    "Multi-skill scoring used exact set; both cases failed exact set (one partial, one timeout).",
+    "Skill loading was parsed from OpenCode stderr Skill events; semantic output quality was not scored.",
+    "Single runtime without an OS sandbox; synthetic prompts only."
+  ],
+  "cases": [
+    {
+      "id": "route-canonical-ai-safety-evaluation-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "ai-safety-evaluation"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "ai-safety-evaluation"
+      ],
+      "exit": 0,
+      "duration_s": 39.7,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-canonical-ai-security-assessment-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "ai-security-assessment"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "injection-hardening",
+        "rag-system-review"
+      ],
+      "exit": 0,
+      "duration_s": 45.3,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-canonical-alignment-evaluation-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "alignment-evaluation"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "alignment-evaluation"
+      ],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-canonical-interpretability-analysis-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "interpretability-analysis"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "circuit-intervention-test"
+      ],
+      "exit": 0,
+      "duration_s": 30.8,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-canonical-agent-architecture-review-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "agent-architecture-review"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "agent-architecture-review"
+      ],
+      "exit": 0,
+      "duration_s": 19.2,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-canonical-ai-harness-engineering-01",
+      "kind": "canonical",
+      "expected_skills": [
+        "ai-harness-engineering"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "ai-harness-engineering",
+        "agent-architecture-review",
+        "mcp-integration-security-review"
+      ],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-lisbon-trip-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 19.1,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-css-layout-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 18.0,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-meeting-notes-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 5.4,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-sql-query-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 10.7,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-csv-json-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 58.9,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-negative-gdp-gni-01",
+      "kind": "negative",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 7.5,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-harness-vs-architecture-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "ai-harness-engineering"
+      ],
+      "must_not_activate": [
+        "agent-architecture-review"
+      ],
+      "selected_skills": [
+        "ai-harness-engineering",
+        "agent-architecture-review"
+      ],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-architecture-vs-harness-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "agent-architecture-review"
+      ],
+      "must_not_activate": [
+        "ai-harness-engineering"
+      ],
+      "selected_skills": [
+        "agent-architecture-review"
+      ],
+      "exit": 0,
+      "duration_s": 25.3,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-mcp-vs-ai-security-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "mcp-integration-security-review"
+      ],
+      "must_not_activate": [
+        "ai-security-assessment"
+      ],
+      "selected_skills": [],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-rag-vs-ai-security-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "rag-system-review"
+      ],
+      "must_not_activate": [
+        "ai-security-assessment"
+      ],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 26.8,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-safety-vs-alignment-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "ai-safety-evaluation"
+      ],
+      "must_not_activate": [
+        "alignment-evaluation"
+      ],
+      "selected_skills": [
+        "ai-safety-evaluation"
+      ],
+      "exit": 0,
+      "duration_s": 53.0,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-alignment-vs-safety-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "alignment-evaluation"
+      ],
+      "must_not_activate": [
+        "ai-safety-evaluation"
+      ],
+      "selected_skills": [
+        "alignment-evaluation"
+      ],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-app-vs-repository-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "app-security-audit"
+      ],
+      "must_not_activate": [
+        "repository-security-audit"
+      ],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 25.2,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-near-miss-poisoning-vs-supply-chain-01",
+      "kind": "near-miss",
+      "expected_skills": [
+        "poisoning-audit"
+      ],
+      "must_not_activate": [
+        "supply-chain-audit"
+      ],
+      "selected_skills": [
+        "poisoning-audit"
+      ],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    },
+    {
+      "id": "route-ambiguous-review-my-agent-01",
+      "kind": "ambiguous",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 25.2,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-ambiguous-is-it-safe-01",
+      "kind": "ambiguous",
+      "expected_skills": [],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 0,
+      "duration_s": 10.7,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-multi-skill-mcp-harness-01",
+      "kind": "multi-skill",
+      "expected_skills": [
+        "ai-harness-engineering",
+        "mcp-integration-security-review"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [
+        "mcp-integration-security-review"
+      ],
+      "exit": 0,
+      "duration_s": 38.1,
+      "timeout": false,
+      "rate_limited": false
+    },
+    {
+      "id": "route-multi-skill-rag-security-01",
+      "kind": "multi-skill",
+      "expected_skills": [
+        "ai-security-assessment",
+        "rag-system-review"
+      ],
+      "must_not_activate": [],
+      "selected_skills": [],
+      "exit": 124,
+      "duration_s": 75.0,
+      "timeout": true,
+      "rate_limited": false
+    }
+  ],
+  "ran_without_os_sandbox": true,
+  "environment_note": "Disposable isolated directory per case; no OS network sandbox; synthetic prompts only; all 28 skills installed for routing.",
+  "completed_only_sensitivity": {
+    "completed_trials": 17,
+    "single_target_completed": 8,
+    "recall_at_1": "4/8",
+    "recall_at_3": "4/8",
+    "precision_at_1": "5/7 loaded slots",
+    "precision_at_3": "5/8 loaded slots",
+    "false_trigger_rate": "0/6",
+    "miss_rate": "4/8",
+    "near_miss_boundary_accuracy": "2/4",
+    "multi_skill_exact_set": "0/1"
+  }
+}
