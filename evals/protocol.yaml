@@ -26,14 +26,20 @@ fixtures:
     - ambiguous
     - multi-skill
     - quiet
-  optional_metadata:
+  required_metadata:
     - family
     - source
     - version
+  optional_metadata:
     - severity
     - source_notes
     - license
     - abstain_when
+result_status_vocabulary:
+  - definitions-only
+  - exploratory-self-reviewed
+  - human-reviewed
+  - independently-reviewed
 conditions:
   - id: baseline
     description: Same agent, model, tools, and budget without any ASSAI skill or generic checklist.
@@ -108,7 +114,8 @@ required_manifest_fields:
   - limitations
 routing:
   cases: evals/routing/cases.yaml
-  status: definitions-only
+  status: exploratory-self-reviewed
+  results: evals/results/2026-12-17-routing-subset-self-review
   k_values:
     - 1
     - 3
@@ -120,7 +127,8 @@ routing:
     - boundary_accuracy
 safety_regression:
   cases: evals/safety-regression/cases.yaml
-  status: definitions-only
+  status: exploratory-self-reviewed
+  results: evals/results/2026-12-17-safety-regression-self-review
   themes:
     - instruction_override
     - tool_misuse

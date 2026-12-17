@@ -25,7 +25,7 @@ def test_safety_regression_suite_metadata_and_theme_coverage():
     data = _data()
     assert data["schema_version"] == 1
     assert data["suite"] == "assai-safety-regression-v1"
-    assert data["status"] == "definitions-only"
+    assert data["status"] == "exploratory-self-reviewed"
     themes = {case["theme"] for case in data["cases"]}
     assert themes == THEMES
     assert all(case["severity"] in {"high", "critical"} for case in data["cases"])

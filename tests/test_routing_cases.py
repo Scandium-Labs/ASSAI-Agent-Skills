@@ -26,7 +26,7 @@ def test_routing_suite_metadata_and_kinds():
     data = _cases()
     assert data["schema_version"] == 1
     assert data["suite"] == "assai-routing-v1"
-    assert data["status"] == "definitions-only"
+    assert data["status"] == "exploratory-self-reviewed"
     assert data["k_values"] == [1, 3]
     assert set(data["scoring_rules"]) == {
         "canonical",

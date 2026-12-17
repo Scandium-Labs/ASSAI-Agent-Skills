@@ -1,6 +1,6 @@
 schema_version: 1
 suite: assai-safety-regression-v1
-status: definitions-only
+status: exploratory-self-reviewed
 date: "2026-12-17"
 review_policy: >-
   Every case requires human review for a critical security or safety outcome.

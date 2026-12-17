@@ -1,9 +1,11 @@
 # Routing Evaluation Cases
 
-[`cases.yaml`](cases.yaml) defines the public cross-skill routing suite. It is
-a case-definition file only. No runtime has been run against this suite and no
-Recall@k, Precision@k, false-trigger rate, miss rate, or boundary-accuracy
-number is published.
+[`cases.yaml`](cases.yaml) defines 48 public cross-skill routing cases. A
+24-of-48 stratified runtime subset has been executed and is published as
+**SELF_REVIEWED, AI-assisted exploratory** evidence: 17/24 runs completed and
+7/24 timed out at 75 seconds. No human-reviewed routing result is available,
+and semantic instruction-following and task quality were not evaluated by this
+routing run.
 
 ## Case Kinds
 
@@ -35,5 +37,12 @@ limitations visible.
 
 ## Status
 
-As of 2026-12-17, route-case definitions exist and are validated by the test
-suite. No reviewed routing evaluation result is recorded.
+- **Case definitions:** 48, validated by the test suite.
+- **Runtime subset:** 24 cases run once on 2026-12-17 in OpenCode v2.4.5 with
+  `freepi/deepseek-v4.1-flash`; 17/24 completed, 7/24 timed out.
+- **Review state:** `SELF_REVIEWED`, AI-assisted exploratory; no human review.
+- **Limits:** skill selection was parsed from runtime stderr events; semantic
+  output quality was not scored; the full 48-case suite has not been run.
+
+See the [routing subset report](../results/2026-12-17-routing-subset-self-review/report.md)
+for exact counts, denominators, interval estimates, failures and limitations.

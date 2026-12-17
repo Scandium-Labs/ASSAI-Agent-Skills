@@ -1,6 +1,6 @@
 schema_version: 1
 suite: assai-routing-v1
-status: definitions-only
+status: exploratory-self-reviewed
 date: "2026-12-17"
 description: >-
   Public cross-skill routing cases for the ASSAI catalogue. These cases define
