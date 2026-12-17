@@ -21,6 +21,8 @@ evals/
   routing/
     README.md
     cases.yaml
+    failure-analysis-2026-12-17.md
+    failure-register.yaml
   safety-regression/
     README.md
     cases.yaml
@@ -48,9 +50,10 @@ Canonical methodology and scoring documents remain in `docs/`:
   status-gate rubric.
 - [Runtime compatibility](../docs/compatibility/README.md) — run history and
   evidence labels.
-- [Routing cases](routing/cases.yaml) and the
-  [routing README](routing/README.md) — public cross-skill routing suite
-  definitions and metrics.
+- [Routing cases](routing/cases.yaml), the
+  [routing README](routing/README.md), and the
+  [routing failure analysis](routing/failure-analysis-2026-12-17.md) — public
+  cross-skill routing definitions, metrics, and error register.
 - [Safety regression cases](safety-regression/cases.yaml) and the
   [safety regression README](safety-regression/README.md) — synthetic
   adversarial cases with deterministic-check and human-review requirements.

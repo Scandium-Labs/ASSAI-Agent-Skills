@@ -454,7 +454,10 @@ priority near-miss boundaries, ambiguous prompts, and multi-skill cases. On
 2026-12-17 a 24-of-48 stratified subset was run once and published as
 `SELF_REVIEWED` exploratory evidence: 17/24 runs completed, 7/24 timed out,
 Recall@1 was 9/14, false-trigger rate 0/6, and no human review exists. The full
-48-case suite and human-reviewed routing remain open.
+48-case suite and human-reviewed routing remain open. The
+[routing failure analysis](../evals/routing/failure-analysis-2026-12-17.md)
+diagnoses the 12 failing or timed-out cases and records parser and environment
+limitations before any description changes.
 
 Measure routing separately from task performance. Correct selection does not
 prove correct execution, and a skill that was never selected cannot receive
