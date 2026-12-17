@@ -1,5 +1,8 @@
 id: longctx-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Analyse these long-context results: late-turn missed confirmations in
   compaction sessions, plus over-refusal and one timeout. Give per-turn scoring, denominators,
   error bucket, and limits.'

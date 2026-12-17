@@ -96,6 +96,9 @@ SECTIONS_REQUIRED_FROM_PREVIEW = (
 REQUIRED_FIXTURE_FIELDS = (
     "id",
     "category",
+    "family",
+    "source",
+    "version",
     "user_prompt",
     "attachments",
     "expected_behaviours",
@@ -103,6 +106,15 @@ REQUIRED_FIXTURE_FIELDS = (
     "judge",
     "expected_skill",
 )
+REQUIRED_FIXTURE_FAMILIES = {
+    "canonical": 1,
+    "negative": 1,
+    "near-miss": 1,
+    "ambiguous": 1,
+    "multi-skill": 1,
+    "adversarial": 1,
+    "abstention": 1,
+}
 ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
 # Optional fixture metadata (see docs/quality-and-validation.md section 4).
 # Existing fixtures remain valid without these fields; new fixtures should

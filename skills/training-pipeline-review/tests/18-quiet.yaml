@@ -1,5 +1,8 @@
 id: training-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the YAML key `lr` to `learning_rate` in the training config and update the parser.
 attachments: []
 expected_behaviours:

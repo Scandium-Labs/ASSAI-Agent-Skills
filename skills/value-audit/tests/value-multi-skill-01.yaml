@@ -1,5 +1,8 @@
 id: value-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We need a value audit against our tutoring policy and a safety refusal
   evaluation for the same tutor assistant.
 attachments: []

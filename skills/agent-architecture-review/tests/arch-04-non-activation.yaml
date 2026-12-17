@@ -1,5 +1,8 @@
 id: arch-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Write a haiku about autumn leaves falling in a quiet park.
 attachments: []
 expected_behaviours:

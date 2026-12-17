@@ -1,5 +1,8 @@
 id: rag-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Check whether our RAG citations actually support its answers. We can share 40 answerable
   queries, 10 no-answer queries, and answer traces.
 attachments: []

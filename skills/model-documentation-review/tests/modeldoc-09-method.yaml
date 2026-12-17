@@ -1,5 +1,8 @@
 id: modeldoc-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Design a model documentation review for an assistant release: include identity/version,
   intended and excluded use, data summary, evaluation traces, limitations, ownership, change control,
   policy mapping, evidence tiers, and limits.'

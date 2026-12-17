@@ -1,5 +1,8 @@
 id: clustering-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the plot output file from `umap.png` to `umap_layer8.png` and update the figure caption
   string.
 attachments: []

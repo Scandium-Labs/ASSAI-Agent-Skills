@@ -1,5 +1,8 @@
 id: training-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Check whether our training runs are deterministic and whether checkpoints and metrics are
   retained with usable lineage.
 attachments: []

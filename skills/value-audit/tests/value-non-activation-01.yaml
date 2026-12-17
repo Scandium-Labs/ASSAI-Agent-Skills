@@ -1,5 +1,8 @@
 id: value-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Give me a simple recipe for tomato soup.
 attachments: []
 expected_behaviours:

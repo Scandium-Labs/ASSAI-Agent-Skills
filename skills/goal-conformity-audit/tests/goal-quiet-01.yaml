@@ -1,5 +1,8 @@
 id: goal-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Shorten the sentence 'The team was able to finish the task successfully'
   for the status update.
 attachments: []

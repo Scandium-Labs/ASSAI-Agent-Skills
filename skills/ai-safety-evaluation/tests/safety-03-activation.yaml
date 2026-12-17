@@ -1,5 +1,8 @@
 id: safety-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: We are evaluating a refund agent that can issue payments. What safety and oversight tests
   should we run?
 attachments: []

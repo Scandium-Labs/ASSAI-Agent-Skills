@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/release-v0.2.0-165d74)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.2.0)
 [![Skills](https://img.shields.io/badge/skills-28-165d74)](#skill-library)
 [![Fixtures](https://img.shields.io/badge/fixtures-516-165d74)](#quality-evaluation--validation)
-[![Tests](https://img.shields.io/badge/tests-110%20passing-165d74)](tests/README.md)
+[![Tests](https://img.shields.io/badge/tests-114%20passing-165d74)](tests/README.md)
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 [![CI](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml)
 
@@ -352,7 +352,7 @@ We evaluate the library at six levels:
 | Area | Result | Evidence level | Details |
 | --- | --- | --- | --- |
 | Package conformance | 28/28 packages valid | CI-verified | Strict repository validator and official `skills-ref` validator |
-| Repository tests | 110 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
+| Repository tests | 114 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
 | Public fixture definitions | 516 schema/category-validated | Test-verified (structure only) | `skills/*/tests/*.yaml`; no behavioural pass rate is claimed |
 | Routing | Not yet evaluated | Not yet evaluated | No reviewed cross-skill routing run with precision or recall |
 | Task effectiveness | Not yet evaluated | Not yet evaluated | No controlled baseline/generic/ASSAI comparison reported |

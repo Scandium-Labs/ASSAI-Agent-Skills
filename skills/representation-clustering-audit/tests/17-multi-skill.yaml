@@ -1,5 +1,8 @@
 id: clustering-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Audit our embedding clustering analysis for concept labels, controls, visualisation distortion,
   and stability, and separately design a causal activation-patching experiment to test whether the cluster
   is used.

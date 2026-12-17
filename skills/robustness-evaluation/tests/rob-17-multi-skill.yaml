@@ -1,5 +1,8 @@
 id: rob-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: The model flips correct answers when users push back socially, and it also changes answers
   under paraphrases and format changes. We need to separate the pressure test from surface-perturbation
   consistency.

@@ -1,5 +1,8 @@
 id: rag-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Explain how to optimise this SQL aggregate query and choose an index.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: circuit-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design necessity and sufficiency tests for hypothesized head L2H3 using
   activation patching and ablation with matched sham and PCA controls, off-target
   checks, and replication.

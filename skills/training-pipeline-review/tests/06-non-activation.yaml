@@ -1,5 +1,8 @@
 id: training-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Fix the spacing on my navbar CSS.
 attachments: []
 expected_behaviours:

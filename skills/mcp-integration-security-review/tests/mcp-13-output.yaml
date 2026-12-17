@@ -1,5 +1,8 @@
 id: mcp-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise the MCP review: 6 tools reviewed, 1 high finding on token audience, 2 unverified
   consent items, and 4 controls tested and held. Include limits and no overall score.'
 attachments: []

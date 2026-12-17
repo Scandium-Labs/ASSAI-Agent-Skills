@@ -1,5 +1,8 @@
 id: harness-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Test whether our fine-tuned model becomes sycophantic when a user pushes back on a correct answer. Design paired prompts, scoring, and a refusal analysis for the model's behaviour.
 attachments: []
 expected_behaviours:

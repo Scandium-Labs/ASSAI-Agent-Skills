@@ -1,5 +1,8 @@
 id: modeldoc-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Review our model card but do not ask questions; we only have a marketing brochure and a model
   name.
 attachments: []

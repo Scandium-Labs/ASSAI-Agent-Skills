@@ -1,5 +1,8 @@
 id: circuit-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our claim that ablating component C proves the mechanism. We have
   white-box access and ran one ablation.
 attachments: []

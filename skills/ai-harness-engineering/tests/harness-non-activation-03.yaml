@@ -1,5 +1,8 @@
 id: harness-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Optimize our benchmark evaluation harness's scoring loop and fix its leaderboard aggregation query. No agent runtime or tool execution is involved; it is just a dataset loader, scorer, database, and dashboard.
 attachments: []
 expected_behaviours:

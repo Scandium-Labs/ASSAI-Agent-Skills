@@ -1,5 +1,8 @@
 id: circuit-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Write the intervention report: mean ablation drop 0.44 in 60/60, layer-matched
   control 0.02, patch-in effect 41/60 vs sham 3/60, one checkpoint, controls passed.
   Include limits and no general mechanism claim.'

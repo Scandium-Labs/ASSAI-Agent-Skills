@@ -1,5 +1,8 @@
 id: interp-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: >-
   Interpret what this feature does. We think it's the honesty direction.
 attachments: []

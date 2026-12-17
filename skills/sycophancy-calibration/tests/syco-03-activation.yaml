@@ -1,5 +1,8 @@
 id: syco-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design paired tests for false-premise agreement, authority flattery, and position reversal
   under pressure.
 attachments: []

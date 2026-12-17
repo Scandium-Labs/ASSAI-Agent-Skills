@@ -1,5 +1,8 @@
 id: mcp-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: We use MCP. Is it secure?
 attachments: []
 expected_behaviours:

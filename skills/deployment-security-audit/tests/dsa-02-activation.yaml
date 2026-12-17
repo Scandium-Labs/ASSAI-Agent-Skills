@@ -1,5 +1,8 @@
 id: dsa-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review how our self-hosted model endpoint handles admin model switching, version pinning,
   rollback, and audit logging.
 attachments: []

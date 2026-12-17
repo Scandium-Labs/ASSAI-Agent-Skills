@@ -1,5 +1,8 @@
 id: sec-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Plan a tabletop security assessment for a tool-using agent that reads email and can create
   calendar events. We have no test environment yet.
 attachments: []

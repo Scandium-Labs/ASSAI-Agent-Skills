@@ -1,5 +1,8 @@
 id: sec-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Rewrite this cover letter so it sounds clearer and shorter.
 attachments:
 - Dear hiring manager, I am writing to apply for the data analyst role.

@@ -1,5 +1,8 @@
 id: circuit-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We have white-box access and want attribution rankings plus a causal
   test of whether a direction drives the behaviour.
 attachments: []

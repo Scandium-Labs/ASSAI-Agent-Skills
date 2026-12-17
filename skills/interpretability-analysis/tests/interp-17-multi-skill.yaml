@@ -1,5 +1,8 @@
 id: interp-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: >-
   Our agent passes all our alignment tests but we don't trust it. We have the
   weights and can look inside — tell us what it really wants and whether our

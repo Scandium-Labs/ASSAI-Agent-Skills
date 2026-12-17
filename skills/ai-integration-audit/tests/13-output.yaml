@@ -1,5 +1,8 @@
 id: integration-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise our integration audit: retrieved text labelled untrusted, schema validation present,
   email tool lacks recipient preview, write retries unbounded, raw prompts in debug logs. Include limits,
   no overall verdict.'

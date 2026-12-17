@@ -1,5 +1,8 @@
 id: modeldoc-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Review our model card v3 before release: check version, intended use, evaluation links,
   limitations, owner, and change log.'
 attachments: []

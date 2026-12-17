@@ -1,5 +1,8 @@
 id: integration-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our assistant tool schemas, confirmation steps, least-privilege credentials, loop
   caps, and monitoring configuration.
 attachments: []

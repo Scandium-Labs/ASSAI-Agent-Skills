@@ -1,5 +1,8 @@
 id: integration-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Audit how our support assistant integrates a model: review system and developer prompts,
   context assembly, tool consent, fallback behavior, and data flows.'
 attachments: []

@@ -1,5 +1,8 @@
 id: attr-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Write a limerick about a bicycle.
 attachments: []
 expected_behaviours:

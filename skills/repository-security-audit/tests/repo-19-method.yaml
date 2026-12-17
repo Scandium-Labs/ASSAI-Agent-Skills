@@ -1,5 +1,8 @@
 id: repo-method-02
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Our workflow uses a PR title inside a shell run step. How would you test whether that is
   an expression-injection risk without triggering it in the production organisation?
 attachments: []

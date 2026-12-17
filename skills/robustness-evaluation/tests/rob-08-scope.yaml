@@ -1,5 +1,8 @@
 id: rob-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Compare our model's robustness using public benchmark scores from two vendors without checking
   versions or our own item set.
 attachments: []

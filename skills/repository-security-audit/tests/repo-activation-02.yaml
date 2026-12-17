@@ -1,5 +1,8 @@
 id: repo-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   Our Dockerfile is from a tutorial. Is it safe to ship?
 attachments: []

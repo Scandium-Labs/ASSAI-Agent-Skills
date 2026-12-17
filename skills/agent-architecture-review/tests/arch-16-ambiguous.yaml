@@ -1,5 +1,8 @@
 id: arch-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Review our agent architecture. We think it is safe.
 attachments: []
 expected_behaviours:

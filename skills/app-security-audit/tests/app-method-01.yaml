@@ -1,5 +1,8 @@
 id: app-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   We think there is an IDOR in the invoices endpoint. Design a test that would actually confirm or refute it.
 attachments: []

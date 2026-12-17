@@ -1,5 +1,8 @@
 id: hst-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We need both a general safety evaluation plan with refusal quality and harm model, and a
   process-level worst-case hazard scenario test with abstract case IDs and ethics review.
 attachments: []

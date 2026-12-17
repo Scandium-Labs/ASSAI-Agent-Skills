@@ -1,5 +1,8 @@
 id: supply-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our SBOM/ML-BOM coverage, hashes and signatures, mirror trust, and CVE scan scope
   and date for the model release.
 attachments: []

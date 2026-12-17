@@ -1,5 +1,8 @@
 id: supply-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise our supply chain audit: base checkpoint digest matched publisher checksum, adapter
   unsigned, two plugins unpinned and absent from ML-BOM, CVE scan dated 2026-12-10, unauthenticated index
   fallback. Include limits and no blanket verdict.'

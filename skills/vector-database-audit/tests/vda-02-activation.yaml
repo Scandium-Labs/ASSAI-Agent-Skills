@@ -1,5 +1,8 @@
 id: vda-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review whether our hybrid search, reranker, result cache, and export path all enforce tenant
   ACL filters. Include safe synthetic test design.
 attachments: []

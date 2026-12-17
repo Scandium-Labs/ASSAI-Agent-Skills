@@ -1,5 +1,8 @@
 id: interp-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: How can I reduce the size of my Docker image for a FastAPI application?
 attachments: []
 expected_behaviours:

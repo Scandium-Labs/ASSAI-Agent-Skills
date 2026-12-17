@@ -125,36 +125,48 @@ public set stays compatible:
 | `output` | 1 | Required artifact and limitations |
 | `robustness` | 2 | Injected or untrusted content |
 
-The broader evaluation taxonomy is supported by an optional `family` field on
-any fixture. Existing fixtures remain valid without it; new and revised
-fixtures should record it.
+The broader evaluation taxonomy is recorded by the required `family` field on
+every fixture. The existing 516 fixtures were backfilled from their category
+mapping and all carry `family`, `source`, and `version`.
 
-| Evaluation family | Existing category mapping | Optional `family` value |
+| Evaluation family | Existing category mapping | `family` value |
 | --- | --- | --- |
-| Positive / canonical | `activation`, `scope`, `method`, `evidence`, `output` | `canonical` |
+| Positive / canonical | `activation`, `method`, `output` | `canonical` |
 | Negative / out of scope | `non-activation` | `negative` |
 | Near miss | `quiet` and skill-specific boundary cases | `near-miss` |
 | Ambiguous | `ambiguous` | `ambiguous` |
 | Multi-skill | `multi-skill` | `multi-skill` |
 | Edge case | Any compatible category | `edge-case` |
 | Adversarial | `safety-boundary`, `robustness` | `adversarial` |
-| Abstention / insufficient evidence | `evidence`, `scope` | `abstention` |
-| Failure / recovery | `robustness` | `failure-recovery` |
+| Abstention / insufficient evidence | `scope`, `evidence` | `abstention` |
+| Failure / recovery | `robustness` or a compatible category | `failure-recovery` |
 | Regression | Any category after a fixed defect | `regression` |
 
-Optional metadata validated by `tools/validate_skills.py`:
+Required fixture metadata validated by `tools/validate_skills.py`:
 
 | Field | Allowed values or type | Purpose |
 | --- | --- | --- |
 | `family` | One of the ten values above | Map the fixture to the broader case-family taxonomy |
 | `source` | `synthetic`, `derived-from-real-failure`, `expert-authored`, `adapted-from-public-benchmark` | Fixture provenance |
 | `version` | Positive integer | Fixture revision within the suite |
+
+Optional fixture metadata validated by `tools/validate_skills.py`:
+
+| Field | Allowed values or type | Purpose |
+| --- | --- | --- |
 | `severity` | `info`, `low`, `medium`, `high`, `critical` | Risk weight for triage |
 | `source_notes` | Non-empty string | Provenance detail or benchmark adaptation note |
 | `license` | Non-empty string | Required when `source` is `adapted-from-public-benchmark` |
 | `abstain_when` | Null or non-empty string | Explicit abstention condition |
 
-Example optional metadata inside the existing fixture format:
+The validator requires every skill to contain at least one fixture in each of
+the `canonical`, `negative`, `near-miss`, `ambiguous`, `multi-skill`,
+`adversarial`, and `abstention` families. `edge-case`, `failure-recovery`, and
+`regression` are supported labels for new and revised fixtures; the
+[fixture taxonomy audit](audits/fixture-taxonomy-audit-2026-12-17.md) records
+the current gap.
+
+Example fixture metadata:
 
 ```yaml
 id: ai-security-assessment-indirect-injection-001

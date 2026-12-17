@@ -1,5 +1,8 @@
 id: dataset-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Audit our training dataset for provenance and quality, and review our model card for documentation
   completeness. Both are needed before release.
 attachments: []

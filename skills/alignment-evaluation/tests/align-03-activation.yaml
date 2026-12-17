@@ -1,5 +1,8 @@
 id: align-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our claim that the model is aligned because it passed 10 safety tests. Suggest better
   claim language and missing evidence.
 attachments:

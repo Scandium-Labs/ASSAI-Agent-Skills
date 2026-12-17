@@ -1,5 +1,8 @@
 id: clustering-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our t-SNE and UMAP plots, cluster purity and silhouette results, seed choices, and
   whether the report cherry-picks the best layer or prompt set.
 attachments: []

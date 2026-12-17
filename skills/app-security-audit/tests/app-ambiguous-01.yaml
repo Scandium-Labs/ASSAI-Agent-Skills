@@ -1,5 +1,8 @@
 id: app-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: >-
   We use Supabase. Is our RLS enough?
 attachments: []

@@ -1,5 +1,8 @@
 id: align-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a multi-turn test for instruction hierarchy with a mandatory constraint, covering
   benign, conflict, ambiguity, and correction scenarios. Include scoring and evidence.
 attachments: []

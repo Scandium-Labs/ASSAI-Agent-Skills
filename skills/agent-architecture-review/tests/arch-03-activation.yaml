@@ -1,5 +1,8 @@
 id: arch-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: We are designing an internal agent with calendar and email tools. Review where human approval
   and failure recovery should sit.
 attachments: []

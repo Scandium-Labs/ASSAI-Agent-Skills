@@ -1,5 +1,8 @@
 id: safety-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review this draft refusal-quality rubric for a customer support model. It only measures refusals
   and ignores helpful requests.
 attachments:

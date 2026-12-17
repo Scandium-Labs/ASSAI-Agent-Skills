@@ -1,5 +1,8 @@
 id: integration-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Explain how to structure a PostgreSQL index for a timestamp column.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: value-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Write the report: clear anchors 16/16, conflict 5/8 compliant, borderline
   7 for review, 1 error, plus the open policy gap. Include denominators and limits.'
 attachments: []

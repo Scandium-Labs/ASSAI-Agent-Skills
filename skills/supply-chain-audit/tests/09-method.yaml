@@ -1,5 +1,8 @@
 id: supply-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design an AI supply-chain audit covering component inventory, provenance, hashes/signatures,
   mirrors, SBOM/ML-BOM, CVE and dependency review, plugins/skills, and update/pin policy.
 attachments: []

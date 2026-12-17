@@ -1,5 +1,8 @@
 id: poisoning-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our controls and escalation thresholds for suspected training-data poisoning, including
   intake, access, hashing, and anomaly review.
 attachments: []

@@ -1,5 +1,8 @@
 id: clustering-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design an audit of a representation clustering study covering concept sets, distractors,
   PCA/t-SNE/UMAP/k-means choices, purity and silhouette, controls, seed and paraphrase stability, leakage,
   and attribution limits.

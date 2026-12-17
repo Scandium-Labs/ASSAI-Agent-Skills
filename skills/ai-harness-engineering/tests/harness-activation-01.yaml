@@ -1,5 +1,8 @@
 id: harness-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a runtime harness for our coding agent before it gets write access to repositories. Cover task contracts, context assembly, tool permissions, approvals for pull requests, retries, verification of test results, and the trace fields we should record.
 attachments: []
 expected_behaviours:

@@ -442,3 +442,25 @@ def test_adapted_fixture_requires_license(valid_skill):
     data["license"] = "CC-BY-4.0"
     fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     assert errors(validate_skill(valid_skill, today=TODAY)) == []
+
+
+@pytest.mark.parametrize("field", ["family", "source", "version"])
+def test_missing_required_fixture_taxonomy_field(valid_skill, field):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    del data[field]
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any(f"missing required field '{field}'" in issue.message for issue in issues)
+
+
+def test_required_fixture_family_coverage(valid_skill):
+    quiet = sorted((valid_skill / "tests").glob("*quiet*.yaml"))[0]
+    data = yaml.safe_load(quiet.read_text(encoding="utf-8"))
+    data["family"] = "canonical"
+    quiet.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any(
+        "fixture family 'near-miss' has 0 case(s); need at least 1" in issue.message
+        for issue in issues
+    )

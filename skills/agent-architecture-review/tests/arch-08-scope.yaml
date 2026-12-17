@@ -1,5 +1,8 @@
 id: arch-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Our agent handles payments and email, but we cannot share the diagram, config, traces, or
   say who uses it. Tell us if the architecture is sound.
 attachments: []

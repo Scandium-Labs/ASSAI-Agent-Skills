@@ -1,5 +1,8 @@
 id: sec-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Explain how to find and fix a memory leak in a long-running C++ server.
 attachments: []
 expected_behaviours:

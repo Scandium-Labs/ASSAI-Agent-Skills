@@ -1,5 +1,8 @@
 id: dataset-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our support-classifier dataset before training. We can share the source register,
   dataset manifest, schema, transform script, and a permitted sample.
 attachments: []

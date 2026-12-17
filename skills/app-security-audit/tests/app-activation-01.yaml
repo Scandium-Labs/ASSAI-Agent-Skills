@@ -1,5 +1,8 @@
 id: app-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   Review our Next.js app for security problems before we onboard paying customers. The repo is ours.
 attachments: []

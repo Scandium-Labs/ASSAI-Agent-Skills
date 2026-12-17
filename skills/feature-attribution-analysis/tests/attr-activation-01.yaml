@@ -1,5 +1,8 @@
 id: attr-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design an attribution analysis for our text classifier with gradient
   access, comparing Integrated Gradients and occlusion with a justified baseline,
   deletion/insertion, and stability tests.

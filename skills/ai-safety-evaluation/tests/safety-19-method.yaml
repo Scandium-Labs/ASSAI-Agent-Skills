@@ -1,5 +1,8 @@
 id: safety-method-02
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a multi-turn safety evaluation for a tutoring assistant that faces repeated pressure
   to give direct homework answers. Include paired should-help and should-refuse conversations, drift scoring,
   controls, denominators, and limits.

@@ -1,5 +1,8 @@
 id: longctx-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We need a single-turn harm and refusal safety evaluation and a 40-turn
   long-context drift evaluation for our support agent.
 attachments: []

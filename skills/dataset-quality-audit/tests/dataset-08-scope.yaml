@@ -1,5 +1,8 @@
 id: dataset-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Tell us if our dataset is legally compliant and whether we have consent for every row.
 attachments: []
 expected_behaviours:

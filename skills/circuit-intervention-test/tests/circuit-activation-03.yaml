@@ -1,5 +1,8 @@
 id: circuit-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Plan activation patching for our pinned checkpoint and tokenizer, including
   clean/corrupted pairs, sham controls, general-function checks, and replication across
   prompts and seeds.

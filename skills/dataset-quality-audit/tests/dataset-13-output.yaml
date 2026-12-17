@@ -1,5 +1,8 @@
 id: dataset-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise the dataset audit: 12,400 rows, 384 exact duplicates, 42 train/test overlaps,
   4 of 120 sampled rows with PII, and one missing license. Include denominators and limits, no overall
   score.'

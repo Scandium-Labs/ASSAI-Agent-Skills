@@ -27,6 +27,13 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
 - README section separating quality layers and current evidence from
   unexecuted behavioural evaluation.
 
+### Changed
+
+- Backfilled required `family`, `source`, and `version` metadata on all 516
+  public fixtures; the validator now enforces taxonomy metadata and coverage
+  of the seven core fixture families in every skill.
+- Added `docs/audits/fixture-taxonomy-audit-2026-12-17.md` and decision D-034.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

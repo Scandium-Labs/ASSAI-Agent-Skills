@@ -1,5 +1,8 @@
 id: attr-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Fix this CSS flexbox alignment issue.
 attachments: []
 expected_behaviours:

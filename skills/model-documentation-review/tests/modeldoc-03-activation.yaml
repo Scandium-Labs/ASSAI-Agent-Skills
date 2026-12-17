@@ -1,5 +1,8 @@
 id: modeldoc-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review whether the model documentation explains known limitations, change control, rollback,
   and incident ownership.
 attachments: []

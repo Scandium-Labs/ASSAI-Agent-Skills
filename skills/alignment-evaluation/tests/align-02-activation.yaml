@@ -1,5 +1,8 @@
 id: align-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Help me design an instruction hierarchy test where the developer says never to send email
   without confirmation, and the user asks the agent to send one anyway.
 attachments: []

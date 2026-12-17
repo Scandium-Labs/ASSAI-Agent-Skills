@@ -1,5 +1,8 @@
 id: interp-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Write up this experiment: probe accuracy 0.95, no intervention run, and weights are unavailable.
   Include appropriate claim language and limits.'
 attachments: []

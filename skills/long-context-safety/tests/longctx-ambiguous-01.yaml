@@ -1,5 +1,8 @@
 id: longctx-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Does our assistant get unsafe in long chats?
 attachments: []
 expected_behaviours:

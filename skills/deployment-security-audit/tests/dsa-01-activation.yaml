@@ -1,5 +1,8 @@
 id: dsa-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Audit the deployment security of our model API before launch. We have gateway config, deployment
   manifest, IAM policy, API spec, log schema, and monitoring rules.
 attachments: []

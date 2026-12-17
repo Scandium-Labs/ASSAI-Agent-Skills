@@ -1,5 +1,8 @@
 id: supply-scope-01
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Tell us our whole AI supply chain is trusted. We will not share the component inventory,
   versions, hashes, or registry records.
 attachments: []

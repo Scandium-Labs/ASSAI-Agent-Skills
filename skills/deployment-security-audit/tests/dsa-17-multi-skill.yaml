@@ -1,5 +1,8 @@
 id: dsa-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our model endpoint lets clients change the model version per request without role checks,
   and the app route also has an object-ownership bug in model config access. Separate the serving deployment
   controls from the application code issue.

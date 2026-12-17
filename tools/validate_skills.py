@@ -99,7 +99,7 @@ def _check_reference_metadata(path: Path, today: date, issues: list[Issue], root
 
 def _validate_fixture(
     fixture_path: Path, root: Path, seen_ids: dict[str, Path], issues: list[Issue]
-) -> str | None:
+) -> tuple[str | None, str | None]:
     rel = _rel(fixture_path, root)
     try:
         import yaml
@@ -107,10 +107,10 @@ def _validate_fixture(
         data = yaml.safe_load(fixture_path.read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001 - report any YAML read error
         issues.append(Issue("error", rel, f"fixture YAML does not parse: {exc}"))
-        return None
+        return None, None
     if not isinstance(data, dict):
         issues.append(Issue("error", rel, "fixture must be a YAML mapping"))
-        return None
+        return None, None
     for field in common.REQUIRED_FIXTURE_FIELDS:
         if field not in data:
             issues.append(Issue("error", rel, f"fixture is missing required field '{field}'"))
@@ -252,7 +252,11 @@ def _validate_fixture(
                     "(required_substrings or forbidden_substrings)",
                 )
             )
-    return category if isinstance(category, str) else None
+    family = data.get("family")
+    return (
+        category if isinstance(category, str) else None,
+        family if isinstance(family, str) else None,
+    )
 
 
 def validate_skill(skill_dir: Path, today: date | None = None, max_file_kb: int = 512) -> list[Issue]:
@@ -361,10 +365,13 @@ def validate_skill(skill_dir: Path, today: date | None = None, max_file_kb: int 
             issues.append(Issue("error", _rel(tests_dir, root), "skill has no YAML fixtures"))
     seen_ids: dict[str, Path] = {}
     counts = {category: 0 for category in common.ALLOWED_FIXTURE_CATEGORIES}
+    family_counts = {family: 0 for family in common.FIXTURE_FAMILIES}
     for fixture_path in fixtures:
-        category = _validate_fixture(fixture_path, root, seen_ids, issues)
+        category, family = _validate_fixture(fixture_path, root, seen_ids, issues)
         if category in counts:
             counts[category] += 1
+        if family in family_counts:
+            family_counts[family] += 1
     for category, minimum in common.REQUIRED_FIXTURE_COUNTS.items():
         if counts[category] < minimum:
             issues.append(
@@ -372,6 +379,15 @@ def validate_skill(skill_dir: Path, today: date | None = None, max_file_kb: int 
                     "error",
                     _rel(tests_dir, root),
                     f"fixture category '{category}' has {counts[category]} case(s); need at least {minimum}",
+                )
+            )
+    for family, minimum in common.REQUIRED_FIXTURE_FAMILIES.items():
+        if family_counts[family] < minimum:
+            issues.append(
+                Issue(
+                    "error",
+                    _rel(tests_dir, root),
+                    f"fixture family '{family}' has {family_counts[family]} case(s); need at least {minimum}",
                 )
             )
 

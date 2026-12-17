@@ -1,5 +1,8 @@
 id: vda-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Check our vector store for metadata leakage, timing and rank side channels, encryption at
   rest, and deletion propagation across caches and backups.
 attachments: []

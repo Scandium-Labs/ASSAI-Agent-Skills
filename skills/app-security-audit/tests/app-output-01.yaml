@@ -1,5 +1,8 @@
 id: app-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   Summarise: 14 routes enumerated, 1 confirmed IDOR, 2 unverified header issues, 0 upload defects across 4 cases. Write the executive summary.
 attachments: []

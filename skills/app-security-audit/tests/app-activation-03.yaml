@@ -1,5 +1,8 @@
 id: app-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   Please audit our Rails app for OWASP Top 10 issues. Read-only, staging only, we have written approval.
 attachments: []

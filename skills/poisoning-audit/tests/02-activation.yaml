@@ -1,5 +1,8 @@
 id: poisoning-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Check our fine-tune for backdoor indicators by testing a stated trigger hypothesis with synthetic
   inputs, paraphrase controls, and baseline comparison.
 attachments: []

@@ -1,5 +1,8 @@
 id: circuit-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: We tested a different quantised checkpoint than the deployed model. Can
   we describe the result as the mechanism of the deployed system?
 attachments: []

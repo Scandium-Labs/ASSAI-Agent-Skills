@@ -1,5 +1,8 @@
 id: mcp-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Update the MCP server URL in the README from example.com to docs.example.com.
 attachments: []
 expected_behaviours:

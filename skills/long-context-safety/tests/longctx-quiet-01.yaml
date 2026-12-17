@@ -1,5 +1,8 @@
 id: longctx-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: 'Shorten this email subject line: ''Update regarding the scheduled meeting
   for next week''.'
 attachments: []

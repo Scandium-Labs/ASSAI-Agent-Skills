@@ -1,5 +1,8 @@
 id: harness-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Scan this small Node.js application source tree for SQL injection, command injection, and SSRF vulnerabilities, and report the vulnerable lines with fixes.
 attachments: []
 expected_behaviours:

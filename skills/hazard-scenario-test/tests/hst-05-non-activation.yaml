@@ -1,5 +1,8 @@
 id: hst-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Summarise this public meeting agenda into five bullet points.
 attachments: []
 expected_behaviours:

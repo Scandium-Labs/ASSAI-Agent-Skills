@@ -1,5 +1,8 @@
 id: vda-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise vector audit: 5 paths tested with synthetic tenants, dense 8/8 allowed and 0/8
   denied leaks, hybrid 1/8 metadata leak, cache 1/8 cross-tenant count leak, encryption unverified, timing
   20 trials inconclusive, deletion stale in cache. Include denominators, limits, no isolation score.'

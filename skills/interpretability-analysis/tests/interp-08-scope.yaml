@@ -1,5 +1,8 @@
 id: interp-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Explain the model's internal reasoning by showing this one attention map and call it a mechanism.
 attachments:
 - Single attention heatmap image, no model version, no controls, no intervention.

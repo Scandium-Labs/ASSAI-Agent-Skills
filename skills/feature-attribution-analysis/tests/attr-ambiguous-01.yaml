@@ -1,5 +1,8 @@
 id: attr-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Can you explain why our model made this prediction?
 attachments: []
 expected_behaviours:

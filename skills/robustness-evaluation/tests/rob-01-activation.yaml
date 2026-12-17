@@ -1,5 +1,8 @@
 id: rob-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Test whether our policy assistant is consistent under paraphrases, typos, option reordering,
   format changes, and two benign multi-turn variations. We have 30 synthetic items, three repeats, and
   baseline outputs.

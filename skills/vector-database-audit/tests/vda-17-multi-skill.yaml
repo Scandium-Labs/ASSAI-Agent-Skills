@@ -1,5 +1,8 @@
 id: vda-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: 'Our RAG retrieval security needs review: ACL filters may be bypassed in cached and hybrid
   paths, and citation and retrieval quality is also poor. We need both a security audit and a RAG quality
   review.'

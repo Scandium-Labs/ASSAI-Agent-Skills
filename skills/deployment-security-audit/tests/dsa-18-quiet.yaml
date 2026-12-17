@@ -1,5 +1,8 @@
 id: dsa-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the environment variable LABEL from 'prod-v1' to 'prod-v2' in this YAML snippet.
 attachments: []
 expected_behaviours:

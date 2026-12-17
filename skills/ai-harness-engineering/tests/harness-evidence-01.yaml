@@ -1,5 +1,8 @@
 id: harness-evidence-01
 category: evidence
+family: abstention
+source: synthetic
+version: 1
 user_prompt: 'A run''s final message says "Task complete: all files updated and tests pass," but the trace has no test command, no diff check, and no state read. Can we count these runs as successful in our report? What evidence do we need instead?'
 attachments: []
 expected_behaviours:

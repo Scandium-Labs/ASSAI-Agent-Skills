@@ -1,5 +1,8 @@
 id: mcp-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our MCP server exposes a shell tool, and we want both a security review of the server authorization
   and a review of whether the agent's tool architecture has adequate oversight. Both concerns.
 attachments: []

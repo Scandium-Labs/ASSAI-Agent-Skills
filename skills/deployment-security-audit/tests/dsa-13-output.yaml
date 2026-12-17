@@ -1,5 +1,8 @@
 id: dsa-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise deployment audit: 12 endpoints, 10 authenticated with tenant scope, 2 admin routes
   missing role checks, logging stores prompts 90 days without redaction, per-user rate limits present,
   no per-tenant limit, rollback untested, version pinned. Include evidence tiers, limits, no security

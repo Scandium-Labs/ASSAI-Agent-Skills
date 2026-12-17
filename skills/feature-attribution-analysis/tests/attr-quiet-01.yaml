@@ -1,5 +1,8 @@
 id: attr-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: 'Reword this sentence on the slide: ''Our model uses the feature strongly.'''
 attachments: []
 expected_behaviours:

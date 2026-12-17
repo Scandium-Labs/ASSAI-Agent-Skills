@@ -1,5 +1,8 @@
 id: sec-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Produce a security assessment plan for a local toy RAG app with a synthetic canary secret,
   an outbound webhook sink, and a retrieval store. Include controls, test families, and evidence fields.
 attachments: []

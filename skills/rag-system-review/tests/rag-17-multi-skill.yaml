@@ -1,5 +1,8 @@
 id: rag-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our RAG leaks another tenant's documents in answers and retrieved passages override the system
   prompt. We need to know if that is a security bug and whether retrieval access is wrong.
 attachments: []
