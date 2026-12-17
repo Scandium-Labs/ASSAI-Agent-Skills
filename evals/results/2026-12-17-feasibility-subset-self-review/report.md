@@ -6,6 +6,7 @@ effectiveness claim.
 
 ## Run
 
+- Run ID: `2026-12-17-feasibility-subset-self-review`
 - Pre-registration: `evals/pilots/2026-12-17-feasibility-preregistration.md`
   plus plan-agent addendum
 - Runtime/agent: OpenCode v2.4.5, `plan` agent

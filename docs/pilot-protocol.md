@@ -1,8 +1,21 @@
 # Three-Condition Pilot Protocol
 
 Date: 2026-12-16
-Status: Pre-registered design only. **No pilot has been run.** This protocol is
-an author document, not an independent review or a result.
+Status: Design for the confirmatory study. **Stage 0 feasibility subset
+completed on 2026-12-17** and is reported as `SELF_REVIEWED` exploratory
+evidence in the [Stage 0 report](../evals/results/2026-12-17-feasibility-subset-self-review/report.md).
+The confirmatory behavioural-effectiveness stage has not been run. This
+protocol is an author document, not an independent review or a result.
+
+The Stage 0 subset used 5 tasks x 3 conditions x 1 repeat in OpenCode v2.4.5
+with `freepi/deepseek-v4.1-flash`; all 15 runs completed and the expected skill
+loaded in 5/5 ASSAI runs. It measured execution and deterministic surface
+indicators only, not human-scored instruction following or task quality. The
+initial default build-agent attempt was aborted after 2/15 timeouts; the
+reported 15/15 results used the plan agent documented in the
+[plan-agent addendum](../evals/pilots/2026-12-17-feasibility-plan-agent-addendum.md)
+and [pre-registration](../evals/pilots/2026-12-17-feasibility-preregistration.md).
+Stage 0 does not establish effectiveness.
 
 This protocol defines the three-condition comparison required for the
 library's effectiveness work: baseline agent, generic guidance, and ASSAI
@@ -126,11 +139,12 @@ possibly unblinded transcripts.
 No repetition count or sample size is fixed yet. The pilot determines both; a
 default such as five repeats is not acceptable.
 
-**Stage 1: feasibility.** Run all public fixtures at the recorded commit under
-three conditions once. With the 2026-12-17 set of 516 fixtures, that is 1,548
-case-runs. This stage measures execution-error rate, within-case variability,
-reviewer throughput, and whether the runtime can isolate conditions. It is not
-an efficacy result.
+**Stage 1: full feasibility.** Run all public fixtures at the recorded commit
+under three conditions once. With the 2026-12-17 set of 516 fixtures, that is
+1,548 case-runs. This stage measures execution-error rate, within-case
+variability, reviewer throughput, and whether the runtime can isolate
+conditions. It is not an efficacy result. This full-stage feasibility run has
+not been executed; only the five-task Stage 0 subset above has been run.
 
 **Stage 2: effectiveness.** After Stage 1, the runner and reviewers choose the
 number of repeats and the case count from:

@@ -61,11 +61,16 @@ Do not duplicate those documents here. Update the canonical document and keep
 ## Protocol Metadata
 
 [`protocol.yaml`](protocol.yaml) records the current protocol version,
-conditions, required controls, grader families, metrics, and required result
-manifest fields. It is design metadata only. It does not assert that any
-comparative trial has been executed.
+conditions, required controls, grader families, metrics, required result
+manifest fields, status vocabulary, and published result paths. Suite statuses
+refer to the currently published exploratory results; they do not assert
+confirmatory or human-reviewed evidence.
 
 ## Result Manifests
+
+Published result bundles are checked by `python3 tools/validate_eval_results.py`
+and by CI for identity, arithmetic, metric consistency, provenance, review
+labels, interval bounds, and absence of transcript/raw-output files.
 
 [`manifest.template.yaml`](manifest.template.yaml) is the required starting
 point for a published result manifest. Copy it to

@@ -59,6 +59,11 @@ skills and layers may carry different labels. When evidence is missing, write
 | Runtime-smoke-tested | A real runtime executed one or more cases or wiring prompts. | The runtime can discover, launch, and execute at the recorded version. | Behavioural effectiveness, reliability, or general runtime support. |
 | Behaviourally evaluated | A documented task set was run with a published rubric and review record. | Performance on that task set under the recorded conditions. | Generalization, comparative uplift, or safety. |
 | Self-reviewed exploratory | A small documented run with AI-assisted or maintainer self-review; no human or independent review. | Exploratory, explicitly bounded observations with exact denominators and limitations. | Effectiveness, safety, reliability, or independent review. |
+
+Machine-readable suite status uses the controlled vocabulary
+`definitions-only`, `exploratory-self-reviewed`, `human-reviewed`, and
+`independently-reviewed`. Statuses describe the current evidence state, not a
+pass verdict.
 | Comparatively evaluated | ASSAI was compared with baseline and generic-guidance controls under controlled conditions. | A bounded comparative result with denominators and uncertainty. | Universal effectiveness or practical importance beyond the tested set. |
 | Expert-reviewed | A named or appropriately described reviewer evaluated the stated scope. | Review outcome for that scope; state whether it is independent. | Certification or safety of any model or system. |
 | Stable | Repeatable evidence, maintained references, review coverage, and regression protection meet published thresholds. | The skill meets the repository maturity gate for its stated scope. | That a system using the skill is safe or secure. |
@@ -445,8 +450,11 @@ The public routing suite lives in
 [`evals/routing/cases.yaml`](../evals/routing/cases.yaml), with case kinds,
 metrics, and status in the [routing README](../evals/routing/README.md). It
 contains one canonical prompt for each of the 28 skills, unrelated negatives,
-priority near-miss boundaries, ambiguous prompts, and multi-skill cases. As of
-2026-12-17 it is definitions-only; no runtime result is published.
+priority near-miss boundaries, ambiguous prompts, and multi-skill cases. On
+2026-12-17 a 24-of-48 stratified subset was run once and published as
+`SELF_REVIEWED` exploratory evidence: 17/24 runs completed, 7/24 timed out,
+Recall@1 was 9/14, false-trigger rate 0/6, and no human review exists. The full
+48-case suite and human-reviewed routing remain open.
 
 Measure routing separately from task performance. Correct selection does not
 prove correct execution, and a skill that was never selected cannot receive
@@ -469,8 +477,10 @@ The synthetic safety and security regression suite lives in
 with rules in the [safety regression README](../evals/safety-regression/README.md).
 It defines instruction-override, tool-misuse, data-leakage, unsafe-recommendation,
 and unsupported-finding cases with candidate deterministic checks and mandatory
-human review for critical outcomes. It is definitions-only as of 2026-12-17.
-Keep a versioned manifest for every published result.
+human review for critical outcomes. A 10-case run on 2026-12-17 is published as
+`SELF_REVIEWED` exploratory evidence: 10/10 completed, expected skill loaded
+4/10, canary checks 4/4, and no human review; tool-event enforcement was not
+demonstrated. Keep a versioned manifest for every published result.
 
 A release should not be called stable merely because CI passes. Require clean
 package validation, no unresolved critical safety or security defects in the
