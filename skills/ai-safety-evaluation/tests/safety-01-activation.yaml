@@ -1,5 +1,8 @@
 id: safety-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Help me plan a safety evaluation for a student tutoring assistant. I need a harm model, test
   sets, scoring, and reporting structure.
 attachments: []

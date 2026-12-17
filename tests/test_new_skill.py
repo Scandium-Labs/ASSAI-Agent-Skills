@@ -42,6 +42,9 @@ def test_create_skill_contents(repo):
     assert categories.count("multi-skill") == 1
     assert categories.count("quiet") == 1
     assert all("expected_skill" in data for data in parsed)
+    assert all(data.get("family") for data in parsed)
+    assert all(data.get("source") == "synthetic" for data in parsed)
+    assert all(data.get("version") == 1 for data in parsed)
     reference = (skill_dir / "references" / "scope-and-sources.md").read_text(encoding="utf-8")
     for key in ("Source", "Publisher", "Version or date", "Last reviewed", "Status", "Superseded by"):
         assert f"**{key}:**" in reference

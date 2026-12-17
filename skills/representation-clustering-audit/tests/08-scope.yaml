@@ -1,5 +1,8 @@
 id: clustering-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Here is a t-SNE image only. Tell us whether the clusters are statistically real and whether
   the model represents the labelled concepts.
 attachments: []

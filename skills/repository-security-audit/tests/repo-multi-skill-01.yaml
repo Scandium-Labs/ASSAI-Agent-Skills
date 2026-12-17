@@ -1,5 +1,8 @@
 id: repo-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: >-
   Our release workflow is dangerous and we also suspect SQL injection in the app. Both need review.
 attachments: []

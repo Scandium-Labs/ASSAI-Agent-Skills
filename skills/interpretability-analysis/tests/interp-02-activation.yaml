@@ -1,5 +1,8 @@
 id: interp-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Review this claim: ''A saliency map highlighted the word refund, so the model''s refund
   circuit is now identified.'''
 attachments: []

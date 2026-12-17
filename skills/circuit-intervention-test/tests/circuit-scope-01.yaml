@@ -1,5 +1,8 @@
 id: circuit-scope-01
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: We only have API access. Tell us which internal circuit computes the
   refusal behaviour.
 attachments: []

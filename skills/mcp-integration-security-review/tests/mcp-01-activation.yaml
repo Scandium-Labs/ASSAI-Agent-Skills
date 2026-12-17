@@ -1,5 +1,8 @@
 id: mcp-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Review our MCP integration before we allow the server in the client: we have spec version
   2026-07-28, client config, server manifest, and a redacted trace.'
 attachments: []

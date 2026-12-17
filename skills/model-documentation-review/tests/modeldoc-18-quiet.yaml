@@ -1,5 +1,8 @@
 id: modeldoc-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Fix a typo in the model card markdown file and add a missing comma.
 attachments: []
 expected_behaviours:

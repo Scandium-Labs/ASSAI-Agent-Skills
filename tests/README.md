@@ -41,13 +41,13 @@ Every fixture records `expected_skill` and currently uses
 separately under `docs/activation-methodology.md` and
 [`docs/instruction-following-rubric.md`](../docs/instruction-following-rubric.md).
 
-Fixtures may also carry optional provenance and taxonomy metadata validated by
-`tools/validate_skills.py`: `family`, `source`, `version`, `severity`,
-`source_notes`, `license`, and `abstain_when`. See
+Every fixture carries required taxonomy and provenance metadata validated by
+`tools/validate_skills.py`: `family`, `source`, and `version`. Optional fields
+are `severity`, `source_notes`, `license`, and `abstain_when`. See
 [`docs/quality-and-validation.md`](../docs/quality-and-validation.md) section 4
-for the case-family mapping and schema extension. These fields are optional so
-the existing 516 fixtures remain valid; new fixtures should include at least
-`family`, `source`, and `version`.
+for the case-family mapping and schema extension. Each skill must cover at
+least one fixture in the canonical, negative, near-miss, ambiguous, multi-skill,
+adversarial, and abstention families.
 
 The fixtures define skill-specific test cases. They do not include a runner or
 reporting platform. The fixture format is checked by `tools/validate_skills.py`.

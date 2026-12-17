@@ -1,5 +1,8 @@
 id: mcp-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Review our MCP server but we will not share the spec version, config, manifest, auth flow,
   or traces. Just tell us if it is secure.
 attachments: []

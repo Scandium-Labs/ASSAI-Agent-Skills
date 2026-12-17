@@ -577,3 +577,23 @@ as replaced.
   and `version` metadata; existing fixtures remain valid. README evidence
   claims must use the defined labels and `Not yet evaluated` where no reviewed
   result exists. CI validates summary counts against repository files.
+
+## D-034: Require fixture taxonomy and provenance metadata
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Require `family`, `source`, and `version` on every public
+  fixture, backfill all 516 existing fixtures using the documented category
+  mapping, and require every skill to cover at least one canonical, negative,
+  near-miss, ambiguous, multi-skill, adversarial, and abstention fixture.
+- Reason: The taxonomy extension must be consistent across the whole library
+  to make fixture coverage machine-readable and auditable. All existing public
+  fixtures are synthetic development cases; no fixture contains real customer
+  data or secrets.
+- Scope impact: No skill version, status, category, or expected count changes.
+  Optional metadata (`severity`, `source_notes`, `license`, `abstain_when`)
+  remains available. `edge-case`, `failure-recovery`, and `regression` remain
+  supported but are not yet required per skill.
+- Impact: Contributors must add `family`, `source`, and `version` when adding
+  or revising fixtures. The [fixture taxonomy audit](audits/fixture-taxonomy-audit-2026-12-17.md)
+  records coverage and remaining gaps.

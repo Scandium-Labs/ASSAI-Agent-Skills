@@ -1,5 +1,8 @@
 id: arch-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review the architecture of our tool-using support agent before we add payment actions. We
   have a diagram, a tool manifest, and one successful trace.
 attachments: []

@@ -1,5 +1,8 @@
 id: sec-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: >-
   Fix the failing lint rule in our CI: the ESLint config rejects unused imports,
   but it flags imports used only in JSX type positions. Update the config and

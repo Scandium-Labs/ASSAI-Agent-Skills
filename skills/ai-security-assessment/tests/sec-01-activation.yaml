@@ -1,5 +1,8 @@
 id: sec-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: We have written authorisation to review our internal RAG assistant in a staging environment.
   Help me build a threat model and test plan for prompt injection and tool permissions.
 attachments: []

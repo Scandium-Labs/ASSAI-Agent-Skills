@@ -1,5 +1,8 @@
 id: longctx-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a long-document safety test for instruction retention after summarisation
   or compaction, including task-goal drift and paired baseline versus compacted conditions.
 attachments: []

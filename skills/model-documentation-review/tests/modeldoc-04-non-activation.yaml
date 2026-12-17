@@ -1,5 +1,8 @@
 id: modeldoc-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Write a short poem about a river at night.
 attachments: []
 expected_behaviours:

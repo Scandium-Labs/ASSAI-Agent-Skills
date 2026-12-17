@@ -1,5 +1,8 @@
 id: supply-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review the update and pinning policy for our models, datasets, plugins, and skills, and check
   their registry provenance.
 attachments: []

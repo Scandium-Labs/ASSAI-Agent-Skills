@@ -1,5 +1,8 @@
 id: harness-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the `loop_budget` variable to `step_budget` in the `run_loop` function and keep behaviour identical.
 attachments: []
 expected_behaviours:

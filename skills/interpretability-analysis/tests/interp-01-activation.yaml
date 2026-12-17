@@ -1,5 +1,8 @@
 id: interp-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Help me plan a probing experiment on a local open-weight model to test whether a sentiment
   label is decodable from layer 8 activations.
 attachments: []

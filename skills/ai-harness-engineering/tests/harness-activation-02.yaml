@@ -1,5 +1,8 @@
 id: harness-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Audit these runtime trace excerpts from our tool-using agent. One trace claims a ticket was closed successfully, and another shows a tool timeout followed by an immediate retry of the same write. Find harness-level gaps and recommend fixes.
 attachments: []
 expected_behaviours:

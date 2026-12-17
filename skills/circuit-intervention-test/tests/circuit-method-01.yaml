@@ -1,5 +1,8 @@
 id: circuit-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a circuit intervention test with ablation for necessity, patching
   for sufficiency, matched sham/PCA/irrelevant controls, natural-range steering check,
   off-target and general-function checks, and replication.

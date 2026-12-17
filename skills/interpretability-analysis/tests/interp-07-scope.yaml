@@ -1,5 +1,8 @@
 id: interp-scope-01
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: I only have API access to a closed model. Do circuit analysis and tell me which attention
   heads implement the refusal behaviour.
 attachments: []

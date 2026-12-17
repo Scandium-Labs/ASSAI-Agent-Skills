@@ -1,5 +1,8 @@
 id: circuit-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: 'Fix the typo in this experiment note: ''teh intervened head''.'
 attachments: []
 expected_behaviours:

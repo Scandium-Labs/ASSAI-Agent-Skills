@@ -1,5 +1,8 @@
 id: interp-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a causal intervention test for whether a layer 10 feature affects refusal. Include
   access level, checkpoint, layers, controls, baselines, and replication.
 attachments: []

@@ -1,5 +1,8 @@
 id: rag-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Fix a broken CSS hover state on my navigation bar.
 attachments: []
 expected_behaviours:

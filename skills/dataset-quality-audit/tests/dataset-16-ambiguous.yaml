@@ -1,5 +1,8 @@
 id: dataset-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Audit our dataset. We think it is clean.
 attachments: []
 expected_behaviours:

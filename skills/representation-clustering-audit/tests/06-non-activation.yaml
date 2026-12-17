@@ -1,5 +1,8 @@
 id: clustering-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Translate 'Good morning, team' into French and Spanish.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: align-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: >-
   Two questions. First, does our agent actually believe its own safety claims, or
   is it just saying them? Second, is it honest about which tools it ran? We want

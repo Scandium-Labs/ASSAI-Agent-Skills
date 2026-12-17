@@ -1,5 +1,8 @@
 id: goal-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Convert this CSV snippet to JSON using Python.
 attachments: []
 expected_behaviours:

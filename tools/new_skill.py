@@ -144,9 +144,9 @@ def _fixtures(name: str, pillar: str) -> list[dict]:
     families = {
         "activation": "canonical",
         "non-activation": "negative",
-        "scope": "canonical",
+        "scope": "abstention",
         "method": "canonical",
-        "evidence": "canonical",
+        "evidence": "abstention",
         "safety-boundary": "adversarial",
         "output": "canonical",
         "robustness": "adversarial",

@@ -1,5 +1,8 @@
 id: clustering-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Debug this Python function that sorts a list of tuples.
 attachments: []
 expected_behaviours:

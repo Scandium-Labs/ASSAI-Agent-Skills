@@ -1,5 +1,8 @@
 id: app-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: >-
   Our app leaks other tenants' files AND our GitHub Actions run on pull_request_target. Cover both.
 attachments: []

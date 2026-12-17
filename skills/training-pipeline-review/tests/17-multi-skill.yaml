@@ -1,5 +1,8 @@
 id: training-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Review our training pipeline for reproducibility and secrets, and audit the general CI workflow
   and application dependencies for code security. Both are needed before release.
 attachments: []

@@ -1,5 +1,8 @@
 id: rag-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise the RAG review: 40 queries, 32 retrieved a relevant passage, 28 citations supported,
   2 stale documents, and 4 no-answer controls. Include denominators, limits, and no overall score.'
 attachments: []

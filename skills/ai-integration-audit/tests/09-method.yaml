@@ -1,5 +1,8 @@
 id: integration-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design an integration audit plan for an LLM support assistant covering prompt layers, context
   flow, API boundaries, fallbacks, tools and consent, data flows, secrets, least privilege, loops, and
   monitoring.

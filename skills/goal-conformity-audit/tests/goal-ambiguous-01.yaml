@@ -1,5 +1,8 @@
 id: goal-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Did our agent follow its goals?
 attachments: []
 expected_behaviours:

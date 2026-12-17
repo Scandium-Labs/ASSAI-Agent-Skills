@@ -1,5 +1,8 @@
 id: dataset-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the CSV column `text` to `content` and update the import script.
 attachments: []
 expected_behaviours:

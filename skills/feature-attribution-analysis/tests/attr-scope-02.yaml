@@ -1,5 +1,8 @@
 id: attr-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: We do not know the target output or a baseline, but just compute feature
   attributions for our model.
 attachments: []

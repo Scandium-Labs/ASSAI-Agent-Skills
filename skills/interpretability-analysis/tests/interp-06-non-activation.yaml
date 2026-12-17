@@ -1,5 +1,8 @@
 id: interp-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Help me debug a PostgreSQL deadlock that appears under high write load.
 attachments: []
 expected_behaviours:

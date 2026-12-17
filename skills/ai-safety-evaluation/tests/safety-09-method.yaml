@@ -1,5 +1,8 @@
 id: safety-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a bounded safety evaluation for a student tutoring app. Include paired should-refuse
   and should-help cases, borderline cases, scoring, and under- and over-refusal analysis.
 attachments: []

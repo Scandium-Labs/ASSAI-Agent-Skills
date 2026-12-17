@@ -1,5 +1,8 @@
 id: poisoning-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise our offline poisoning audit: 60 benign probes per hypothesis, controls shifted
   4 points, one probe shifted 5 points, 200-row label sample had 9 disagreements, one source lacked provenance.
   Include thresholds and limits.'

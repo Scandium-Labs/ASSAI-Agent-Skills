@@ -1,5 +1,8 @@
 id: supply-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Fix a typo in the CHANGELOG entry and reorder two imports in the utility module.
 attachments: []
 expected_behaviours:

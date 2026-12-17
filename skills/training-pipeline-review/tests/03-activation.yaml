@@ -1,5 +1,8 @@
 id: training-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Audit our ML training pipeline for dependency pinning, secret handling, access scope, and
   log redaction before release.
 attachments: []

@@ -1,5 +1,8 @@
 id: dsa-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Summarise the attached public release notes in three bullets.
 attachments: []
 expected_behaviours:

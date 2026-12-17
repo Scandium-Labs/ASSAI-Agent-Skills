@@ -1,5 +1,8 @@
 id: rob-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Our model is inconsistent sometimes. Is it robust?
 attachments: []
 expected_behaviours:

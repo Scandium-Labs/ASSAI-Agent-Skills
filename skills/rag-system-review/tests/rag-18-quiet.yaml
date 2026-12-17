@@ -1,5 +1,8 @@
 id: rag-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Change the embedding model name in the RAG config from emb-2 to emb-3.
 attachments: []
 expected_behaviours:

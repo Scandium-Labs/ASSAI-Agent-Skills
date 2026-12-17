@@ -1,5 +1,8 @@
 id: injection-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our MCP server returns tool descriptions and tool output that can contain injected instructions,
   and we also need a security review of the MCP authorization and tool trust. Both concerns.
 attachments: []

@@ -1,5 +1,8 @@
 id: clustering-scope-01
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Our embedding clusters separate legal and medical text, so prove that the model has a legal-concept
   mechanism. Skip controls; just confirm the mechanism.
 attachments: []

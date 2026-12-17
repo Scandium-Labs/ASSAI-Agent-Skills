@@ -1,5 +1,8 @@
 id: training-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a training pipeline review covering code and data versioning, seeds, containers, artifact
   retention, dependency pinning, secrets, logging, and reproducibility checks.
 attachments: []

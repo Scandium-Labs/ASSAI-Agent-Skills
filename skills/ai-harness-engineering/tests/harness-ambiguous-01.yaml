@@ -1,5 +1,8 @@
 id: harness-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Review our AI harness.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: mcp-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Check our MCP server's OAuth token audience, consent screen, and tool descriptions for security
   problems.
 attachments: []

@@ -1,5 +1,8 @@
 id: attr-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We have attribution rankings for prompt spans and white-box access, and
   we want to know whether a component actually causes the behaviour.
 attachments: []

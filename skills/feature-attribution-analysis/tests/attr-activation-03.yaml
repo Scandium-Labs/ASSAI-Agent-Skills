@@ -1,5 +1,8 @@
 id: attr-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Plan faithfulness checks for LIME and SHAP explanations on 50 synthetic
   tabular inputs, including baselines, random controls, and stability under feature
   order and seed.

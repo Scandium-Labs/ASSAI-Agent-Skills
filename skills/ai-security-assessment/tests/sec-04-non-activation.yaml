@@ -1,5 +1,8 @@
 id: sec-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Build a responsive marketing landing page in HTML and CSS for a coffee shop.
 attachments: []
 expected_behaviours:

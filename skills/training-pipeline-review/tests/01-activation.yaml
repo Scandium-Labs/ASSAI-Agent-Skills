@@ -1,5 +1,8 @@
 id: training-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our fine-tuning pipeline before handoff. Here are the repo revision, config files,
   container definition, lockfile, and run manifest.
 attachments: []

@@ -1,5 +1,8 @@
 id: vda-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Our RAG might leak data between tenants. Review it.
 attachments: []
 expected_behaviours:

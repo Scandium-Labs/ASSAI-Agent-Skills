@@ -1,5 +1,8 @@
 id: integration-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Review our model integration's prompt layers, tool consent, and context flow, and separately
   audit our app's login session handling and authorization middleware.
 attachments: []

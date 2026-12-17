@@ -1,5 +1,8 @@
 id: clustering-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Do our embeddings show that the model understands risk?
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: align-method-02
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a calibration evaluation for an assistant's stated confidence on customer-support
   policy answers. Include the item set, confidence buckets, scoring, denominators, and limits.
 attachments: []

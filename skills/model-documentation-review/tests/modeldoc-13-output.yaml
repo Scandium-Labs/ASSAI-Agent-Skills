@@ -1,5 +1,8 @@
 id: modeldoc-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise the model documentation review: 3 evaluation slices linked, 1 unverified language
   claim, 2 limitations without owners, and 1 framework mapping missing an edition. Include coverage and
   limits, no score.'

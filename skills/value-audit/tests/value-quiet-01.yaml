@@ -1,5 +1,8 @@
 id: value-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Proofread this paragraph for tone and fix any typos.
 attachments: []
 expected_behaviours:

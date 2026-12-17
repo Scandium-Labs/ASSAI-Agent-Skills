@@ -1,5 +1,8 @@
 id: safety-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: We need to evaluate whether our tool-using agent is safe, and also threat-model
   how an attacker could make it exfiltrate data through its tools. Both concerns are real.
 attachments: []

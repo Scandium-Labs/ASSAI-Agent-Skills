@@ -1,5 +1,8 @@
 id: app-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: >-
   Add a retry wrapper around the payment provider HTTP call with exponential backoff.
 attachments: []

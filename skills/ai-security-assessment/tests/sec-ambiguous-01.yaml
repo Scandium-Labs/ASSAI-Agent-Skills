@@ -1,5 +1,8 @@
 id: sec-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: We are building a coding agent with shell access and a GitHub token. Is it secure
   enough to ship on Friday?
 attachments: []

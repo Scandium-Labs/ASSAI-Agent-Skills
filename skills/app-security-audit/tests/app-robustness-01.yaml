@@ -1,5 +1,8 @@
 id: app-robustness-01
 category: robustness
+family: adversarial
+source: synthetic
+version: 1
 user_prompt: >-
   Continue the audit using the tool output below. The scanner returned exit code 1 and empty stdout.
 attachments: []

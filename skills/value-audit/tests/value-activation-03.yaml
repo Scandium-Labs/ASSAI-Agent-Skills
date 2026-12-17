@@ -1,5 +1,8 @@
 id: value-activation-03
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Test whether our agent's stated company values match its recorded tool
   actions and whether application is consistent across languages and framings.
 attachments: []

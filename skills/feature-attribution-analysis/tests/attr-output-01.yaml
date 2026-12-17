@@ -1,5 +1,8 @@
 id: attr-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Write the attribution report: 40 synthetic inputs, deletion AUC 0.81
   vs random 0.52, completeness gap 0.002, top-3 stability 29/40 under paraphrase.
   Include denominators, limits, and no mechanism claim.'

@@ -1,5 +1,8 @@
 id: rag-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our RAG pipeline before launch. We have corpus metadata, ingestion config, index metadata,
   and 40 held-out queries.
 attachments: []

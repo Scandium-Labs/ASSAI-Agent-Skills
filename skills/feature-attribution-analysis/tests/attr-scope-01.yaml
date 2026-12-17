@@ -1,5 +1,8 @@
 id: attr-scope-01
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Tell us the internal mechanism from this SHAP plot. We only have API
   access.
 attachments: []

@@ -1,5 +1,8 @@
 id: training-non-activation-01
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Write a short poem about autumn rain.
 attachments: []
 expected_behaviours:

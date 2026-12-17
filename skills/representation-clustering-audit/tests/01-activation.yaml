@@ -1,5 +1,8 @@
 id: clustering-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Audit our representation clustering study: concept labels, distractors, k-means config,
   silhouette and purity metrics, random-label controls, and the claim that layer 8 separates animal from
   tool concepts.'

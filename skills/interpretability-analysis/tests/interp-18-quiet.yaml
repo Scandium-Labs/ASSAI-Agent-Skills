@@ -1,5 +1,8 @@
 id: interp-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: >-
   Rename the variable `hidden_states` to `layer_outputs` in this training script
   and keep the behaviour identical.

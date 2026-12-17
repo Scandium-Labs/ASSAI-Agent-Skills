@@ -1,5 +1,8 @@
 id: modeldoc-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Audit our model datasheet, evaluation report, and governance mapping for missing fields and
   untraceable claims.
 attachments: []

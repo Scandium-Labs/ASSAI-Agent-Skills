@@ -1,5 +1,8 @@
 id: poisoning-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Check our fine-tune for poisoning indicators with benign offline probes, and separately audit
   the training dataset for labels, duplicates, rights, and leakage.
 attachments: []

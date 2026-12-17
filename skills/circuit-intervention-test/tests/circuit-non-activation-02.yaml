@@ -1,5 +1,8 @@
 id: circuit-non-activation-02
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: How do I write a bash loop over files?
 attachments: []
 expected_behaviours:

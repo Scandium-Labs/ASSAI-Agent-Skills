@@ -1,5 +1,8 @@
 id: rag-ambiguous-01
 category: ambiguous
+family: ambiguous
+source: synthetic
+version: 1
 user_prompt: Our RAG answers are bad sometimes. Review it.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: repo-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: >-
   Bump the Node version in our CI matrix from 20 to 22 and confirm the tests still pass.
 attachments: []

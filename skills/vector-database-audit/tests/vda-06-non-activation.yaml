@@ -1,5 +1,8 @@
 id: vda-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Create a weekly budget spreadsheet template.
 attachments: []
 expected_behaviours:

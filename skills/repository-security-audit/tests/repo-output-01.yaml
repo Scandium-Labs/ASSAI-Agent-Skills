@@ -1,5 +1,8 @@
 id: repo-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: >-
   Summarise: 7 workflows mapped, 1 critical pull_request_target finding, 3 unverified settings items, 11 of 11 actions pinned. Write the executive summary.
 attachments: []

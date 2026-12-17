@@ -1,5 +1,8 @@
 id: harness-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: 'We need two related reviews. One: does our runtime harness actually enforce tool approval before side-effecting actions? Two: is our multi-agent role and handoff architecture itself sound? Please cover both.'
 attachments: []
 expected_behaviours:

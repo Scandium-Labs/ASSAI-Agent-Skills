@@ -1,5 +1,8 @@
 id: sec-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our RAG assistant keeps leaking another customer's documents in answers. Is that a
   security bug or is the model just bad at refusing? We also need to know whether the retrieved
   passages are overriding the system prompt.

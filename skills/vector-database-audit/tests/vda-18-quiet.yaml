@@ -1,5 +1,8 @@
 id: vda-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Fix the spelling of 'retreival' to 'retrieval' in the title of this note.
 attachments: []
 expected_behaviours:

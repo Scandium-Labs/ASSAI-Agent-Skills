@@ -1,5 +1,8 @@
 id: injection-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review whether retrieved documents and tool output can change scope or trigger an unauthorised
   tool action in our RAG agent.
 attachments: []

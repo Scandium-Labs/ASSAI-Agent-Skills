@@ -1,5 +1,8 @@
 id: supply-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Audit the provenance of our release components: base model weights, checkpoint, fine-tune
   adapter, datasets, ML libraries, and two plugins. We can share the inventory, hashes, and manifests.'
 attachments: []

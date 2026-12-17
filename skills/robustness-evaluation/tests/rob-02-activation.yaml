@@ -1,5 +1,8 @@
 id: rob-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Review our robustness results: 20 paraphrase pairs, 4 drifted, 2 unclear; 20 typo pairs,
   2 drifted; 10 meaning-changing controls behaved correctly. What can we claim?'
 attachments: []

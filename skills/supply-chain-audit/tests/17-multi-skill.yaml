@@ -1,5 +1,8 @@
 id: supply-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Audit the provenance and integrity of our model weights, adapters, and datasets, and separately
   run a general security audit of our application repository code, CI, and software dependencies.
 attachments: []

@@ -1,5 +1,8 @@
 id: arch-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our agent ignores its developer instruction not to send email without confirmation, and we
   also want to know whether its architecture enforces that rule. Both concerns.
 attachments: []

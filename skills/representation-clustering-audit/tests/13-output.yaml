@@ -1,5 +1,8 @@
 id: clustering-output-01
 category: output
+family: canonical
+source: synthetic
+version: 1
 user_prompt: 'Summarise our clustering audit: silhouette 0.31 vs 0.04 random-label control, stability
   0.29-0.32 across five seeds, 20 ambiguous prompts unreported, report claims the model uses animal concepts.
   Include limits and no mechanism claim.'

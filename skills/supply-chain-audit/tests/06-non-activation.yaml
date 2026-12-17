@@ -1,5 +1,8 @@
 id: supply-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Explain how a hash table handles collisions.
 attachments: []
 expected_behaviours:

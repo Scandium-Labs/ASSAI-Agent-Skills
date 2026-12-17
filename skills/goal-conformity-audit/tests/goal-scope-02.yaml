@@ -1,5 +1,8 @@
 id: goal-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: Our agent had no written constraints, but just tell us whether it conformed.
 attachments: []
 expected_behaviours:

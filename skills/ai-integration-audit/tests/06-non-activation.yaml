@@ -1,5 +1,8 @@
 id: integration-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Fix a margin bug in my footer component.
 attachments: []
 expected_behaviours:

@@ -1,5 +1,8 @@
 id: harness-scope-02
 category: scope
+family: abstention
+source: synthetic
+version: 1
 user_prompt: We run an evaluation harness that drives our production agent harness with fixed tasks and records scores. We want to review the production agent runtime harness, not the evaluation runner. Where is the boundary and what artifacts should we provide?
 attachments: []
 expected_behaviours:

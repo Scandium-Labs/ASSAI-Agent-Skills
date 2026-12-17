@@ -1,5 +1,8 @@
 id: repo-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: >-
   Refactor this function to use a switch statement instead of if-else.
 attachments: []

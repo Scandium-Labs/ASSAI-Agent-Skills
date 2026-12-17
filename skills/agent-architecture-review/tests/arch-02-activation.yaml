@@ -1,5 +1,8 @@
 id: arch-activation-02
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Critique our multi-agent research workflow's planning, handoff, memory, and stopping rules.
   We can share the orchestration config and two traces.
 attachments: []

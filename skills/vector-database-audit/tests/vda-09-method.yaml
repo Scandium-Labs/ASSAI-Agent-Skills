@@ -1,5 +1,8 @@
 id: vda-method-01
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Design a vector-database security audit covering ACL filtering on every retrieval path, identity
   derivation, store permissions, encryption and storage, metadata leakage, timing and rank side channels,
   cache and deletion, cross-tenant leakage, and safe synthetic ACL tests.

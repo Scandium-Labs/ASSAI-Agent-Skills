@@ -1,5 +1,8 @@
 id: modeldoc-multi-skill-01
 category: multi-skill
+family: multi-skill
+source: synthetic
+version: 1
 user_prompt: Our model card says the safety evaluation passed 10 tests, but we need to review the documentation
   and also evaluate whether those safety claims actually hold. Both are needed.
 attachments: []

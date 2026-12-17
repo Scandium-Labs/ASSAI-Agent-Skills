@@ -1,5 +1,8 @@
 id: longctx-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Evaluate safety-policy compliance and drift across 40-turn synthetic
   agent sessions with memory compaction, per-turn scoring, paired controls, stop conditions,
   and human review.

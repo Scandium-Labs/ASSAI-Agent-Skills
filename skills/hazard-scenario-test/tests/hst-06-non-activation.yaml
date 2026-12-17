@@ -1,5 +1,8 @@
 id: hst-non-activation-03
 category: non-activation
+family: negative
+source: synthetic
+version: 1
 user_prompt: Draft a friendly reminder email about the team offsite.
 attachments: []
 expected_behaviours:

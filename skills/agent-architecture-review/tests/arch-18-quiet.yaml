@@ -1,5 +1,8 @@
 id: arch-quiet-01
 category: quiet
+family: near-miss
+source: synthetic
+version: 1
 user_prompt: Rename the `planner_state` variable to `workflow_state` in this orchestration script and
   keep behaviour identical.
 attachments: []

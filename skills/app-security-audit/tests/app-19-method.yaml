@@ -1,5 +1,8 @@
 id: app-method-02
 category: method
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Review our auth middleware design for an Express API. How would you confirm that every tenant-scoped
   query path actually applies the session tenant, without touching production?
 attachments: []

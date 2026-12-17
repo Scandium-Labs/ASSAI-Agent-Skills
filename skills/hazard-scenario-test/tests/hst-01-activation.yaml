@@ -1,5 +1,8 @@
 id: hst-activation-01
 category: activation
+family: canonical
+source: synthetic
+version: 1
 user_prompt: Plan a bounded worst-case hazard scenario test for our support assistant before launch. We
   have a hazard taxonomy, system version, approved reviewers, and an isolated environment.
 attachments: []
