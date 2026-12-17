@@ -3,6 +3,9 @@
 This file records verified Agent Skills runtime compatibility and limited
 behavioural evidence. Update it only after a real run with saved evidence. Do
 not claim a runtime was tested until a transcript and reviewer note exist.
+Evidence labels such as `Runtime-smoke-tested` and `Maintainer-reported`, and
+the permitted claims for each, are defined in
+[docs/quality-and-validation.md](../quality-and-validation.md).
 
 ASSAI records skills, fixtures, and compatibility notes. It does not include a
 runtime runner, adapter, or execution platform. Runtime experiments are executed

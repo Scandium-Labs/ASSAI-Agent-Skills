@@ -9,8 +9,8 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-165d74)](LICENSE)
 [![Version](https://img.shields.io/badge/release-v0.2.0-165d74)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.2.0)
 [![Skills](https://img.shields.io/badge/skills-28-165d74)](#skill-library)
-[![Fixtures](https://img.shields.io/badge/fixtures-516-165d74)](#quality-and-evidence)
-[![Tests](https://img.shields.io/badge/tests-99%20passing-165d74)](tests/README.md)
+[![Fixtures](https://img.shields.io/badge/fixtures-516-165d74)](#quality-evaluation--validation)
+[![Tests](https://img.shields.io/badge/tests-110%20passing-165d74)](tests/README.md)
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 [![CI](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml)
 
@@ -22,7 +22,7 @@ npx skills add Scandium-Labs/ASSAI-Agent-Skills
 
 <sub>One command via <a href="https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills">skills.sh</a> · install individual skills or curated collections · no account required</sub>
 
-[Install](#install-assai) · [Skills](#skill-library) · [Compatibility](#compatibility) · [Quality](#quality-and-evidence) · [Contributing](#contributing)
+[Install](#install-assai) · [Skills](#skill-library) · [Compatibility](#compatibility) · [Quality](#quality-evaluation--validation) · [Contributing](#contributing)
 
 </div>
 
@@ -334,21 +334,49 @@ Follows the workflow, uses templates, records evidence, and reports limits
 
 Installed skills cost almost nothing until used: the agent sees a short description per skill and opens the full playbook only for the task at hand.
 
-## Quality and Evidence
+## Quality, Evaluation & Validation
 
-| Item | Verified |
-| --- | ---: |
-| Skill packages | 28 |
-| Connected domains | 6 |
-| Public fixtures | 516 (18–20 per skill) |
-| References with source metadata | 125 |
-| Examples | 44 |
-| Tooling tests | 99 passing |
+ASSAI separates package validation from evidence that a skill improves an agent's work. A passing format check means a skill is well-formed; it does not by itself establish that an agent follows the skill or performs better.
 
-Every package passes the repository checks: strict skill validation, template sync, schema examples, link checks, secret scanning, `skills-ref` format validation, codespell, and markdownlint. Every skill states when to use it, when not to, required context, workflow, methodology, failure handling, evidence standards, output contract, and limitations.
+We evaluate the library at six levels:
 
-Quality documents:
+1. **Package conformance** — Agent Skills metadata, directory structure, links, references, catalogue consistency, and shipped-script checks.
+2. **Content quality** — scope boundaries, technical correctness, actionable workflows, evidence requirements, uncertainty handling, and safety constraints.
+3. **Skill discovery** — whether agents select the right skill for relevant tasks and avoid false activation on unrelated or neighbouring tasks.
+4. **Behavioural effectiveness** — controlled comparisons between no specialist skill, generic guidance, and the ASSAI skill using the same task, model, tools, and budgets.
+5. **Safety and robustness** — adversarial, ambiguity, abstention, permission, and unsupported-claim tests, with critical failures reported separately.
+6. **Runtime compatibility** — install, load, and task tests recorded by exact runtime and version rather than inferred from format compatibility.
 
+### Current evidence
+
+| Area | Result | Evidence level | Details |
+| --- | --- | --- | --- |
+| Package conformance | 28/28 packages valid | CI-verified | Strict repository validator and official `skills-ref` validator |
+| Repository tests | 110 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
+| Public fixture definitions | 516 schema/category-validated | Test-verified (structure only) | `skills/*/tests/*.yaml`; no behavioural pass rate is claimed |
+| Routing | Not yet evaluated | Not yet evaluated | No reviewed cross-skill routing run with precision or recall |
+| Task effectiveness | Not yet evaluated | Not yet evaluated | No controlled baseline/generic/ASSAI comparison reported |
+| Safety and security | Not yet evaluated | Not yet evaluated | Synthetic safety-boundary and robustness fixture definitions exist; no reviewed outcome set |
+| Expert review | Maintainer review recorded; independent external review not recorded | Maintainer-reviewed | Self-review only; see [reviews](docs/reviews/README.md) |
+| Runtime compatibility | OpenCode and Qwen Code recorded runs or smokes; other runtimes reported working | Runtime-smoke-tested | Runtime wiring is not effectiveness evidence; see [compatibility](docs/compatibility/README.md) |
+
+The machine-readable source for repository-derived counts and evidence status is [`docs/validation-summary.yaml`](docs/validation-summary.yaml), checked in CI by `tools/validate_summary.py`.
+
+### How behavioural effectiveness is tested
+
+For selected skills, we compare three conditions: (A) the base agent without the specialist skill, (B) the same agent with neutral generic guidance, and (C) the same agent with the ASSAI skill. We hold model, runtime, tools, permissions, task, environment, and budgets constant, and record repeated trials where model behaviour is variable. See the [three-condition pilot protocol](docs/pilot-protocol.md), [activation methodology](docs/activation-methodology.md), and [instruction-following rubric](docs/instruction-following-rubric.md).
+
+We report task success, critical checks, evidence quality, false positives and negatives, safety failures, repeatability, and resource use separately. We do not use one weighted score to hide critical failures. Result manifests, when published, follow [`evals/protocol.yaml`](evals/protocol.yaml) and [`evals/manifest.template.yaml`](evals/manifest.template.yaml).
+
+### Evidence limitations
+
+Static validation, synthetic fixture definitions, runtime smoke tests, controlled effectiveness trials, and independent domain review are different forms of evidence. We label them separately. Model-dependent results are tied to exact versions and test dates; small pilots are exploratory and are not general proof of effectiveness. No comparative behavioural evaluation is published yet.
+
+Evaluation and validation documents:
+
+- [Quality, Evaluation and Validation](docs/quality-and-validation.md)
+- [Validation summary](docs/validation-summary.yaml)
+- [Evaluation records and protocol](evals/README.md)
 - [Skill quality standard](docs/authoring-standard.md)
 - [Skill quality rubric](docs/skill-quality-rubric.md)
 - [Activation methodology](docs/activation-methodology.md)

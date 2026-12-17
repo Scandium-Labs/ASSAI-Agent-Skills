@@ -125,10 +125,12 @@ become stable because one skill performs well.
 | `beta` | Independent domain review and reviewed runtime evaluations. |
 | `stable` | Repeated quality assurance, maintainership, portability, and documented maintenance. |
 
-All four current skills stay at `0.1.0` with status `experimental` until the
-beta gates pass. A stable skill does not mean the underlying model or AI system
-is safe. It means the documented methodology and implementation meet the
-quality threshold for its stated scope.
+All twenty-eight current skills stay at `0.1.0` with status `experimental`
+until the beta gates pass. A stable skill does not mean the underlying model or
+AI system is safe. It means the documented methodology and implementation meet
+the quality threshold for its stated scope. The evidence layers, labels, and
+claim rules are defined in
+[docs/quality-and-validation.md](quality-and-validation.md).
 
 ## 9. Review and Approval Limits
 

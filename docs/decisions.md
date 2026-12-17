@@ -52,6 +52,7 @@ as replaced.
 | D-030 | Add AI Engineering domain with dataset quality and model documentation review skills | Accepted | 2026-12-17 |
 | D-031 | Complete Phase 1 with injection hardening and sycophancy calibration skills | Accepted | 2026-12-17 |
 | D-032 | Complete Phase 2 and Phase 3 specialist skills and add AI Harness Engineering | Accepted | 2026-12-17 |
+| D-033 | Establish the quality, evaluation, and validation evidence contract | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -548,3 +549,31 @@ as replaced.
 - Impact: No existing skill changes version or status. New skills have
   self-review only; no independent domain review or runtime fixture run is
   recorded.
+
+## D-033: Establish the quality, evaluation, and validation evidence contract
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Adopt `docs/quality-and-validation.md` as the umbrella contract for
+  six separate validation layers, evidence labels, claim rules, a 0–4 content
+  review lens, metrics, and reporting discipline. Extend the existing fixture
+  schema with optional provenance and case-family metadata without changing
+  required categories or existing fixture files. Add `evals/` protocol metadata
+  and a manifest template without adding an execution platform, and publish a
+  CI-checked `docs/validation-summary.yaml` as the source for repository-derived
+  counts and evidence status.
+- Reason: The repository had detailed activation, instruction-following,
+  pilot, maturity, and compatibility documents but no single contract that
+  separated package validity from behavioural effectiveness and no
+  machine-readable evidence summary. The change follows `PROJECT_SCOPE.md`:
+  ASSAI defines tasks and evidence contracts; execution and aggregation remain
+  external.
+- Scope impact: No skill version, status, domain, or package requirement
+  changes. No hosted backend, runtime, orchestration layer, dashboard, evidence
+  database, or mandatory Scandium-Eval dependency is added. The existing 0–3
+  maturity rubric and historical audit scores remain unchanged; the 0–4 lens
+  is an additional content-review instrument.
+- Impact: New and revised fixtures should record optional `family`, `source`,
+  and `version` metadata; existing fixtures remain valid. README evidence
+  claims must use the defined labels and `Not yet evaluated` where no reviewed
+  result exists. CI validates summary counts against repository files.

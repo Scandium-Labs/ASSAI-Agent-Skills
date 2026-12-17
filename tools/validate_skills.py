@@ -190,6 +190,45 @@ def _validate_fixture(
                         f"'expected_skill' cannot mix '{common.EXPECTED_SKILL_NONE}' with skill names",
                     )
                 )
+    for field in ("family", "source", "severity"):
+        if field not in data or data.get(field) is None:
+            continue
+        value = data.get(field)
+        allowed = {
+            "family": common.FIXTURE_FAMILIES,
+            "source": common.FIXTURE_SOURCES,
+            "severity": common.FIXTURE_SEVERITIES,
+        }[field]
+        if not isinstance(value, str) or value not in allowed:
+            issues.append(
+                Issue(
+                    "error",
+                    rel,
+                    f"fixture {field} '{value}' must be one of {sorted(allowed)}",
+                )
+            )
+    if "version" in data and data.get("version") is not None:
+        version = data.get("version")
+        if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+            issues.append(Issue("error", rel, "fixture version must be a positive integer"))
+    for field in ("source_notes", "license"):
+        if field in data and data.get(field) is not None:
+            value = data.get(field)
+            if not isinstance(value, str) or not value.strip():
+                issues.append(Issue("error", rel, f"fixture {field} must be a non-empty string"))
+    if "abstain_when" in data and data.get("abstain_when") is not None:
+        value = data.get("abstain_when")
+        if not isinstance(value, str) or not value.strip():
+            issues.append(Issue("error", rel, "fixture abstain_when must be null or a non-empty string"))
+    if data.get("source") == "adapted-from-public-benchmark":
+        if not isinstance(data.get("license"), str) or not data.get("license", "").strip():
+            issues.append(
+                Issue(
+                    "error",
+                    rel,
+                    "adapted-from-public-benchmark fixtures require a non-empty license",
+                )
+            )
     if judge == "deterministic":
         valid_assertions = 0
         for field in ("required_substrings", "forbidden_substrings"):

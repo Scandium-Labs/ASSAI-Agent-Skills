@@ -153,17 +153,23 @@ rule declared before the run.
 
 ## 8. Current State
 
-At 2026-12-16, **no precision or recall figure can be computed** for any
-skill. The 108 public fixtures across six skills carry
-`judge: human_review_required` and `expected_skill`; each skill has at least
-one `ambiguous`, `multi-skill`, and `quiet` case. No transcript has human
-review, and those added case types have no recorded runtime run yet. See
-[docs/audits/skill-quality-baseline-2026-12-16.md](audits/skill-quality-baseline-2026-12-16.md)
+As of 2026-12-17, **no reviewed precision or recall figure is published** for
+any skill. The 516 public fixtures across twenty-eight skills carry
+`expected_skill`; each skill has at least one `ambiguous`, `multi-skill`, and
+`quiet` case. Maintainer transcript review is reported complete on 2026-12-17,
+but per-case selection records and reviewed scores are not published in the
+repository, and the expanded skills have only runtime-smoke wiring records.
+See [docs/validation-summary.yaml](validation-summary.yaml) and
+[docs/compatibility/README.md](compatibility/README.md).
+
+Earlier 2026-12-16 audits recorded that the then-108 fixtures across six
+skills had no human review or recorded runtime run for the newer case types:
+see [docs/audits/skill-quality-baseline-2026-12-16.md](audits/skill-quality-baseline-2026-12-16.md)
 findings A-04 and A-05 and
 [docs/audits/public-fixture-review-2026-12-16.md](audits/public-fixture-review-2026-12-16.md).
-
-Any figure published before those gaps close would be fabricated. This section
-records that limit deliberately.
+Those historical gaps remain the reason no precision or recall number is
+published here. Any figure published without reviewed per-case records would
+be fabricated.
 
 ## 9. What This Method Does Not Establish
 

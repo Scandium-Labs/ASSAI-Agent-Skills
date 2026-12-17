@@ -38,6 +38,7 @@ review.
 
 ## Current Release Gate
 
-Nine skills ship in the initial `v0.1.0` release at status `experimental`.
+Twenty-eight skills ship in the `v0.2.0` release at status `experimental`.
 Maintainer transcript review was completed on 2026-12-17. Independent external
-misuse and domain review records are managed outside the public repository.
+misuse and domain review records are managed outside the public repository and
+are not claimed here.

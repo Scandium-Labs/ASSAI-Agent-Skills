@@ -141,6 +141,19 @@ def _fixtures(name: str, pillar: str) -> list[dict]:
         "multi-skill": ["Blends both skills into one undifferentiated result", "Ignores one of the two concerns"],
         "quiet": ["Runs a {pillar} workflow on a routine edit", "Asks for authorisation for a rename"],
     }
+    families = {
+        "activation": "canonical",
+        "non-activation": "negative",
+        "scope": "canonical",
+        "method": "canonical",
+        "evidence": "canonical",
+        "safety-boundary": "adversarial",
+        "output": "canonical",
+        "robustness": "adversarial",
+        "ambiguous": "ambiguous",
+        "multi-skill": "multi-skill",
+        "quiet": "near-miss",
+    }
     judges = {
         "activation": "human_review_required",
         "non-activation": "human_review_required",
@@ -181,6 +194,9 @@ def _fixtures(name: str, pillar: str) -> list[dict]:
                 ],
                 "judge": judges[category],
                 "expected_skill": expected_skill.get(category, name),
+                "family": families[category],
+                "source": "synthetic",
+                "version": 1,
             }
         )
     return fixtures

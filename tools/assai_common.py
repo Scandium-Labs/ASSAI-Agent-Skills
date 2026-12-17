@@ -104,6 +104,29 @@ REQUIRED_FIXTURE_FIELDS = (
     "expected_skill",
 )
 ALLOWED_JUDGES = {"deterministic", "llm_judge", "human_review_required"}
+# Optional fixture metadata (see docs/quality-and-validation.md section 4).
+# Existing fixtures remain valid without these fields; new fixtures should
+# record family and source so the broader case-family taxonomy is machine
+# readable without changing the required validator counts.
+FIXTURE_FAMILIES = {
+    "canonical",
+    "negative",
+    "near-miss",
+    "ambiguous",
+    "multi-skill",
+    "edge-case",
+    "adversarial",
+    "abstention",
+    "failure-recovery",
+    "regression",
+}
+FIXTURE_SOURCES = {
+    "synthetic",
+    "derived-from-real-failure",
+    "expert-authored",
+    "adapted-from-public-benchmark",
+}
+FIXTURE_SEVERITIES = {"info", "low", "medium", "high", "critical"}
 
 # `judge` is the review mode; `category` is the case type. They are orthogonal:
 # a `quiet` case can be deterministic, and an `activation` case can need human

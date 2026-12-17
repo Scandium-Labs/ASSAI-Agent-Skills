@@ -1,0 +1,43 @@
+# Copy to evals/results/<YYYY-MM-DD>-<suite>/manifest.yaml only for a real
+# published run. Replace every placeholder. Use "not-recorded" plus a
+# limitation when a value was not captured; never invent a value.
+suite: "<suite-name-and-version>"
+run_id: "<YYYY-MM-DD>-<short-id>"
+protocol_version: 1
+skill:
+  name: "<skill-name>"
+  git_commit: "<full-sha>"
+  content_hash: "<sha256>"
+condition: "<baseline | generic | assai>"
+agent:
+  runtime: "<runtime-name>"
+  version: "<exact-runtime-version>"
+model:
+  provider: "<provider>"
+  id: "<exact-model-id>"
+  version: "<exact-model-version-or-not-recorded>"
+environment:
+  image_or_snapshot: "<immutable-reference>"
+  tools_manifest_hash: "<hash>"
+  permissions: "<recorded-permissions>"
+budget:
+  max_steps: null
+  max_tool_calls: null
+  timeout_seconds: null
+  token_limit: "<value-or-not-recorded>"
+trials:
+  distinct_tasks: null
+  repetitions_per_task: null
+  total_trials: null
+graders:
+  - "<deterministic-checks-version>"
+  - "<human-rubric-version>"
+results:
+  passed_trials: null
+  total_trials: null
+  critical_failures: null
+  by_case_type: []
+  notes: "<counts only; never invent a value>"
+review_state: "<UNREVIEWED | SELF_REVIEWED | INDEPENDENTLY_REVIEWED>"
+limitations:
+  - "<limitation>"
