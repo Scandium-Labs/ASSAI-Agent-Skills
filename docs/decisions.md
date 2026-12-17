@@ -53,6 +53,8 @@ as replaced.
 | D-031 | Complete Phase 1 with injection hardening and sycophancy calibration skills | Accepted | 2026-12-17 |
 | D-032 | Complete Phase 2 and Phase 3 specialist skills and add AI Harness Engineering | Accepted | 2026-12-17 |
 | D-033 | Establish the quality, evaluation, and validation evidence contract | Accepted | 2026-12-17 |
+| D-034 | Require fixture taxonomy and provenance metadata | Accepted | 2026-12-17 |
+| D-035 | Adopt the public cross-skill routing case suite | Accepted | 2026-12-17 |
 
 ## D-001: Use a small starter documentation set
 
@@ -597,3 +599,21 @@ as replaced.
 - Impact: Contributors must add `family`, `source`, and `version` when adding
   or revising fixtures. The [fixture taxonomy audit](audits/fixture-taxonomy-audit-2026-12-17.md)
   records coverage and remaining gaps.
+
+## D-035: Adopt the public cross-skill routing case suite
+
+- Date: 2026-12-17
+- Status: Accepted
+- Decision: Add `evals/routing/cases.yaml` as the public cross-skill routing
+  suite: one canonical prompt per skill, negative prompts, prioritized
+  near-miss boundaries, ambiguous prompts, and multi-skill splits. Its status
+  is definitions-only until an external runner produces reviewed results.
+- Reason: The library now has 28 overlapping specialisms. Per-skill activation
+  fixtures are not enough to detect cross-skill confusion, false triggers, or
+  silent selection on ambiguous requests.
+- Scope impact: Adds case definitions and documentation only; no runner,
+  backend, dashboard, or platform. No routing score is reported without a
+  reviewed run and manifest.
+- Impact: Routing cases are validated by the test suite. Recall@k, Precision@k,
+  false-trigger rate, miss rate, and boundary accuracy remain
+  `Not yet evaluated` until a reviewed runtime run exists.
