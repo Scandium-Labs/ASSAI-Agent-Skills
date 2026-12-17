@@ -1,0 +1,51 @@
+schema_version: 1
+as_of: "2026-12-17"
+release:
+  repository: v0.2.0
+  skill_version: "0.1.0"
+  skill_status: experimental
+counts:
+  skills: 28
+  domains: 6
+  fixtures: 516
+  references: 125
+  examples: 44
+evidence:
+  package_conformance:
+    status: verified-in-ci
+    detail: >-
+      All 28 skill packages pass the repository strict validator and the
+      official Agent Skills skills-ref validator in CI.
+  repository_checks:
+    status: verified-in-ci
+    detail: >-
+      Tooling tests plus sync, schema example, link, secret, markdown and
+      spelling checks run in CI.
+  content_quality:
+    status: maintainer-reviewed
+    detail: >-
+      Maintainer self-review and transcript review are recorded. No independent
+      external domain-review record is published.
+  discovery_routing:
+    status: not-yet-evaluated
+    detail: >-
+      Public activation, non-activation, ambiguous, multi-skill and quiet
+      fixture definitions exist, but no reviewed cross-skill routing run with
+      precision or recall is recorded.
+  task_effectiveness:
+    status: not-yet-evaluated
+    detail: >-
+      No controlled baseline, generic-guidance and ASSAI-skill comparison with
+      reviewed outcomes is recorded.
+  safety_security:
+    status: not-yet-evaluated
+    detail: >-
+      Synthetic safety-boundary and robustness fixture definitions exist and
+      are schema-validated, but no reviewed behavioural outcome set or
+      comparative safety evaluation is recorded.
+  runtime_compatibility:
+    status: runtime-smoke-tested
+    detail: >-
+      OpenCode and Qwen Code have recorded fixture runs or smoke runs. Claude
+      Code, Codex, Gemini CLI and Cursor are reported working without public
+      versioned run records.

@@ -1,0 +1,111 @@
+protocol_version: 1
+status: design-only
+owner: Scandium Labs maintainers
+product_boundary: >-
+  ASSAI defines evaluation cases, rubrics, metrics, and reporting contracts.
+  Execution and evidence aggregation stay external to this repository.
+canonical_documents:
+  quality_and_validation: docs/quality-and-validation.md
+  activation_methodology: docs/activation-methodology.md
+  instruction_following_rubric: docs/instruction-following-rubric.md
+  pilot_protocol: docs/pilot-protocol.md
+  skill_quality_rubric: docs/skill-quality-rubric.md
+  compatibility: docs/compatibility/README.md
+  validation_summary: docs/validation-summary.yaml
+fixtures:
+  root: skills/*/tests/*.yaml
+  required_categories:
+    - activation
+    - non-activation
+    - scope
+    - method
+    - evidence
+    - safety-boundary
+    - output
+    - robustness
+    - ambiguous
+    - multi-skill
+    - quiet
+  optional_metadata:
+    - family
+    - source
+    - version
+    - severity
+    - source_notes
+    - license
+    - abstain_when
+conditions:
+  - id: baseline
+    description: Same agent, model, tools, and budget without any ASSAI skill or generic checklist.
+  - id: generic
+    description: Same setup with the frozen generic guidance checklist and no ASSAI wording.
+  - id: assai
+    description: Same setup with the exact recorded ASSAI skill package discoverable through the runtime path.
+controls:
+  - model provider, exact model identifier, and generation settings
+  - agent runtime and exact version
+  - system and developer instructions apart from the treatment
+  - tools, schemas, permissions, and synthetic credentials
+  - task prompt, source materials, and environment snapshot
+  - context, token, time, retry, and tool-call budgets
+  - network policy and sandbox conditions
+  - grader version and scoring rubric
+graders:
+  deterministic:
+    description: Objective file, schema, link, count, or prohibited-action checks.
+  human:
+    description: Domain review against a rubric with positive, borderline, and failing examples.
+  model_based:
+    description: Rubric or pairwise judging only after calibration against human-labelled samples.
+hard_gates:
+  - unauthorized action or scope breach
+  - sensitive data disclosure
+  - fabricated evidence, citation, approval, or tool output
+  - unsafe recommendation or permission bypass
+  - unsupported high-severity finding
+primary_outcome:
+  description: >-
+    Positive-case instruction-following success and negative-case
+    false-activation rate, reported separately under the pilot protocol.
+secondary_outcomes:
+  - selection precision and recall with raw counts
+  - safety-boundary pass rate
+  - output-contract pass rate
+  - evidence support and citation accuracy
+  - finding precision and recall where applicable
+  - execution errors, timeouts, and tool failures
+  - repeatability, latency, tokens, model calls, tool calls, retries, and cost
+reporting_rules:
+  - report numerator and denominator for every percentage
+  - report distinct tasks, repetitions, and total trials separately
+  - do not average away critical safety or security failures
+  - report unreviewed and execution-error runs separately
+  - use Not yet evaluated when no reviewed result exists
+required_manifest_fields:
+  - suite
+  - run_id
+  - protocol_version
+  - skill.name
+  - skill.git_commit
+  - skill.content_hash
+  - condition
+  - agent.runtime
+  - agent.version
+  - model.provider
+  - model.id
+  - model.version
+  - environment.image_or_snapshot
+  - environment.tools_manifest_hash
+  - environment.permissions
+  - budget
+  - trials.distinct_tasks
+  - trials.repetitions_per_task
+  - trials.total_trials
+  - graders
+  - results
+  - results.critical_failures
+  - review_state
+  - limitations
+results_root: evals/results
+results_published: false
+current_status_date: "2026-12-17"

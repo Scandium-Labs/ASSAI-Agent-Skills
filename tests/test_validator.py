@@ -389,3 +389,56 @@ def test_deterministic_fixture_rejects_empty_assertions(valid_skill):
     issues = errors(validate_skill(valid_skill, today=TODAY))
     assert any("'required_substrings' must be a list of non-empty strings" in issue.message for issue in issues)
     assert any("deterministic fixture requires at least one assertion" in issue.message for issue in issues)
+
+
+def test_fixture_optional_metadata_is_accepted(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data.update(
+        {
+            "family": "regression",
+            "source": "derived-from-real-failure",
+            "version": 2,
+            "severity": "high",
+            "source_notes": "Derived from a synthetic review failure.",
+            "abstain_when": "No scope or evidence is provided.",
+        }
+    )
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert errors(validate_skill(valid_skill, today=TODAY)) == []
+
+
+def test_fixture_optional_metadata_is_validated(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data.update(
+        {
+            "family": "mystery",
+            "source": "rumour",
+            "version": 0,
+            "severity": "catastrophic",
+            "source_notes": " ",
+            "abstain_when": "",
+        }
+    )
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    messages = [issue.message for issue in errors(validate_skill(valid_skill, today=TODAY))]
+    assert any("fixture family 'mystery'" in message for message in messages)
+    assert any("fixture source 'rumour'" in message for message in messages)
+    assert any("fixture version must be a positive integer" in message for message in messages)
+    assert any("fixture severity 'catastrophic'" in message for message in messages)
+    assert any("fixture source_notes must be a non-empty string" in message for message in messages)
+    assert any("fixture abstain_when must be null or a non-empty string" in message for message in messages)
+
+
+def test_adapted_fixture_requires_license(valid_skill):
+    fixture = sorted((valid_skill / "tests").glob("*activation*.yaml"))[0]
+    data = yaml.safe_load(fixture.read_text(encoding="utf-8"))
+    data["source"] = "adapted-from-public-benchmark"
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    issues = errors(validate_skill(valid_skill, today=TODAY))
+    assert any("adapted-from-public-benchmark fixtures require" in issue.message for issue in issues)
+
+    data["license"] = "CC-BY-4.0"
+    fixture.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert errors(validate_skill(valid_skill, today=TODAY)) == []

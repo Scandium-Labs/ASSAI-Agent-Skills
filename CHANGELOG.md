@@ -9,6 +9,24 @@ twenty-eight skill packages at version `0.1.0` with status `experimental`.
 
 ## [Unreleased]
 
+### Added
+
+- `docs/quality-and-validation.md`: umbrella validation contract covering six
+  evidence layers, evidence labels and claim rules, the case-family taxonomy,
+  metrics, statistical reporting, the 0–4 content review lens, and release
+  gates.
+- Optional fixture metadata validation (`family`, `source`, `version`,
+  `severity`, `source_notes`, `license`, `abstain_when`) in
+  `tools/validate_skills.py`, with generator support in `tools/new_skill.py`.
+- `evals/` protocol metadata, result manifest template, and publication rules
+  for externally executed behavioural evaluations. No evaluation runtime or
+  platform is added.
+- `docs/validation-summary.yaml` and `tools/validate_summary.py`, checked in
+  CI, as the machine-readable source for repository-derived counts and evidence
+  status.
+- README section separating quality layers and current evidence from
+  unexecuted behavioural evaluation.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added

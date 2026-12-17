@@ -50,8 +50,10 @@ The unit is one `case_id` under one condition for one repeat. Cases come from
 behaviours, forbidden behaviours, and `expected_skill` are copied into the
 pre-registration by hash, not edited during the pilot.
 
-Run all 108 public fixtures for the feasibility stage. If the runner cannot,
-a stratified subset may be used only if the selection rule is written and
+Run all public fixtures at the recorded commit for the feasibility stage
+(516 fixtures across twenty-eight skills as of 2026-12-17). Freeze the fixture
+manifest and hashes before the first run. If the runner cannot execute the full
+set, a stratified subset may be used only if the selection rule is written and
 signed before the first run. Do not select cases because early results look
 interesting.
 
@@ -124,10 +126,11 @@ possibly unblinded transcripts.
 No repetition count or sample size is fixed yet. The pilot determines both; a
 default such as five repeats is not acceptable.
 
-**Stage 1: feasibility.** Run all 108 public fixtures under three conditions
-once, for 324 case-runs. This stage measures execution-error rate, within-case
-variability, reviewer throughput, and whether the runtime can isolate
-conditions. It is not an efficacy result.
+**Stage 1: feasibility.** Run all public fixtures at the recorded commit under
+three conditions once. With the 2026-12-17 set of 516 fixtures, that is 1,548
+case-runs. This stage measures execution-error rate, within-case variability,
+reviewer throughput, and whether the runtime can isolate conditions. It is not
+an efficacy result.
 
 **Stage 2: effectiveness.** After Stage 1, the runner and reviewers choose the
 number of repeats and the case count from:

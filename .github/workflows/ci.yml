@@ -78,6 +78,9 @@ jobs:
       - name: Validate schema examples
         run: python3 tools/validate_examples.py
 
+      - name: Validate evidence summary
+        run: python3 tools/validate_summary.py
+
       - name: Official Agent Skills validator
         run: |
           set -euo pipefail
