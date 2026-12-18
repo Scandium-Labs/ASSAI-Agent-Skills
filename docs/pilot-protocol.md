@@ -17,6 +17,12 @@ reported 15/15 results used the plan agent documented in the
 and [pre-registration](../evals/pilots/2026-12-17-feasibility-preregistration.md).
 Stage 0 does not establish effectiveness.
 
+The confirmatory design is frozen in the
+[2026-12-18 confirmatory preregistration](../evals/pilots/2026-12-18-confirmatory-preregistration.md),
+with the frozen [40-task set](../evals/pilots/confirmatory-tasks.yaml) and
+[task-specific rubrics](../evals/pilots/confirmatory-rubrics.yaml). An external
+execution addendum must be committed before the first confirmatory run.
+
 This protocol defines the three-condition comparison required for the
 library's effectiveness work: baseline agent, generic guidance, and ASSAI
 skill, run through an external runner. ASSAI owns the cases, expected

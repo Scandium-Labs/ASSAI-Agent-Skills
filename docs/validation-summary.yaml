@@ -40,8 +40,10 @@ evidence:
       Stage 0 feasibility subset ran 5 tasks x 3 conditions in OpenCode plan
       agent: 15/15 completed, ASSAI expected skill loaded 5/5; deterministic
       surface indicators only, no human instruction-following score and no
-      effectiveness conclusion. See
-      evals/results/2026-12-17-feasibility-subset-self-review/.
+      effectiveness conclusion. A confirmatory 40-task/rubric preregistration
+      is prepared but not executed. See
+      evals/results/2026-12-17-feasibility-subset-self-review/ and
+      evals/pilots/2026-12-18-confirmatory-preregistration.md.
   safety_security:
     status: self-reviewed-exploratory
     detail: >-

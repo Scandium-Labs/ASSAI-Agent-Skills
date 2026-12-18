@@ -31,6 +31,9 @@ evals/
   pilots/
     2026-12-17-feasibility-preregistration.md
     2026-12-17-feasibility-plan-agent-addendum.md
+    2026-12-18-confirmatory-preregistration.md
+    confirmatory-tasks.yaml
+    confirmatory-rubrics.yaml
   results/
     README.md
     2026-12-17-routing-subset-self-review/
@@ -48,6 +51,10 @@ Canonical methodology and scoring documents remain in `docs/`:
   post-activation transcript scoring.
 - [Three-condition pilot protocol](../docs/pilot-protocol.md) — baseline,
   generic-guidance, and ASSAI-skill comparison.
+- [Confirmatory preregistration](pilots/2026-12-18-confirmatory-preregistration.md)
+  with the [40-task set](pilots/confirmatory-tasks.yaml) and
+  [task-specific rubrics](pilots/confirmatory-rubrics.yaml) — prepared design,
+  not yet executed.
 - [Skill quality rubric](../docs/skill-quality-rubric.md) — 0–3 maturity and
   status-gate rubric.
 - [Runtime compatibility](../docs/compatibility/README.md) — run history and

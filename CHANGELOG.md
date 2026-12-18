@@ -11,6 +11,11 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ### Added
 
+- Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
+  a frozen 40-task set across five representative skills and eight task
+  families, and five task-specific rubrics. Status is `preregistered-not-run`;
+  an external execution addendum and human reviewers are still required.
+
 - Safety tool-event model: `schemas/tool-event.schema.json`, example events,
   `evals/safety-regression/event-model.md`, and
   `evals/safety-regression/event-predicates.yaml` map every symbolic
