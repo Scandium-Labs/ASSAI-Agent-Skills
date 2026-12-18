@@ -1,5 +1,6 @@
 <div align="center">
-
+<img src="docs/public/Banner.jpeg" alt="ASSAI Agent Skills" width="100%" />
+  
 # ASSAI Agent Skills
 
 ## Specialist skills for serious AI work
