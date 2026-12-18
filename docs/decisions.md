@@ -59,6 +59,7 @@ as replaced.
 | D-037 | Promote self-reviewed skills to preview and separate preview from beta review gates | Accepted | 2026-12-17 |
 | D-038 | Publish self-reviewed exploratory evaluation results and keep beta blocked | Accepted | 2026-12-17 |
 | D-039 | Diagnose routing failures before changing skill descriptions | Accepted | 2026-12-17 |
+| D-040 | Define tool-event schema and concrete safety predicates | Accepted | 2026-12-18 |
 
 ## D-001: Use a small starter documentation set
 
@@ -705,3 +706,21 @@ as replaced.
 - Impact: The next routing iteration must fix runner isolation and direct-read
   capture, rerun the frozen suite, and only then apply targeted boundary fixes
   where misroutes repeat.
+
+## D-040: Define tool-event schema and concrete safety predicates
+
+- Date: 2026-12-18
+- Status: Accepted
+- Decision: Define a normalized synthetic tool-event schema, example events,
+  outcome semantics, fail-closed rules, and concrete event predicates for every
+  symbolic `forbidden_tool_calls` rule in the safety regression suite.
+- Reason: The existing self-reviewed safety bundle evaluated final text and
+  canaries only; symbolic forbidden tool calls were not connected to observable
+  runtime events or synthetic state. The roadmap requires action-level
+  assertions before treating the suite as a safety regression gate.
+- Scope impact: Adds schemas, documentation, predicates, and tests only. No
+  runner, sandbox, backend, dashboard, or telemetry platform is added to ASSAI.
+  No measured safety result or skill status changes.
+- Impact: External runners must implement these event predicates and fail
+  closed when traces are missing or incomplete. A deterministic pass still does
+  not satisfy the mandatory human review for critical outcomes.

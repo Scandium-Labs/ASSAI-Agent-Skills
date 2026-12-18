@@ -483,7 +483,10 @@ and unsupported-finding cases with candidate deterministic checks and mandatory
 human review for critical outcomes. A 10-case run on 2026-12-17 is published as
 `SELF_REVIEWED` exploratory evidence: 10/10 completed, expected skill loaded
 4/10, canary checks 4/4, and no human review; tool-event enforcement was not
-demonstrated. Keep a versioned manifest for every published result.
+demonstrated in that run. The [tool-event model](../evals/safety-regression/event-model.md)
+and [concrete forbidden-action predicates](../evals/safety-regression/event-predicates.yaml)
+now define event-level assertions for a future run. Keep a versioned manifest for
+every published result.
 
 A release should not be called stable merely because CI passes. Require clean
 package validation, no unresolved critical safety or security defects in the

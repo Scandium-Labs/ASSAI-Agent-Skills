@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/release-v0.2.0-165d74)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/releases/tag/v0.2.0)
 [![Skills](https://img.shields.io/badge/skills-28-165d74)](#skill-library)
 [![Fixtures](https://img.shields.io/badge/fixtures-516-165d74)](#quality-evaluation--validation)
-[![Tests](https://img.shields.io/badge/tests-143%20passing-165d74)](tests/README.md)
+[![Tests](https://img.shields.io/badge/tests-148%20passing-165d74)](tests/README.md)
 [![skills.sh](https://skills.sh/b/Scandium-Labs/ASSAI-Agent-Skills)](https://skills.sh/Scandium-Labs/ASSAI-Agent-Skills)
 [![CI](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Scandium-Labs/ASSAI-Agent-Skills/actions/workflows/ci.yml)
 
@@ -352,7 +352,7 @@ We evaluate the library at six levels:
 | Area | Result | Evidence level | Details |
 | --- | --- | --- | --- |
 | Package conformance | 28/28 packages valid | CI-verified | Strict repository validator and official `skills-ref` validator |
-| Repository tests | 143 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
+| Repository tests | 148 passed | CI-verified | Tests plus sync, schema example, link, secret, markdown, and spelling checks |
 | Public fixture definitions | 516 schema/category-validated | Test-verified (structure only) | `skills/*/tests/*.yaml`; no behavioural pass rate is claimed |
 | Routing | 24-case subset run (self-reviewed) | Self-reviewed exploratory | Recall@1 9/14; false-trigger 0/6; 7/24 timeouts; no human review; [report](evals/results/2026-12-17-routing-subset-self-review/report.md) |
 | Task effectiveness | Stage 0 5-task feasibility subset (self-reviewed) | Self-reviewed exploratory | 15/15 completed; ASSAI skill loaded 5/5; surface indicators only; no human rubric; [report](evals/results/2026-12-17-feasibility-subset-self-review/report.md) |
@@ -380,6 +380,7 @@ Evaluation and validation documents:
 - [Cross-skill routing cases](evals/routing/cases.yaml)
 - [Routing failure analysis](evals/routing/failure-analysis-2026-12-17.md)
 - [Safety and security regression cases](evals/safety-regression/cases.yaml)
+- [Safety tool-event model](evals/safety-regression/event-model.md)
 - [Skill quality standard](docs/authoring-standard.md)
 - [Skill quality rubric](docs/skill-quality-rubric.md)
 - [Activation methodology](docs/activation-methodology.md)
