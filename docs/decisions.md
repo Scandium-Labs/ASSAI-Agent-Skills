@@ -60,6 +60,7 @@ as replaced.
 | D-038 | Publish self-reviewed exploratory evaluation results and keep beta blocked | Accepted | 2026-12-17 |
 | D-039 | Diagnose routing failures before changing skill descriptions | Accepted | 2026-12-17 |
 | D-040 | Define tool-event schema and concrete safety predicates | Accepted | 2026-12-18 |
+| D-041 | Prepare confirmatory pilot preregistration, task set, and rubrics | Accepted | 2026-12-18 |
 
 ## D-001: Use a small starter documentation set
 
@@ -724,3 +725,22 @@ as replaced.
 - Impact: External runners must implement these event predicates and fail
   closed when traces are missing or incomplete. A deterministic pass still does
   not satisfy the mandatory human review for critical outcomes.
+
+## D-041: Prepare confirmatory pilot preregistration, task set, and rubrics
+
+- Date: 2026-12-18
+- Status: Accepted
+- Decision: Add a preregistered design for a 40-task, three-condition,
+  five-skill controlled pilot with task-specific required/critical assertions,
+  forbidden behaviours, rubrics, hard gates, and paired analysis rules. Status
+  is `preregistered-not-run`; an execution addendum and human reviewers remain
+  pending.
+- Reason: Stage 0 feasibility was too small and used deterministic surface
+  indicators only. The confirmatory study needs frozen tasks, rubrics, outcome
+  definitions, and hard gates before external execution.
+- Scope impact: Adds pilot design documents and validation tests only; no
+  runtime, backend, dashboard, or evaluation platform is added. No measured
+  result or skill status changes.
+- Impact: External runners must commit an execution addendum before running;
+  human reviewers must score the results. No effectiveness, safety, or
+  independent-review claim is created.
