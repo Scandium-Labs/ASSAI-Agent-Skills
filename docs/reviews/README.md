@@ -18,6 +18,19 @@ A review is not complete until a named reviewer signs it. Working review notes
 are kept in the project's ignored local review directory. A record is published
 in this folder only when the reviewer agrees and the record is final.
 
+## Preparing a Review
+
+Choose one skill and copy the [review template](../templates/skill-review.md)
+to `internal-reviews/` at the repository root. Record the commit you inspect
+with `git rev-parse HEAD` and the version from the skill's `SKILL.md`.
+Use the [quality rubric](../skill-quality-rubric.md) to assess the package.
+Keep unsigned drafts at `NOT_ASSESSED`.
+
+Agree on the publication path with the maintainers. Git ignores new files
+in `docs/reviews/` by default. After sign-off and consent, copy only the final
+record here, stage its exact path with `git add -f -- docs/reviews/<filename>.md`,
+and check `git diff --cached` before committing. Never force-add the directory.
+
 ## Required Fields for a Completed Review
 
 - Skill name, version, commit, and date.
