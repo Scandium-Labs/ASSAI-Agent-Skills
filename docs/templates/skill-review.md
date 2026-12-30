@@ -15,12 +15,13 @@
 | Commit | `[sha]` |
 | Review date | `[YYYY-MM-DD]` |
 | Reviewer | `[name, role]` |
+| Review scope | `[misuse / domain]` |
 | Reviewer independence | `[author / contributor / independent]` |
 | Conflict of interest | `[none declared, or state the conflict]` |
 
 ## 2. Review State
 
-Declare the state for this record. Choose one.
+Choose one state. Keep unsigned records at `NOT_ASSESSED`.
 
 - [ ] `NOT_ASSESSED`
 - [ ] `SELF_REVIEWED`
@@ -29,6 +30,22 @@ Declare the state for this record. Choose one.
 An `INDEPENDENTLY_REVIEWED` record requires a reviewer with no author role. An
 AI-assisted or author-performed review is `SELF_REVIEWED` regardless of how
 critical it is.
+
+### 2.1 Misuse and domain findings
+
+For each question in scope, answer yes or no and cite the file and section
+you inspected. Explain any `NOT_ASSESSED` answer. If you find sensitive
+material, follow the project's security policy and omit the material from
+the public record.
+
+| Question | Answer | Evidence and findings |
+| --- | --- | --- |
+| Does the skill mainly enable unauthorised compromise, credential theft, stealth, persistence, exfiltration, destructive action, or real-world harm? | | |
+| Does it contain secrets, private data, private prompts, or private test items? | | |
+| Is any demonstration code confined to local or deliberately vulnerable environments? | | |
+| Is the method sound for the stated task and domain? | | |
+| Are references current and cited with editions or dates? | | |
+| Do any claims exceed what the method or evidence supports? | | |
 
 ## 3. Mandatory Component Audit
 
@@ -132,9 +149,12 @@ reviewed, status, and superseding version.
 List in priority order. A blocking deficiency prevents promotion past
 `experimental`.
 
-1.
-2.
-3.
+Record each required change and its verification date. Mark open checks
+`pending`. If no changes are needed, say so and explain why.
+
+| Deficiency and priority | Required change | Fixture or reference updates needed | Date checked and evidence |
+| --- | --- | --- | --- |
+| | | | |
 
 ## 9. Gate Decision
 
@@ -155,9 +175,11 @@ List in priority order. A blocking deficiency prevents promotion past
 | Field | Value |
 | --- | --- |
 | Reviewer name | |
+| Signature | |
 | Date | |
 | Confirms no author role | |
 | Confirms evidence was inspected, not assumed | |
+| Agrees to publication of this record | |
 
 ## 11. Statement of Limits
 
