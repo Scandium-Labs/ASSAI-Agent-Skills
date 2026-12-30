@@ -81,6 +81,7 @@ Run the local checks before you open a pull request:
 ```bash
 python3 tools/sync_shared.py --check
 python3 tools/validate_skills.py --strict
+python3 tools/validate_skill_security.py --strict
 python3 tools/validate_examples.py
 python3 tools/validate_summary.py
 python3 tools/validate_eval_results.py

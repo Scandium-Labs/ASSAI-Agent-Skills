@@ -11,6 +11,16 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ### Added
 
+- Security remediation baseline: `docs/security/skills-scan-findings-2026-12.md`
+  records all supplied Snyk and Socket findings as unresolved pending detailed
+  provider evidence; `docs/security/skill-distribution-boundary.md` defines the
+  installed-package boundary; `docs/security/scanner-verification.md` records
+  pinned scanner verification and safe rollout steps.
+- Shared `## Safety Boundaries` sections and read-only-default compatibility
+  wording across all 28 skills; `tools/validate_skill_security.py --strict`
+  checks package inventory, dangerous instruction patterns, inert fixtures,
+  credential patterns, metadata, and boundary declarations in CI.
+
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task
   families, and five task-specific rubrics. Status is `preregistered-not-run`;

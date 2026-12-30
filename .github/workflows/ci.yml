@@ -75,6 +75,9 @@ jobs:
       - name: Validate repository skills
         run: python3 tools/validate_skills.py --strict
 
+      - name: Validate skill security boundaries
+        run: python3 tools/validate_skill_security.py --strict
+
       - name: Validate schema examples
         run: python3 tools/validate_examples.py
 

@@ -57,3 +57,13 @@ credit the reporter when they agree.
 If a skill contains content that may enable unauthorised harm, report it as a
 security issue. Do not quote the harmful content in a public issue. See
 [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md).
+
+## Skill Distribution and Scanning
+
+See
+[docs/security/skill-distribution-boundary.md](docs/security/skill-distribution-boundary.md),
+[docs/security/skills-scan-findings-2026-12.md](docs/security/skills-scan-findings-2026-12.md),
+and
+[docs/security/scanner-verification.md](docs/security/scanner-verification.md)
+for the installed-package boundary, current provider findings register, and
+safe scanner/install verification workflow.
