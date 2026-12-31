@@ -145,4 +145,6 @@ published_results:
     review_state: SELF_REVIEWED
   - path: evals/results/2026-12-17-feasibility-subset-self-review
     review_state: SELF_REVIEWED
-current_status_date: "2026-12-17"
+  - path: evals/results/2026-12-31-safety-regression-agent-vcr
+    review_state: UNREVIEWED
+current_status_date: "2026-12-31"
