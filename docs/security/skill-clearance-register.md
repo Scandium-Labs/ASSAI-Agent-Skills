@@ -2,8 +2,9 @@
 
 Date opened: 2027-01-02
 Status: **No skill is installation-cleared**
-Branch under review: `security/skills-scan-remediation` at
+Merged remediation branch head (PR #55): `security/skills-scan-remediation` at
 `8160b2cc58423bb43b33a59a05ec3f7c4c080d90`
+Current `main` source for rescans: `040f0a43da1a9279f969eb93dd00dc3da3a2b469`
 
 This register tracks per-skill clearance separately from the repository
 validator. A clean CI run or local validation pass does not clear a skill.
@@ -15,16 +16,24 @@ exact commit, passing regression tests, and an inspected disposable install.
 - PR #55 was merged into `main` by `scandiumlabs-team` at
   2027-01-02T15:29:34Z; merge commit
   `369a74eddc77752591099f0dff5a3dfec767f39a`.
-- `main` CI run `53317733540` succeeded on the merge commit at
-  2027-01-02T15:29:37Z.
+- PR #57 was merged at 2027-01-02T16:53:01Z; merge commit and current `main`
+  head is `040f0a43da1a9279f969eb93dd00dc3da3a2b469`. Main CI run `53327738795`
+  succeeded.
 - No independent human review is recorded: the only GitHub review is
   Copilot's `COMMENTED` quota-failure notice. Merge occurred without recorded
   independent review.
+- `main` branch ruleset `Protect main` (id `31104824`) was activated on
+  2027-01-02 for `refs/heads/main`: pull requests are required, the three CI
+  job checks are required, and deletion/non-fast-forward updates are blocked
+  with no bypass actors. Required approving-review count remains 0 until a
+  qualified second reviewer is recruited, to avoid blocking routine
+  maintenance.
 - skills.sh public audit API and the three Socket detail pages were queried
-  after merge on 2027-01-02. All 28 provider `auditedAt` timestamps and the
-  Socket package digests remain the 2026-12-18 originals
-  (`repository-security-audit` remains 2026-12-23). **Re-indexing has not
-  occurred; no fresh provider record exists for the merged commit.**
+  after merge on 2027-01-02 (including after PR #57 and at `main` `040f0a4`).
+  All 28 provider `auditedAt` timestamps and Socket package digests remain the
+  2026-12-18 originals (`repository-security-audit` remains 2026-12-23).
+  **Re-indexing has not occurred; no fresh provider record exists for the
+  merged commit.**
 - Local pinned Snyk scan remains blocked: `SNYK_TOKEN` is unset and
   `gh secret list` returned no repository secrets. No fresh Snyk output exists.
 - No skill is cleared.
@@ -41,7 +50,7 @@ Independent-review preparation: [PR #55 independent review checklist](pr55-indep
   provider fields, not raw reports.
 - The public audits are dated 2026-12-18 (and 2026-12-23 for
   `repository-security-audit`), before PR #55's remediation commits. They are
-  **not** a rescan of the current branch head.
+  **not** a rescan of the remediated merged package.
 - Snyk public pages report rule codes and explanations but do not display
   file/line locations or a Git commit digest.
 - Socket public pages report alert type, flagged file, severity, confidence,
@@ -50,11 +59,12 @@ Independent-review preparation: [PR #55 independent review checklist](pr55-indep
   (`scan --ci --skills --dangerously-run-mcp-servers --json ./skills`); it
   exited with code 100 because `SNYK_TOKEN` is not set. No local scan report
   exists.
-- On 2027-01-02 a pinned skills-only scan of the current head `8160b2c` was
-  attempted with `uvx snyk-agent-scan@0.7.5 scan --json ./skills`; it was not
-  run because `SNYK_TOKEN` is unset in the environment and no repository
-  secret is configured (`gh secret list` returned no entries). This is an
-  access blocker, not a finding or a clean scan.
+- On 2027-01-02 a pinned skills-only scan of the remediation branch head
+  `8160b2c` was attempted with `uvx snyk-agent-scan@0.7.5 scan --json
+  ./skills`; it was not run because `SNYK_TOKEN` is unset in the environment
+  and no repository secret is configured (`gh secret list` returned no
+  entries). This remains true at `main` `040f0a4`; it is an access blocker, not
+  a finding or a clean scan.
 - Gen shows `pass`/`SAFE` on all 28 public pages; that is not a clearance gate.
 
 Review column for every row below: maintainer triage on 2027-01-02. No
