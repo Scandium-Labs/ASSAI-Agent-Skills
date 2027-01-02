@@ -25,6 +25,14 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
   instruction patterns, declared inert fixture attachments (per individually
   labelled attachment), credential patterns, metadata, and the required policy
   items inside each isolated `## Safety Boundaries` section.
+- Public skills.sh audit evidence recorded on 2027-01-02: exact Snyk rules
+  (`W007`, `W011`, `W013`), explanations, Socket alert files/severities, and
+  package digests, plus `docs/security/skill-clearance-register.md` tracking
+  all 28 skills. No skill is cleared pending provider rescans; local Snyk scan
+  was blocked by missing `SNYK_TOKEN`.
+- Nine Snyk `W007` skills updated with targeted credential-handling rules
+  requiring redacted scanner output/metadata and prohibiting raw secret
+  ingestion, with regression coverage in `tests/test_security_clearance.py`.
 
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task

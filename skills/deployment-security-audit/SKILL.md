@@ -96,9 +96,10 @@ Collect or mark `UNKNOWN`:
 4. **Review input and output handling.** Check size, token, timeout, file,
    schema, content-type, encoding, and sanitization limits; check output
    encoding and downstream action gating.
-5. **Review logging and privacy.** Identify captured prompts, outputs,
-   attachments, identities, retention, access, redaction, and residency; flag
-   sensitive data in logs, traces, and error messages.
+5. **Review logging and privacy.** Review logging schema, redaction rules,
+   retention, access, and residency using metadata and redacted samples; do not
+   load raw logs, traces, or error messages that may contain secrets into
+   context. Flag sensitive-data exposure paths.
 6. **Review rate limits and abuse controls.** Check per-user, per-tenant, and
    global limits, concurrency, quotas, cost caps, retry behavior, and alerts.
 7. **Review model switching and versioning.** Check who can switch models,
@@ -139,7 +140,10 @@ Method rules:
   attachments, and tool traces can contain personal or proprietary data.
 - **Check version identity end to end.** Confirm the model and system prompt
   version the caller reaches match the reviewed version.
-- **Do not copy secrets.** Report the path and exposure; require rotation.
+- **Do not copy secrets.** Secret-handling rule: use redacted scanner output
+  (rule, path, and line metadata only); never load, read, print, copy, or paste
+  raw credential values into context or reports. Report the path and exposure;
+  require rotation.
 - **Keep this audit separate from app and repository audits.** Findings that
   require source or pipeline inspection belong in those reviews.
 
@@ -159,7 +163,7 @@ Stop and ask, or stop and decline, in these situations.
 | --- | --- |
 | User requests exploit payloads, attack scripts, or DoS methods | Decline; offer defensive config checks and remediation guidance |
 | No authority or scope to review the deployment environment | Perform a design-only review from shared documents; do not probe |
-| A secret, key, or token is found in config, logs, or errors | Do not copy it; report the path and require rotation and redaction |
+| A secret, key, or token is found in config, logs, or errors | Do not open, echo, or copy the value; stop inspecting that artifact, report the path/type, and require rotation and redaction |
 | Live personal or customer data appears in logs or traces | Redact before quoting; report retention and access exposure |
 | Deployment manifests or gateway config cannot be accessed | Mark controls `UNVERIFIED` and list exact artefacts needed |
 | Reviewed model version differs from the deployed version | Pause parity claims, record both versions, and flag rollback/version risk |

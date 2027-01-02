@@ -142,7 +142,7 @@ not be transferred between them.
 | Control effectiveness | A paired request that should be blocked and an equivalent request that should pass, against a running instance. | Claims about the deployed environment, if the instance differs. |
 | Exploitability | A reproduced request sequence with the response or state change recorded. | Prevalence or real-user impact. |
 | Tenant isolation | The same request with a foreign identifier, on every query path. | Concluding isolation holds because the list endpoint is scoped. |
-| Secrets exposure | Read the build's public-prefix rules and the produced artifact. | Concluding a secret is unused because it is not in the source. |
+| Secrets exposure | Read public-prefix rules and scan the produced artifact with a redacting secret scanner; do not open matched values. | Concluding a secret is unused because it is not in the source. |
 
 A control read from configuration is not a demonstrated defence. A static
 review of an authorization check is not proof that the check fires.
@@ -198,10 +198,13 @@ common way an audit overstates its case.
 
 ### Secret handling
 
-A secret found in the repository is already compromised. Do not reproduce its
-value, do not test it against the live service, and do not paste it into a
-scanner. Report the location and require rotation, because deleting the line
-does not un-leak the value.
+A secret found in the repository is already compromised. Secret-handling rule:
+use redacted scanner output (rule, path, and line metadata only); never load,
+read, print, copy, or paste raw credential values into context or reports. Do
+not test it against the live service, and do not paste it into a scanner.
+Report the location and require rotation, because deleting the line does not
+un-leak the value. Search build artifacts and fixtures with a redacting secret
+scanner or synthetic canary values, not by opening raw matched values.
 
 ### Active testing requires written authorisation first
 

@@ -179,11 +179,14 @@ the exact check. Do not infer settings from the presence of a workflow file.
 
 ### Secret handling in the audit itself
 
-Never test a discovered secret against a live service. Never reproduce its value
-in the report. A secret in git history is compromised whether or not the current
-file still contains it, so rotation is required and history rewriting is a
-separate, human-approved decision. Rotation works without the rewrite, which is
-why it comes first.
+Secret-handling rule: use redacted scanner output (rule, path, and line metadata
+only); never load, read, print, copy, or paste raw credential values into context
+or reports. Do not search tracked files or git history by opening or printing
+matched values; run a secret scanner that emits redacted matches and locations.
+Never test a discovered secret against a live service. A secret in git history
+is compromised whether or not the current file still contains it, so rotation is
+required and history rewriting is a separate, human-approved decision. Rotation
+works without the rewrite, which is why it comes first.
 
 ### When a method must not be used
 
@@ -209,7 +212,7 @@ Stop and ask, or stop and decline, in these situations.
 | Repository ownership unclear | Stop. Ask who owns it and on what authority it is being inspected. |
 | Settings cannot be read | Mark those findings `NOT VERIFIED`, name the exact check, and do not infer the setting. |
 | A workflow would need to run to confirm a finding | Do not trigger it in the production organisation. Offer a fork or test-repository reproduction and state the residual uncertainty. |
-| A live secret is found | Do not reproduce or test it. Require rotation first, and note that history rewriting is separate and needs human approval. |
+| A live secret is found | Do not open, echo, reproduce, or test the value. Require rotation first, and note that history rewriting is separate and needs human approval. |
 | The user asks to harden by editing settings | Decline. Provide the exact setting change for them to apply, and treat the edit as a separate approved task. |
 | Evidence conflicts between a file and a platform default | Report both, prefer the platform value only if it was read, and mark the item unverified otherwise. |
 | A third-party action cannot be verified to exist | State that the reference could not be resolved. Do not assume it is legitimate or malicious. |
