@@ -33,6 +33,12 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 - Nine Snyk `W007` skills updated with targeted credential-handling rules
   requiring redacted scanner output/metadata and prohibiting raw secret
   ingestion, with regression coverage in `tests/test_security_clearance.py`.
+- Medium `W011`/`W013` findings reviewed individually: added untrusted-input
+  rules to four workflows where missing (`agent-architecture-review`,
+  `hazard-scenario-test`, `model-documentation-review`,
+  `vector-database-audit`) and an isolated-copy/read-only-hook guard for
+  `circuit-intervention-test`; three already had workflow-level untrusted-data
+  rules. All remain pending provider rescan.
 
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task

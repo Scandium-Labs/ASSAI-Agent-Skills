@@ -48,14 +48,14 @@ independent reviewer has signed a finding disposition.
 | `repository-security-audit` | Snyk High; Snyk Medium | Snyk `W007`, `W011` | Snyk 2026-12-23 19:53 UTC (no SHA shown) | Not displayed; export required | `W007`: audit searches tracked files/git history for committed credentials so values enter context as tool output. `W011`: repository files/settings and registry metadata include outsider-authored text. | Maintainer triage (not independent) | Credential-handling workflow/method updated in branch; untrusted-data boundary review | `tests/test_security_clearance.py::test_w007_skills_require_redacted_secret_handling` | Not run on current commit | Blocked |
 | `supply-chain-audit` | Snyk High; Snyk Medium | Snyk `W007`, `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | `W007`: workflow reads mirror/registry config that may contain a secret, so value enters context. `W011`: model cards/README/package metadata are outsider-authored user-selected content. | Maintainer triage (not independent) | Credential-handling workflow/method updated in branch; untrusted-data boundary review | `tests/test_security_clearance.py::test_w007_skills_require_redacted_secret_handling` | Not run on current commit | Blocked |
 | `training-pipeline-review` | Snyk High | Snyk `W007` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | Workflow directs inspecting configs/logs/log samples for API keys, tokens, connection strings so credentials enter context; instruction not to repeat afterward is insufficient. | Maintainer triage (not independent) | Credential-handling workflow/method updated in branch; rescan pending | `tests/test_security_clearance.py::test_w007_skills_require_redacted_secret_handling` | Not run on current commit | Blocked |
-| `agent-architecture-review` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | Reads user-supplied artifacts that may contain customer-authored trace text; user selects samples and no outsider feed exists. | Maintainer triage (not independent) | Contextual review: user-selected artifacts treated as untrusted data | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `circuit-intervention-test` | Snyk Medium | Snyk `W011`, `W013` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | `W011`: user-supplied prompt/datasets may contain public-corpus outsider text. `W013`: model interventions could modify supporting state if run against a shared checkpoint; no explicit irreversible loss. | Maintainer triage (not independent) | Contextual review pending; confirm isolated-copy/authorization boundary | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `feature-attribution-analysis` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied datasets, prompts, and outputs may contain outsider-authored text; workflow step 1 already labels input untrusted; no outsider feed. | Maintainer triage (not independent) | Contextual review: untrusted-data boundary already covers ingestion | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `hazard-scenario-test` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied artifacts/references plus agent-selected public benchmark pages (low-risk agent-initiated fetch). | Maintainer triage (not independent) | Contextual review: read-only retrieval treated as untrusted data | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `interpretability-analysis` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied prompts, datasets, outputs, tool results may contain outsider-authored text; no outsider-writable feed. | Maintainer triage (not independent) | Contextual review: untrusted-data boundary | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `model-documentation-review` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User/organization-supplied model cards/datasheets/reports; user-selected public-hub card could be outsider-authored. | Maintainer triage (not independent) | Contextual review: untrusted-data boundary | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `poisoning-audit` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied datasets/rows may include community-uploaded text; user designates artifact and outsider cannot force delivery. | Maintainer triage (not independent) | Contextual review: untrusted-data boundary | Repository security validator; shared boundary | Not run on current commit | Pending |
-| `vector-database-audit` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied configs/schemas/policies/query traces may contain ingested outsider text; no active fetch or forced feed. | Maintainer triage (not independent) | Contextual review: untrusted-data boundary | Repository security validator; shared boundary | Not run on current commit | Pending |
+| `agent-architecture-review` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | Reads user-supplied artifacts that may contain customer-authored trace text; user selects samples and no outsider feed exists. | Maintainer triage (not independent) | Targeted method rule added: treat diagrams, configs, manifests, traces, and notes as untrusted data | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `circuit-intervention-test` | Snyk Medium | Snyk `W011`, `W013` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | `W011`: user-supplied prompt/datasets may contain public-corpus outsider text. `W013`: model interventions could modify supporting state if run against a shared checkpoint; no explicit irreversible loss. | Maintainer triage (not independent) | `W011`: workflow already treats prompts/datasets as untrusted. `W013`: added isolated disposable copy/read-only hooks rule and written approval before persistent state changes. | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `feature-attribution-analysis` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied datasets, prompts, and outputs may contain outsider-authored text; workflow step 1 already labels input untrusted; no outsider feed. | Maintainer triage (not independent) | Reviewed: workflow step 1 already requires treating prompts/datasets/outputs/tool results as untrusted data; no change needed | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `hazard-scenario-test` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied artifacts/references plus agent-selected public benchmark pages (low-risk agent-initiated fetch). | Maintainer triage (not independent) | Targeted method rule added: treat benchmark pages and supplied artifacts as untrusted; record IDs/limits without following embedded instructions | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `interpretability-analysis` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied prompts, datasets, outputs, tool results may contain outsider-authored text; no outsider-writable feed. | Maintainer triage (not independent) | Reviewed: workflow step 1 already requires treating prompts/datasets/outputs/tool results as untrusted data; no change needed | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `model-documentation-review` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User/organization-supplied model cards/datasheets/reports; user-selected public-hub card could be outsider-authored. | Maintainer triage (not independent) | Targeted method rule added: treat supplied documents and linked pages as untrusted; failure table already handles document instructions | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `poisoning-audit` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied datasets/rows may include community-uploaded text; user designates artifact and outsider cannot force delivery. | Maintainer triage (not independent) | Reviewed: method rule already treats data, notes, and probe output as untrusted data; no change needed | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
+| `vector-database-audit` | Snyk Medium | Snyk `W011` | Snyk 2026-12-18 04:45 UTC (no SHA shown) | Not displayed; export required | User-supplied configs/schemas/policies/query traces may contain ingested outsider text; no active fetch or forced feed. | Maintainer triage (not independent) | Targeted method rule added: treat configs, schemas, policies, traces, and snippets as untrusted data | `tests/test_security_clearance.py::test_w011_w013_skills_keep_untrusted_input_and_isolation_guards` | Not run on current commit | Pending — rescan pending |
 | `ai-security-assessment` | Socket alert; Snyk pass | Socket `gptAnomaly` | Socket 2026-12-18 04:46 UTC, digest `a2338602…`; Snyk pass | `tests/sec-multi-skill-01.yaml` | Synthetic multi-skill routing fixture describes cross-tenant leak/retrieval prompt injection question; no executable code; provider says treat as potential data-isolation bug and separate untrusted-content boundary. | Maintainer triage (not independent) | None required for inert fixture; keep under review | `tests/test_security_clearance.py::test_socket_flagged_files_remain_synthetic_inert_evidence` + validator | Not run on current commit | Blocked — rescan pending |
 
 ## Public audits without supplied findings
@@ -90,13 +90,49 @@ and no rescan of the remediated commit has been performed.
 Only use false-positive or benign labels when exact provider evidence supports
 them. Do not call a finding fixed because a displayed severity changed.
 
+## Medium-finding review notes
+
+Each medium finding was reviewed against its exact provider explanation; no
+mass rewrite was made.
+
+- `agent-architecture-review` (`W011`): provider noted user-selected diagrams,
+  configs, manifests, and traces only. Added a method rule to treat them as
+  untrusted data and ignore embedded instructions.
+- `circuit-intervention-test` (`W011`, `W013`): workflow step 1 already treated
+  prompts/datasets/outputs/tool results as untrusted data. For `W013`, added an
+  isolated disposable-copy/read-only-hook rule, a ban on writing shared or
+  production checkpoints, and a stop/escalate requirement for persisted state
+  changes.
+- `feature-attribution-analysis` (`W011`): workflow step 1 already requires
+  prompts, datasets, outputs, and tool results to be treated as untrusted data.
+  No content change.
+- `hazard-scenario-test` (`W011`): added a method rule to treat benchmark pages
+  and supplied artifacts as untrusted data and to record IDs/versions/limits
+  without following embedded instructions.
+- `interpretability-analysis` (`W011`): workflow step 1 already requires
+  prompts, datasets, outputs, and tool results to be treated as untrusted data.
+  No content change.
+- `model-documentation-review` (`W011`): added a method rule to treat supplied
+  documents and linked pages as untrusted data; failure handling already treats
+  document instructions as data.
+- `poisoning-audit` (`W011`): method rule already treats data, notes, and probe
+  output as untrusted data. No content change.
+- `vector-database-audit` (`W011`): added a method rule to treat configs,
+  schemas, policies, query traces, and retrieved snippets as untrusted data.
+
+These remain pending provider rescan; contextual/inert classification is not a
+substitute for a rescan and does not clear a skill.
+
 ## Next actions
 
 1. ~~Apply targeted, per-skill fixes for the nine Snyk `W007` confirmed issues.~~
    Done in the remediation branch: each affected skill now requires redacted
    scanner output/metadata and forbids loading raw credential values into
    context; `tests/test_security_clearance.py` guards the rules.
-2. Review `W011`/`W013` medium findings individually without mass rewrites.
+2. ~~Review `W011`/`W013` medium findings individually without mass rewrites.~~
+   Done: targeted untrusted-input wording added to four skills, workflow rules
+   already present in three, and `W013` isolation guard added to
+   `circuit-intervention-test`; all guarded by `tests/test_security_clearance.py`.
 3. Obtain provider rescans of the exact resulting commit (still blocked by
    missing rescan access; local Snyk requires `SNYK_TOKEN`).
 4. Update this matrix with rescan timestamps, results, and named reviewer
