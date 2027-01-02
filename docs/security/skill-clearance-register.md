@@ -10,6 +10,25 @@ validator. A clean CI run or local validation pass does not clear a skill.
 Clearance requires documented provider dispositions, a provider rescan of the
 exact commit, passing regression tests, and an inspected disposable install.
 
+## Post-merge verification (2027-01-02)
+
+- PR #55 was merged into `main` by `scandiumlabs-team` at
+  2027-01-02T15:29:34Z; merge commit
+  `369a74eddc77752591099f0dff5a3dfec767f39a`.
+- `main` CI run `53317733540` succeeded on the merge commit at
+  2027-01-02T15:29:37Z.
+- No independent human review is recorded: the only GitHub review is
+  Copilot's `COMMENTED` quota-failure notice. Merge occurred without recorded
+  independent review.
+- skills.sh public audit API and the three Socket detail pages were queried
+  after merge on 2027-01-02. All 28 provider `auditedAt` timestamps and the
+  Socket package digests remain the 2026-12-18 originals
+  (`repository-security-audit` remains 2026-12-23). **Re-indexing has not
+  occurred; no fresh provider record exists for the merged commit.**
+- Local pinned Snyk scan remains blocked: `SNYK_TOKEN` is unset and
+  `gh secret list` returned no repository secrets. No fresh Snyk output exists.
+- No skill is cleared.
+
 ## Evidence sources
 
 Independent-review preparation: [PR #55 independent review checklist](pr55-independent-review-checklist.md). No independent reviewer has signed it.
