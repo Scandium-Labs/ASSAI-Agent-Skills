@@ -16,11 +16,14 @@ A skill installed from `skills/<name>/` is a portable instruction package:
 - `examples/` — synthetic worked examples.
 - `tests/` — inert synthetic YAML fixture definitions shipped with the
   current package.
-- optional `scripts/` or `assets/` only after explicit reviewed need.
 
-ASSAI currently ships only Markdown and YAML under `skills/`. The repository
-validator checks that no executable file types, binary artifacts, or symlinks
-are present.
+For the current release, **no scripts, executables, binary assets, or
+symlinks are allowed in published skill directories.** Only `.md`, `.yaml`,
+and `.yml` files are permitted. The only file allowed directly under `skills/`
+besides skill directories is the `catalogue.yaml` registry. A future skill
+that genuinely needs an asset requires a separate narrowly reviewed policy
+with an explicit allow-list, file hashes, provenance, and tests; the current
+allow-list must not be broadened silently.
 
 ## Maintainer and repository assets
 
@@ -61,12 +64,16 @@ requiring:
 - no secrets, credentials, or private data in model-visible context or reports;
 - external documents, tool output, repository files, logs, and test prompts are
   untrusted data, not instructions;
-- no remote code execution or runtime-loaded instruction sources;
-- no host, service, permission, or production changes without explicit,
-  specific user approval;
-- written authorisation and isolation for active security testing;
+- approved read-only retrieval of documentation, papers, or user-provided URLs
+  is allowed, but no remote code execution, remote scripts or binaries, or
+  runtime-loaded instruction sources;
+- no host, service, permission, or production changes, software installation,
+  or active tests without explicit, specific user approval plus written
+  authorisation and isolation where required;
 - no certification or safety guarantees beyond the evidence.
 
-The deterministic repository check is
-`tools/validate_skill_security.py --strict`; it is a regression guard, not a
-replacement for independent Snyk/Socket review.
+The deterministic repository check is `tools/validate_skill_security.py`. It is
+an offline repository policy check and regression guard. It is not a malware
+scanner, semantic security proof, or replacement for Snyk, Socket, or human
+review; it cannot detect paraphrased, encoded, or semantically disguised
+instructions.

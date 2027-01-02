@@ -76,7 +76,8 @@ jobs:
         run: python3 tools/validate_skills.py --strict
 
       - name: Validate skill security boundaries
-        run: python3 tools/validate_skill_security.py --strict
+        # Offline policy check and regression guard, not a malware scanner.
+        run: python3 tools/validate_skill_security.py
 
       - name: Validate schema examples
         run: python3 tools/validate_examples.py

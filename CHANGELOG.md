@@ -17,9 +17,14 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
   installed-package boundary; `docs/security/scanner-verification.md` records
   pinned scanner verification and safe rollout steps.
 - Shared `## Safety Boundaries` sections and read-only-default compatibility
-  wording across all 28 skills; `tools/validate_skill_security.py --strict`
-  checks package inventory, dangerous instruction patterns, inert fixtures,
-  credential patterns, metadata, and boundary declarations in CI.
+  wording across all 28 skills, clarified so approved read-only research
+  retrieval is allowed while remote code and runtime-loaded instruction
+  sources remain prohibited. `tools/validate_skill_security.py` is an offline
+  policy check and regression guard (not a malware scanner) run in CI; it
+  validates package inventory, executable permissions, symlinks, dangerous
+  instruction patterns, declared inert fixture attachments, credential
+  patterns, metadata, and the required policy items inside each isolated
+  `## Safety Boundaries` section.
 
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task

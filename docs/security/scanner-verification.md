@@ -44,8 +44,9 @@ recording a disposition.
   provider detail keeps the skill out of the install set.
 - Socket `gptSecurity` and `gptAnomaly` alerts are reviewed and documented; no
   blanket false-positive claim.
-- `tools/validate_skill_security.py --strict` and the normal repository checks
-  pass offline.
+- `tools/validate_skill_security.py` and the normal repository checks pass
+  offline. The security validator is a policy check and regression guard, not
+  a malware scanner or replacement for provider review.
 
 ## Safe installation rollout
 
