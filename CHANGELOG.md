@@ -11,6 +11,35 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
 
 ### Added
 
+- Security remediation baseline: `docs/security/skills-scan-findings-2026-12.md`
+  records all supplied Snyk and Socket findings as unresolved pending detailed
+  provider evidence; `docs/security/skill-distribution-boundary.md` defines the
+  installed-package boundary; `docs/security/scanner-verification.md` records
+  pinned scanner verification and safe rollout steps.
+- Shared `## Safety Boundaries` sections and read-only-default compatibility
+  wording across all 28 skills, clarified so approved read-only research
+  retrieval is allowed while remote code and runtime-loaded instruction
+  sources remain prohibited. `tools/validate_skill_security.py` is an offline
+  policy check and regression guard (not a malware scanner) run in CI; it
+  validates package inventory, executable permissions, symlinks, dangerous
+  instruction patterns, declared inert fixture attachments (per individually
+  labelled attachment), credential patterns, metadata, and the required policy
+  items inside each isolated `## Safety Boundaries` section.
+- Public skills.sh audit evidence recorded on 2027-01-02: exact Snyk rules
+  (`W007`, `W011`, `W013`), explanations, Socket alert files/severities, and
+  package digests, plus `docs/security/skill-clearance-register.md` tracking
+  all 28 skills. No skill is cleared pending provider rescans; local Snyk scan
+  was blocked by missing `SNYK_TOKEN`.
+- Nine Snyk `W007` skills updated with targeted credential-handling rules
+  requiring redacted scanner output/metadata and prohibiting raw secret
+  ingestion, with regression coverage in `tests/test_security_clearance.py`.
+- Medium `W011`/`W013` findings reviewed individually: added untrusted-input
+  rules to four workflows where missing (`agent-architecture-review`,
+  `hazard-scenario-test`, `model-documentation-review`,
+  `vector-database-audit`) and an isolated-copy/read-only-hook guard for
+  `circuit-intervention-test`; three already had workflow-level untrusted-data
+  rules. All remain pending provider rescan.
+
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task
   families, and five task-specific rubrics. Status is `preregistered-not-run`;

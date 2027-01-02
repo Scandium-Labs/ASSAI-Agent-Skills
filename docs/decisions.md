@@ -61,6 +61,8 @@ as replaced.
 | D-039 | Diagnose routing failures before changing skill descriptions | Accepted | 2026-12-17 |
 | D-040 | Define tool-event schema and concrete safety predicates | Accepted | 2026-12-18 |
 | D-041 | Prepare confirmatory pilot preregistration, task set, and rubrics | Accepted | 2026-12-18 |
+| D-042 | Remediate skill distribution boundaries and add deterministic security checks | Accepted | 2026-12-30 |
+| D-043 | Tighten the security validator and refine the remote-content boundary | Accepted | 2027-01-02 |
 
 ## D-001: Use a small starter documentation set
 
@@ -744,3 +746,52 @@ as replaced.
 - Impact: External runners must commit an execution addendum before running;
   human reviewers must score the results. No effectiveness, safety, or
   independent-review claim is created.
+
+## D-042: Remediate skill distribution boundaries and add deterministic security checks
+
+- Date: 2026-12-30
+- Status: Accepted
+- Decision: Record the supplied Snyk and Socket findings as unresolved pending
+  exact provider rules/locations, define the installed-skill distribution
+  boundary, add shared `Safety Boundaries` and read-only-default compatibility
+  language to every skill, and add an offline deterministic
+  `tools/validate_skill_security.py` CI check. Keep current YAML
+  fixtures in place because no provider evidence identifies a fixture path and
+  preserve the packages as Markdown/YAML only.
+- Reason: The installation audit flagged 17 Snyk skills and four Socket alerts
+  across three skills, but aggregate severity was the only evidence supplied.
+  Rewriting or deleting content without line-level evidence would be guesswork;
+  shared boundaries and inventory checks reduce ambiguity while provider review
+  proceeds.
+- Scope impact: Adds security docs, validator, tests, CI step, and skill
+  boundary sections only. No runtime, hosted scanner, dashboard, backend, or
+  new evaluation platform is added. No skill status or version changes.
+- Impact: Installation remains blocked while provider findings are unresolved;
+  do not use `--bypass-audit` or `--force`. Provider rescans and exact
+  line-level dispositions remain required before release.
+
+## D-043: Tighten the security validator and refine the remote-content boundary
+
+- Date: 2027-01-02
+- Status: Accepted
+- Decision: Remove the unused `--strict` flag from the security validator so a
+  finding always fails; replace the broad line-level negation bypass with a
+  start-of-line prohibition check and a whitespace-collapsed whole-file scan;
+  validate required policy items only inside the isolated
+  `## Safety Boundaries` section; reject symlinked or unexpected entries under
+  `skills/` (except the `catalogue.yaml` registry), executable permission bits,
+  escaping paths, and special files; and permit approved read-only retrieval of
+  documentation, papers, and user-supplied URLs while continuing to prohibit
+  remote code execution and runtime-loaded instruction sources.
+- Reason: Review of PR #55 found that `--strict` was parsed but ignored, a
+  negation anywhere on a line suppressed unrelated findings, boundary terms
+  could be satisfied outside the section, and package-root/executable/permission
+  gaps remained. The earlier "do not fetch remote content" wording also risked
+  blocking legitimate read-only research retrieval.
+- Scope impact: Validator, tests, CI/docs wording, generated template, and the
+  shared Safety Boundaries wording in all 28 skills, plus one routing-row
+  wording change in `supply-chain-audit`. No skill status, version, fixture
+  location, or provider finding disposition changes.
+- Impact: A passing run is a deterministic repository policy check and
+  regression guard, not a malware scan or semantic security proof. Provider
+  findings remain unresolved pending exact evidence and rescans.
