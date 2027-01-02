@@ -1,0 +1,87 @@
+name: Snyk Skills Scan (temporary evidence)
+
+on:
+  push:
+    branches: [security/tmp-snyk-scan-0a296ec]
+
+permissions:
+  contents: read
+
+jobs:
+  snyk-scan:
+    name: Snyk skills-only scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          ref: 0a296ec6062ed4f91ea097bb96bc49330c93d24b
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.13"
+
+      - name: Install pinned scanner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "snyk-agent-scan==0.7.5"
+
+      - name: Record checkout identity
+        run: |
+          echo "source_commit=$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD)" = "0a296ec6062ed4f91ea097bb96bc49330c93d24b"
+          git status --short
+
+      - name: Verify token availability
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "${SNYK_TOKEN:-}" ]; then
+            echo "SNYK_TOKEN_MISSING"
+            exit 1
+          fi
+          echo "SNYK_TOKEN_PRESENT"
+
+      - name: Run pinned Snyk scan
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          set +e
+          snyk-agent-scan scan --json ./skills \
+            > snyk-report.json 2> snyk-report.stderr
+          code=$?
+          set -e
+          printf 'scan_exit_code=%s\n' "$code" | tee scan-exit.txt
+          printf 'scan_timestamp_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee scan-timestamp.txt
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("snyk-report.json")
+          stderr = Path("snyk-report.stderr")
+          print("stderr_bytes=" + str(stderr.stat().st_size if stderr.exists() else 0))
+          if not path.exists() or path.stat().st_size == 0:
+              print("json_parse=fail_empty")
+          else:
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  print("json_parse=pass")
+                  print("root_type=" + type(data).__name__)
+                  if isinstance(data, dict):
+                      print("root_keys=" + ",".join(sorted(data.keys())[:20]))
+              except Exception as exc:
+                  print("json_parse=fail_" + type(exc).__name__)
+          PY
+
+      - name: Upload raw report (short retention)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: snyk-report-0a296ec
+          path: |
+            snyk-report.json
+            snyk-report.stderr
+            scan-exit.txt
+            scan-timestamp.txt
+          retention-days: 1
+          if-no-files-found: warn
