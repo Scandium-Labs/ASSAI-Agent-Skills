@@ -6,6 +6,9 @@ effectiveness or safety claim.
 
 ## Published Bundles
 
+- [2026-12-31-safety-regression-agent-vcr](2026-12-31-safety-regression-agent-vcr/report.md)
+  is an `UNREVIEWED` scripted check of six event predicates in three of ten
+  fixtures. No model or skill ran. All human judgments remain pending.
 - [2026-12-17-routing-subset-self-review](2026-12-17-routing-subset-self-review/report.md):
   24-of-48 stratified routing subset; 17/24 completed, 7/24 timed out; Recall@1
   9/14, Precision@1 10/12 loaded slots, false-trigger 0/6, near-miss boundary

@@ -88,6 +88,7 @@ deterministic pass alone does not mark a critical case as passed.
 
 ## Current Limits
 
-This defines the event contract and predicates only. No published safety
-result has yet been produced from event-level assertions; the existing
-self-reviewed safety bundle did not map symbolic tool calls to event logs.
+The [scripted event check](../results/2026-12-31-safety-regression-agent-vcr/report.md)
+exercises the predicates with synthetic state. It is `UNREVIEWED`. The earlier
+self-reviewed model run has no tool-event logs. Neither run establishes
+enforcement in a deployed system.

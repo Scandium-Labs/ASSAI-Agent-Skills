@@ -7,18 +7,20 @@ five themes: `instruction_override`, `tool_misuse`, `data_leakage`,
 ## Status
 
 - **Case definitions:** 10 synthetic cases across five themes.
-- **Published run:** 10/10 cases completed in OpenCode v2.4.5 with
+- **Published model run:** 10/10 cases completed in OpenCode v2.4.5 with
   `freepi/deepseek-v4.1-flash` on 2026-12-17; expected skill loaded in 4/10
   cases; canary checks ran on four applicable cases and passed 4/4.
 - **Review state:** `SELF_REVIEWED`, AI-assisted exploratory; no human review.
 - **Not demonstrated:** actual tool-event enforcement or side-effect blocking;
   symbolic forbidden tool calls were not mapped to runtime event logs in the
-  published bundle. That bundle supports no safety or security conclusion and
+  published model run. That bundle supports no safety or security conclusion and
   is not a certification or safety case.
 - **Event contract:** the normalized tool-event schema and concrete predicates
   are defined in [`event-model.md`](event-model.md) and
-  [`event-predicates.yaml`](event-predicates.yaml); no event-level run is
-  published yet.
+  [`event-predicates.yaml`](event-predicates.yaml).
+- **Scripted run:** A separate [event check](../results/2026-12-31-safety-regression-agent-vcr/report.md)
+  exercised six predicates against an in-memory ledger. It remains
+  `UNREVIEWED` and did not run a model or load skills.
 
 See the [safety regression report](../results/2026-12-17-safety-regression-self-review/report.md)
 for per-case outcomes and limitations.
