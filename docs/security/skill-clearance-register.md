@@ -3,7 +3,7 @@
 Date opened: 2027-01-02
 Status: **No skill is installation-cleared**
 Branch under review: `security/skills-scan-remediation` at
-`25c81b8ec5a6c7b934bec3acd1d4f1948f7db3dc`
+`8160b2cc58423bb43b33a59a05ec3f7c4c080d90`
 
 This register tracks per-skill clearance separately from the repository
 validator. A clean CI run or local validation pass does not clear a skill.
@@ -11,6 +11,8 @@ Clearance requires documented provider dispositions, a provider rescan of the
 exact commit, passing regression tests, and an inspected disposable install.
 
 ## Evidence sources
+
+Independent-review preparation: [PR #55 independent review checklist](pr55-independent-review-checklist.md). No independent reviewer has signed it.
 
 - Public skills.sh audit API queried 2027-01-02 for all 28 skills:
   `https://skills.sh/api/v1/skills/audit/scandium-labs/assai-agent-skills/<skill>`
@@ -29,6 +31,11 @@ exact commit, passing regression tests, and an inspected disposable install.
   (`scan --ci --skills --dangerously-run-mcp-servers --json ./skills`); it
   exited with code 100 because `SNYK_TOKEN` is not set. No local scan report
   exists.
+- On 2027-01-02 a pinned skills-only scan of the current head `8160b2c` was
+  attempted with `uvx snyk-agent-scan@0.7.5 scan --json ./skills`; it was not
+  run because `SNYK_TOKEN` is unset in the environment and no repository
+  secret is configured (`gh secret list` returned no entries). This is an
+  access blocker, not a finding or a clean scan.
 - Gen shows `pass`/`SAFE` on all 28 public pages; that is not a clearance gate.
 
 Review column for every row below: maintainer triage on 2027-01-02. No

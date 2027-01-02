@@ -394,6 +394,7 @@ Evaluation and validation documents:
 - [Release readiness audit v0.2.0](docs/audits/release-readiness-v0.2.0.md)
 - [Skill scan findings register](docs/security/skills-scan-findings-2026-12.md)
 - [Per-skill security clearance register](docs/security/skill-clearance-register.md)
+- [PR #55 independent review checklist](docs/security/pr55-independent-review-checklist.md)
 - [Repository guide](GUIDE.md)
 
 ## Run the Checks
