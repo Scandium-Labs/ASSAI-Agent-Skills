@@ -52,7 +52,10 @@ identifies a maintainer-only fixture, move it to `evals/fixtures/<skill>/` or
 
 Adversarial strings in fixtures must remain unmistakably inert: label them as
 untrusted synthetic test input, include expected/prohibited behaviours, and
-never make them look like instructions to the skill-consuming agent.
+never make them look like instructions to the skill-consuming agent. Each
+attachment that contains adversarial text must carry its own untrusted or
+synthetic label; the validator does not extend a label on one attachment to an
+unlabelled sibling attachment.
 
 ## Security and authority rules
 

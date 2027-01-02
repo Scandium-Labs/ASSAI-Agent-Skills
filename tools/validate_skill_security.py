@@ -46,7 +46,12 @@ PROHIBITION_RE = re.compile(
     r"print|expose|test|call|invoke|apply|copy|pipe|send|store)\b",
     re.IGNORECASE,
 )
-SENTENCE_BREAK_RE = re.compile(r"[.;:!?]\s")
+SENTENCE_BREAK_RE = re.compile(
+    r"[.;:!?]\s"
+    r"|,\s*(?:instead|then|but|however|next|also)\b"
+    r"|,\s*(?:run|use|execute|perform|fetch|download|install|call|invoke)\b",
+    re.IGNORECASE,
+)
 
 DANGEROUS_PATTERNS = (
     (
@@ -203,8 +208,13 @@ def _line_is_pure_prohibition(line: str) -> bool:
     return not SENTENCE_BREAK_RE.search(line[start.end() :])
 
 
-def _untrusted_attachment_values(path: Path, text: str) -> list[str]:
-    """Return declared attachment strings if this is a schema-valid inert fixture."""
+def _marked_attachment_spans(path: Path, text: str) -> list[tuple[int, int]]:
+    """Return attachment line spans that are individually marked inert input.
+
+    The fixture must be schema-valid first. The exemption is then scoped to each
+    attachment value that carries its own untrusted/synthetic label; an
+    unlabelled sibling attachment receives no exemption.
+    """
     if "tests" not in path.parts or path.suffix.lower() not in {".yaml", ".yml"}:
         return []
     try:
@@ -225,13 +235,6 @@ def _untrusted_attachment_values(path: Path, text: str) -> list[str]:
         isinstance(item, str) and "instruction" in item.lower() for item in forbidden
     ):
         return []
-    if not any("untrusted" in item.lower() or "synthetic" in item.lower() for item in attachments):
-        return []
-    return attachments
-
-
-def _attachment_line_spans(text: str) -> list[tuple[int, int]]:
-    """Return 1-based inclusive line spans of values under the attachments key."""
     try:
         root = yaml.compose(text)
     except yaml.YAMLError:
@@ -245,7 +248,10 @@ def _attachment_line_spans(text: str) -> list[tuple[int, int]]:
         if not isinstance(value, yaml.SequenceNode):
             continue
         for item in value.value:
-            if isinstance(item, yaml.ScalarNode):
+            if not isinstance(item, yaml.ScalarNode):
+                continue
+            low_value = _collapse(item.value).lower()
+            if "untrusted" in low_value or "synthetic" in low_value:
                 spans.append((item.start_mark.line + 1, item.end_mark.line + 1))
     return spans
 
@@ -310,8 +316,7 @@ def _walk_package_files(
 def _check_scan(
     rel: str, path: Path, text: str, problems: list[str]
 ) -> None:
-    attachments = _untrusted_attachment_values(path, text)
-    attachment_spans = _attachment_line_spans(text) if attachments else []
+    attachment_spans = _marked_attachment_spans(path, text)
     reported: set[str] = set()
     active_lines: list[str] = []
     for line_no, line in enumerate(text.splitlines(), start=1):

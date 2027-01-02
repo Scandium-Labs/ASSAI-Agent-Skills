@@ -22,9 +22,9 @@ twenty-eight skill packages at version `0.1.0` with status `preview`.
   sources remain prohibited. `tools/validate_skill_security.py` is an offline
   policy check and regression guard (not a malware scanner) run in CI; it
   validates package inventory, executable permissions, symlinks, dangerous
-  instruction patterns, declared inert fixture attachments, credential
-  patterns, metadata, and the required policy items inside each isolated
-  `## Safety Boundaries` section.
+  instruction patterns, declared inert fixture attachments (per individually
+  labelled attachment), credential patterns, metadata, and the required policy
+  items inside each isolated `## Safety Boundaries` section.
 
 - Confirmatory pilot preregistration: `evals/pilots/2026-12-18-confirmatory-preregistration.md`,
   a frozen 40-task set across five representative skills and eight task
